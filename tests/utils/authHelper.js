@@ -1,10 +1,9 @@
-import { test as setup } from '@playwright/test';
 import fs from 'fs';
 
 // This path MUST match what is in your playwright.config.js
-const authFile = 'playwright/.auth/user.json';
+export const authFile = 'playwright/.auth/user.json';
 
-setup('authenticate', async ({ page }) => {
+export async function performAuthentication(page) {
     // Check if the file exists and is recent (e.g., less than 24 hours old)
     if (fs.existsSync(authFile)) {
         console.log('Using existing auth session...');
@@ -36,4 +35,4 @@ setup('authenticate', async ({ page }) => {
     await page.context().storageState({ path: authFile });
     
     console.log("Auth session saved successfully to:", authFile);
-});
+};

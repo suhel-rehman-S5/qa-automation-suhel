@@ -15,6 +15,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   timeout: 50*1000,
+  
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -24,7 +25,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  reporter: [['html', { open: 'never' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
@@ -32,24 +33,17 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    // The main test will use the state created in the beforeAll hook
+    storageState: 'playwright/.auth/user.json',
   },
 
   /* Configure projects for major browsers */
   projects: [
-    // --- STEP 1: Add the Setup Project ---
-    {
-      name: 'setup',
-      testMatch: /.*\.setup\.js/,
-    },
     {
       name: 'chromium',
       use: { 
         ...devices['Desktop Chrome'],
-        // --- STEP 2: Tell Chromium to use the saved session ---
-        storageState: 'playwright/.auth/user.json',
       },
-      // --- STEP 3: Ensure setup runs before chromium starts ---
-      dependencies: ['setup'],
     },
 
     // {

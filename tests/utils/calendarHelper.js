@@ -4,7 +4,7 @@
  */
 export async function selectFiscalWeek(scope, fiscalString) {
     // 1. Break down the input string into Year and Week components
-    const [targetYear, targetWeek] = fiscalString.split('_');
+    const [targetYear, targetWeek] = fiscalString.split('-');
     const targetWeekNum = parseInt(targetWeek.replace('W', ''));
 
     // We use scope.locator to only look inside the opened picker box
@@ -26,7 +26,7 @@ export async function selectFiscalWeek(scope, fiscalString) {
         const currentYear = parseInt(yearMatch[0]);
 
         // Look for the specific Week Number cell (e.g., "W01") in the current view
-        const weekLocator = scope.locator('.DayPicker-WeekNumber', { hasText: targetWeek });
+        const weekLocator = scope.locator('.DayPicker-Month').first().locator('.DayPicker-WeekNumber', { hasText: targetWeek });
         const weekIsPresent = await weekLocator.isVisible();
 
         /**
@@ -65,7 +65,7 @@ export async function selectFiscalWeek(scope, fiscalString) {
              * We are in the target year. We find the first valid week number on screen 
              * (e.g., "W05") and compare it to our target (e.g., "W30").
              */
-            const weekNumbers = await scope.locator('.DayPicker-WeekNumber').allInnerTexts();
+            const weekNumbers = await scope.locator('.DayPicker-Month').first().locator('.DayPicker-WeekNumber').allInnerTexts();
             const firstValidWeek = weekNumbers.find(w => /^W\d+$/.test(w));
 
             if (firstValidWeek) {
