@@ -10,21 +10,21 @@ export async function selectFiscalWeek(scope, fiscalString) {
     // We use scope.locator to only look inside the opened picker box
     // Added .first() to monthHeader because the UI shows two months at once
     // 2. Define locators based on the DayPicker HTML structure
-    const monthHeader = scope.locator('.DayPicker-Caption').first(); 
+    const monthHeader = scope.locator('.DayPicker-Caption').first();
     const prevButton = scope.locator('.DayPicker-NavButton--prev');
     const nextButton = scope.locator('.DayPicker-NavButton--next');
 
     let safetyNet = 0;
-    
+
     // 3. Start a loop that acts like a "Search Engine" for the correct month
     while (safetyNet < 48) {
         // Read the current month/year displayed at the top of the calendar
         const headerText = await monthHeader.innerText();
         const yearMatch = headerText.match(/\d{4}/);
-        
+
         if (!yearMatch) throw new Error(`Could not find year in header: ${headerText}`);
         const currentYear = parseInt(yearMatch[0]);
-        
+
         // Look for the specific Week Number cell (e.g., "W01") in the current view
         const weekLocator = scope.locator('.DayPicker-WeekNumber', { hasText: targetWeek });
         const weekIsPresent = await weekLocator.isVisible();
@@ -36,13 +36,13 @@ export async function selectFiscalWeek(scope, fiscalString) {
          */
         if (weekIsPresent) {
             const isCorrectFiscalYear = (currentYear === parseInt(targetYear)) || (currentYear === parseInt(targetYear) + 1 && targetWeekNum > 50);
-            
+
             if (isCorrectFiscalYear) {
                 // We've found the target! 
                 // We move from the 'Week Label' to its parent row (xpath=..)
                 // Then click the first valid day button that is NOT an 'outside' day (greyed out)
                 await weekLocator.locator('xpath=..').locator('.DayPicker-Day:not(.DayPicker-Day--outside)').first().click();
-                
+
                 console.log(`Success: Selected ${targetWeek} in ${headerText}`);
                 return; // Exit the function successfully
             }
@@ -50,26 +50,35 @@ export async function selectFiscalWeek(scope, fiscalString) {
 
         /**
          * 5. NAVIGATION DIRECTION LOGIC
-         * If we haven't found the week yet, the script decides which way to click.
+         * We prioritize the Year first. We only 'hunt' by week if we are in the target year.
          */
-        if (currentYear > parseInt(targetYear) + 1) {
-            // If the header year is much higher than target, click Previous
+        const targetYearInt = parseInt(targetYear);
+
+        if (currentYear > targetYearInt) {
             await prevButton.click();
-        } 
-        else if (currentYear < parseInt(targetYear)) {
-            // If the header year is lower than target, click Next
+        }
+        else if (currentYear < targetYearInt) {
             await nextButton.click();
-        } 
+        }
         else {
-            /**
-             * If we are in the correct Year neighborhood, we "hunt" for the month.
-             * Low week numbers (W01-W19) are early in the year (around Feb).
-             * High week numbers (W20-W52) are later in the year.
+            /** * INTELLIGENT HUNT: 
+             * We are in the target year. We find the first valid week number on screen 
+             * (e.g., "W05") and compare it to our target (e.g., "W30").
              */
-            if (targetWeekNum < 20) {
-                await prevButton.click(); // Hunt towards the start of the fiscal year
+            const weekNumbers = await scope.locator('.DayPicker-WeekNumber').allInnerTexts();
+            const firstValidWeek = weekNumbers.find(w => /^W\d+$/.test(w));
+
+            if (firstValidWeek) {
+                const currentVisibleWeekNum = parseInt(firstValidWeek.replace('W', ''));
+
+                if (currentVisibleWeekNum > targetWeekNum) {
+                    await prevButton.click();
+                } else {
+                    await nextButton.click();
+                }
             } else {
-                await nextButton.click(); // Hunt towards the end of the fiscal year
+                // Fallback: If no week numbers are found (e.g., "---"), move forward
+                await nextButton.click();
             }
         }
 
