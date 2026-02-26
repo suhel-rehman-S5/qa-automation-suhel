@@ -1,4 +1,7 @@
+
 import fs from 'fs';
+import dotenv from 'dotenv';
+dotenv.config();
 
 // This path MUST match what is in your playwright.config.js
 export const authFile = 'playwright/.auth/user.json';
@@ -24,7 +27,7 @@ export async function performAuthentication(page) {
     await page.getByRole('button', { name: 'Next' }).click();
     
     // Using your secret (Replace '<secret' with your actual password variable)
-    await page.getByLabel('Enter your password').fill('Charlie$2201');
+    await page.getByLabel('Enter your password').fill(process.env.PASSWORD);
     await page.getByRole('button', { name: 'Next' }).click();
 
     // 4. CRITICAL: Wait for the app to actually load
@@ -35,4 +38,4 @@ export async function performAuthentication(page) {
     await page.context().storageState({ path: authFile });
     
     console.log("Auth session saved successfully to:", authFile);
-};
+}

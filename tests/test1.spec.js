@@ -5,7 +5,8 @@ import { performAuthentication } from './utils/authHelper';
 test.describe("Hindsighting Access Test", () => {
     // This hook runs once before all tests in this file, but is NOT counted as a TC
     test.beforeAll(async ({ browser }) => {
-        const page = await browser.newPage();
+        const context = await browser.newContext({ storageState: undefined });
+        const page = await context.newPage();
         await performAuthentication(page);
         await page.close();
     });
@@ -17,7 +18,6 @@ test('first test', async ({page})=> {
     console.log(text);
 
     await page.locator("a[data-id='bottom-up'] label").click();
-    //048. Wovens Torrid
 
     await page.locator('.s5-MuiFormControl-root', { hasText: 'Product' }).locator('input').fill('048. Wovens');
     await page.getByRole('option', { name: '048. Wovens' }).click();
