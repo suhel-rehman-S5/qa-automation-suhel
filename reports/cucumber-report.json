@@ -14,7 +14,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 938988375
+              "duration": 1328795625
             }
           },
           {
@@ -27,7 +27,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 10480218875
+              "duration": 30227003417
             }
           },
           {
@@ -40,7 +40,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 3157297415
+              "duration": 2658627624
             }
           },
           {
@@ -53,7 +53,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 58654542
+              "duration": 58000999
             }
           },
           {
@@ -66,7 +66,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 31173667
+              "duration": 32849209
             }
           },
           {
@@ -79,7 +79,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 6350560790
+              "duration": 6298632250
             }
           },
           {
@@ -92,7 +92,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 138293832
+              "duration": 139070499
             }
           },
           {
@@ -105,7 +105,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 5908303334
+              "duration": 6343299874
             }
           },
           {
@@ -117,8 +117,9 @@
               "location": "features/step_definitions/steps.js:41"
             },
             "result": {
-              "status": "passed",
-              "duration": 1871624
+              "status": "failed",
+              "duration": 10335331,
+              "error_message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Hindsighting\"\u001b[39m\nReceived: \u001b[31m\"Product - 048. Wovens | Location - Torrid| 2024-W26-Jul-W4 to 2024-W26-Jul-W4| Price Status: FP, MD\"\u001b[39m\n    at Proxy.<anonymous> (/Users/adk/Playwright_Automation/node_modules/playwright/lib/matchers/expect.js:213:24)\n    at CustomWorld.<anonymous> (/Users/adk/Playwright_Automation/features/step_definitions/steps.js:45:28)"
             }
           },
           {
@@ -126,7 +127,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 62094250
+              "duration": 87782417
             }
           }
         ],

@@ -1,6 +1,8 @@
-const { setWorldConstructor, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
+const { setWorldConstructor, Before, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
+const fs = require('fs');
+const path = require('path');
 
 setDefaultTimeout(50000); // 50 seconds
 
@@ -34,6 +36,30 @@ Before(async function () {
   await this.init();
 });
 
-After(async function () {
+
+// Step-level screenshot on failure
+AfterStep(async function ({ result }) {
+  if (result.status === 'failed' && this.page) {
+  console.log("Step Result: Adding screenshot if failed...");
+    const screenshotPath = path.join('reports', `FAILED_STEP_${Date.now()}.png`);
+    await this.page.screenshot({ path: screenshotPath, fullPage: true });
+    if (this.attach) {
+      const img = fs.readFileSync(screenshotPath);
+      await this.attach(img, 'image/png');
+    }
+  }
+});
+
+// Scenario-level screenshot on failure
+After(async function (scenario) {
+  if (scenario.result && scenario.result.status === 'failed' && this.page) {
+    console.log("Scenario Result: Adding screenshot if failed...");
+    const screenshotPath = path.join('reports', `FAILED_SCENARIO_${Date.now()}.png`);
+    await this.page.screenshot({ path: screenshotPath, fullPage: true });
+    if (this.attach) {
+      const img = fs.readFileSync(screenshotPath);
+      await this.attach(img, 'image/png');
+    }
+  }
   await this.close();
 });
