@@ -1,0 +1,144 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "hindsighting-access;user-accesses-hindsighting-and-selects-fiscal-week",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "User accesses Hindsighting and selects fiscal week",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 938988375
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "I open the Hindsighting page",
+            "match": {
+              "location": "features/step_definitions/steps.js:8"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10480218875
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I select \"048. Wovens\" as Product",
+            "match": {
+              "location": "features/step_definitions/steps.js:13"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3157297415
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I select \"Torrid\" as Location",
+            "match": {
+              "location": "features/step_definitions/steps.js:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 58654542
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "I open the Hindsighting period date picker",
+            "match": {
+              "location": "features/step_definitions/steps.js:23"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 31173667
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I select fiscal week \"2024-W26\"",
+            "match": {
+              "location": "features/step_definitions/steps.js:28"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6350560790
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "I submit the form",
+            "match": {
+              "location": "features/step_definitions/steps.js:32"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 138293832
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "I should see the check icon",
+            "match": {
+              "location": "features/step_definitions/steps.js:37"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5908303334
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 12,
+            "name": "I should see the scope text in the navbar",
+            "match": {
+              "location": "features/step_definitions/steps.js:41"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1871624
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 62094250
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "hindsighting-access",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Hindsighting Access",
+    "tags": [],
+    "uri": "features/hindsighting_access.feature"
+  }
+]

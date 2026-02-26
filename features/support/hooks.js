@@ -1,6 +1,8 @@
-import { setWorldConstructor, Before, After } from '@cucumber/cucumber';
-import { chromium } from 'playwright';
-import { performAuthentication, authFile } from '../../tests/utils/authHelper.js';
+const { setWorldConstructor, Before, After, setDefaultTimeout } = require('@cucumber/cucumber');
+const { chromium } = require('playwright');
+const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
+
+setDefaultTimeout(50000); // 50 seconds
 
 class CustomWorld {
   async init() {

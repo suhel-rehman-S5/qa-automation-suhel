@@ -2,7 +2,7 @@
  * Navigates a fiscal calendar and selects a week row based on a string like "2025_W01".
  * Built specifically for the Torrid fiscal calendar (Feb = W01).
  */
-export async function selectFiscalWeek(scope, fiscalString) {
+async function selectFiscalWeek(scope, fiscalString) {
     // 1. Break down the input string into Year and Week components
     const [targetYear, targetWeek] = fiscalString.split('-');
     const targetWeekNum = parseInt(targetWeek.replace('W', ''));
@@ -90,3 +90,4 @@ export async function selectFiscalWeek(scope, fiscalString) {
     // 7. If the loop finishes without returning, the date was not found
     throw new Error(`Failed to find fiscal week ${fiscalString} after 4 years of searching.`);
 }
+exports.selectFiscalWeek = selectFiscalWeek;

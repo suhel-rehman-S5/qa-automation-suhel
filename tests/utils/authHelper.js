@@ -1,12 +1,12 @@
 
-import fs from 'fs';
-import dotenv from 'dotenv';
+const fs = require('fs');
+const dotenv = require('dotenv');
 dotenv.config();
 
-// This path MUST match what is in your playwright.config.js
-export const authFile = 'playwright/.auth/user.json';
+const authFile = 'playwright/.auth/user.json';
+exports.authFile = authFile;
 
-export async function performAuthentication(page) {
+async function performAuthentication(page) {
     // Check if the file exists and is recent (e.g., less than 24 hours old)
     if (fs.existsSync(authFile)) {
         console.log('Using existing auth session...');
@@ -40,3 +40,4 @@ export async function performAuthentication(page) {
     console.log("Auth session saved successfully to:", authFile);
     return authFile;
 }
+exports.performAuthentication = performAuthentication;
