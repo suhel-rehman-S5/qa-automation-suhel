@@ -1,7 +1,7 @@
 Feature: Hindsighting Access
 
   Scenario: User accesses Hindsighting and selects fiscal week
-    Given I am authenticated on the Torrid QA site
+    # Authentication is handled globally in hooks
     When I open the Hindsighting page
     And I select "048. Wovens" as Product
     And I select "Torrid" as Location

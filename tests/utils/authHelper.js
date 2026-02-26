@@ -10,7 +10,7 @@ export async function performAuthentication(page) {
     // Check if the file exists and is recent (e.g., less than 24 hours old)
     if (fs.existsSync(authFile)) {
         console.log('Using existing auth session...');
-        return; 
+        return authFile;
     }
 
     console.log('No session found. Logging in...');
@@ -38,4 +38,5 @@ export async function performAuthentication(page) {
     await page.context().storageState({ path: authFile });
     
     console.log("Auth session saved successfully to:", authFile);
+    return authFile;
 }

@@ -1,10 +1,19 @@
 import { setWorldConstructor, Before, After } from '@cucumber/cucumber';
 import { chromium } from 'playwright';
+import { performAuthentication, authFile } from '../../tests/utils/authHelper.js';
 
 class CustomWorld {
   async init() {
     this.browser = await chromium.launch({ headless: false });
-    this.context = await this.browser.newContext();
+    // Create a temporary context and page for authentication
+    const tempContext = await this.browser.newContext();
+    const tempPage = await tempContext.newPage();
+    // Ensure authentication is performed and user.json is created if needed
+    await performAuthentication(tempPage);
+    await tempPage.close();
+    await tempContext.close();
+    // Now create a context using the storage state
+    this.context = await this.browser.newContext({ storageState: authFile });
     this.page = await this.context.newPage();
   }
   async close() {
