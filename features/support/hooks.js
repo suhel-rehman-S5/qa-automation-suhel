@@ -50,8 +50,7 @@ AfterStep(async function ({ result }) {
 
 // ✅ Scenario-level screenshot on failure
 After(async function ({ result }) {
-  if (result && result.status === 'FAILED' && this.page) {
-    console.log('After: Capturing screenshot for failed scenario...');
+    console.log('After: Capturing screenshot for scenario...');
     try {
       const screenshot = await this.page.screenshot({ fullPage: true });
       await this.attach(screenshot, 'image/png');
@@ -59,6 +58,5 @@ After(async function ({ result }) {
     } catch (err) {
       console.error('After: Failed to capture screenshot:', err);
     }
-  }
   await this.close();
 });

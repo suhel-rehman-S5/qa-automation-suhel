@@ -7,5 +7,6 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 .env
+/reports/
 reports/cucumber-report.html
 reports/cucumber-report.json
