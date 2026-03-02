@@ -1,12 +1,11 @@
-const { setWorldConstructor, Before, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
+const { setWorldConstructor, World, Before, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
-const fs = require('fs');
-const path = require('path');
 
 setDefaultTimeout(50000); // 50 seconds
 
-class CustomWorld {
+// ✅ Extend Cucumber's World class so `this.attach` is properly inherited
+class CustomWorld extends World {
   async init() {
     this.browser = await chromium.launch({ headless: false });
     // Create a temporary context and page for authentication
@@ -20,6 +19,7 @@ class CustomWorld {
     this.context = await this.browser.newContext({ storageState: authFile });
     this.page = await this.context.newPage();
   }
+
   async close() {
     if (this.page) await this.page.close();
     if (this.context) await this.context.close();
@@ -27,38 +27,37 @@ class CustomWorld {
   }
 }
 
-setWorldConstructor(function () {
-  const world = new CustomWorld();
-  return world;
-});
+// ✅ Pass the class directly — not wrapped in a factory function
+setWorldConstructor(CustomWorld);
 
 Before(async function () {
   await this.init();
 });
 
-
-// Step-level screenshot on failure
+// ✅ Step-level screenshot on failure — uses buffer directly (no disk I/O needed)
 AfterStep(async function ({ result }) {
-  if (result.status === 'failed' && this.page) {
-  console.log("Step Result: Adding screenshot if failed...");
-    const screenshotPath = path.join('reports', `FAILED_STEP_${Date.now()}.png`);
-    await this.page.screenshot({ path: screenshotPath, fullPage: true });
-    if (this.attach) {
-      const img = fs.readFileSync(screenshotPath);
-      await this.attach(img, 'image/png');
+  if (result.status === 'FAILED' && this.page) {
+    console.log('AfterStep: Capturing screenshot for failed step...');
+    try {
+      const screenshot = await this.page.screenshot({ fullPage: true });
+      await this.attach(screenshot, 'image/png');
+      console.log('AfterStep: Screenshot attached successfully.');
+    } catch (err) {
+      console.error('AfterStep: Failed to capture screenshot:', err);
     }
   }
 });
 
-// Scenario-level screenshot on failure
-After(async function (scenario) {
-  if (scenario.result && scenario.result.status === 'failed' && this.page) {
-    console.log("Scenario Result: Adding screenshot if failed...");
-    const screenshotPath = path.join('reports', `FAILED_SCENARIO_${Date.now()}.png`);
-    await this.page.screenshot({ path: screenshotPath, fullPage: true });
-    if (this.attach) {
-      const img = fs.readFileSync(screenshotPath);
-      await this.attach(img, 'image/png');
+// ✅ Scenario-level screenshot on failure
+After(async function ({ result }) {
+  if (result && result.status === 'FAILED' && this.page) {
+    console.log('After: Capturing screenshot for failed scenario...');
+    try {
+      const screenshot = await this.page.screenshot({ fullPage: true });
+      await this.attach(screenshot, 'image/png');
+      console.log('After: Screenshot attached successfully.');
+    } catch (err) {
+      console.error('After: Failed to capture screenshot:', err);
     }
   }
   await this.close();

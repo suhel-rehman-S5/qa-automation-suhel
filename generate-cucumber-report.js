@@ -7,6 +7,8 @@ const options = {
   output: 'reports/cucumber-report.html',
   reportSuiteAsScenarios: true,
   launchReport: true,
+  storeScreenshots: true,   // ✅ Required to embed screenshots in the HTML report
+  screenshotsDirectory: 'reports/screenshots/',
   metadata: {
     "Browser": "Chrome",
     "Platform": process.platform,
