@@ -1,45 +1,57 @@
-const { Given, When, Then } = require('@cucumber/cucumber');
+const { When, Then } = require('@cucumber/cucumber');
 const { expect } = require('@playwright/test');
-const { performAuthentication } = require('../../tests/utils/authHelper');
-const { selectFiscalWeek } = require('../../tests/utils/calendarHelper');
+const { HindsightingPage } = require('../../pages/HindsightingPage');
 
-// Authentication step removed; handled globally in hooks
+// ── Helper: get (or lazily create) the page object on `this` ──────────────
+// This means we only instantiate HindsightingPage once per scenario.
+function getHindsightingPage(world) {
+  if (!world.hindsightingPage) {
+    world.hindsightingPage = new HindsightingPage(world.page);
+  }
+  return world.hindsightingPage;
+}
 
-When('I open the Hindsighting page',  async function () {
-  await this.page.goto('https://qa.torrid.oci.s5stratos.com/');
-  await this.page.locator("a[data-id='bottom-up'] label").click();
+// ── Steps ─────────────────────────────────────────────────────────────────
+
+When('I open the Hindsighting page', async function () {
+  const page = getHindsightingPage(this);
+  await page.open();
 });
 
-When('I select {string} as Product',  async function (product) {
-  await this.page.locator('.s5-MuiFormControl-root', { hasText: 'Product' }).locator('input').fill(product);
-  await this.page.getByRole('option', { name: product }).click();
+When('I select {string} as Product', async function (product) {
+  const page = getHindsightingPage(this);
+  await page.selectProduct(product);
 });
 
-When('I select {string} as Location',  async function (location) {
-  await this.page.locator('.s5-MuiFormControl-root', { hasText: 'Location' }).locator('input').fill(location);
-  await this.page.getByRole('option', { name: location }).click();
+When('I select {string} as Location', async function (location) {
+  const page = getHindsightingPage(this);
+  await page.selectLocation(location);
 });
 
-When('I open the Hindsighting period date picker',  async function () {
-  this.hindsightingPicker = this.page.locator('[data-qa="datepicker-hindsightingperiod"]');
-  await this.hindsightingPicker.locator('[data-qa="DatePickerInput"]').click();
+When('I open the Hindsighting period date picker', async function () {
+  const page = getHindsightingPage(this);
+  await page.openDatePicker();
 });
 
-When('I select fiscal week {string}',  async function (week) {
-  await selectFiscalWeek(this.hindsightingPicker, week);
+When('I select fiscal week {string} to {string}', async function (startweek, endweek) {
+  const page = getHindsightingPage(this);
+  await page.selectFiscalWeek(startweek, endweek);
 });
 
-When('I submit the form',  async function () {
-  await this.page.getByRole('button', { name: 'Submit' }).click();
-  await this.page.getByRole('button').nth(4).click();
+When('I submit the form', async function () {
+  const page = getHindsightingPage(this);
+  await page.submitForm();
 });
 
-Then('I should see the check icon',  async function () {
-  await this.page.locator('span.fas.fa-check').first().waitFor();
+Then('I should see the check icon', async function () {
+  const page = getHindsightingPage(this);
+  await page.waitForCheckIcon();
 });
 
-Then('I should see the scope text in the navbar',  async function () {
-  const scopeText = await this.page.locator('span.nav.navbar-nav.navbar-left').textContent();
-  console.log("Scope Text", scopeText);
+Then('I should see the scope text in the navbar', async function () {
+  const page = getHindsightingPage(this);
+  const scopeText = await page.getScopeText();
+  console.log('Scope Text:', scopeText);
   expect(scopeText).not.toBeNull();
+  expect(scopeText.length).toBeGreaterThan(0);
 });

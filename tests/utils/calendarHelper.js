@@ -1,93 +1,113 @@
 /**
- * Navigates a fiscal calendar and selects a week row based on a string like "2025_W01".
- * Built specifically for the Torrid fiscal calendar (Feb = W01).
+ * calendarHelper.js
+ * Selects a fiscal week range (start + optional end) in the DayPicker calendar.
+ *
+ * @param {import('playwright').Locator} scope  - The datepicker container locator
+ * @param {import('playwright').Page}    page   - The Playwright page (needed for waitForTimeout)
+ * @param {string} startFiscal                  - e.g. "2024-W26" or "2024_W26"
+ * @param {string} [endFiscal]                  - e.g. "2024-W30" (optional — omit for single week)
  */
-async function selectFiscalWeek(scope, fiscalString) {
-    // 1. Break down the input string into Year and Week components
-    const [targetYear, targetWeek] = fiscalString.split('-');
-    const targetWeekNum = parseInt(targetWeek.replace('W', ''));
+async function selectFiscalWeek(scope, page, startFiscal, endFiscal) {
+    // 1. Select the Start Week
+    console.log(`--- Selecting Start Week: ${startFiscal} ---`);
+    await navigateAndClick(scope, page, startFiscal);
 
-    // We use scope.locator to only look inside the opened picker box
-    // Added .first() to monthHeader because the UI shows two months at once
-    // 2. Define locators based on the DayPicker HTML structure
+    // 2. Select the End Week (only if provided)
+    if (endFiscal) {
+        console.log(`--- Selecting End Week: ${endFiscal} ---`);
+        await navigateAndClick(scope, page, endFiscal);
+    }
+
+    // 3. Click the confirm checkmark button if visible
+    const confirmBtn = scope.locator('.fa-check, .DayPicker-Confirm').first();
+    if (await confirmBtn.isVisible()) {
+        await confirmBtn.click();
+        console.log('Range confirmed with checkmark.');
+    }
+}
+
+/**
+ * Internal: Navigates the fiscal calendar and clicks the target week row.
+ *
+ * @param {import('playwright').Locator} scope
+ * @param {import('playwright').Page}    page
+ * @param {string} fiscalString  - e.g. "2024-W26"
+ */
+async function navigateAndClick(scope, page, fiscalString) {
+    // Guard: catch undefined/null early with a clear message
+    if (!fiscalString) {
+        throw new Error(`navigateAndClick received an invalid fiscalString: "${fiscalString}". Check that both start and end weeks are passed correctly.`);
+    }
+
+    // 1. Parse input — supports both "2024-W26" and "2024_W26"
+    const separator = fiscalString.includes('-') ? '-' : '_';
+    const [targetYear, targetWeek] = fiscalString.split(separator);
+    const targetWeekNum = parseInt(targetWeek.replace('W', ''));
+    const targetYearInt = parseInt(targetYear);
+
+    if (!targetYear || !targetWeek || isNaN(targetWeekNum) || isNaN(targetYearInt)) {
+        throw new Error(`Could not parse fiscalString: "${fiscalString}". Expected format: "2024-W26" or "2024_W26".`);
+    }
+
+    // 2. Locators inside the picker
     const monthHeader = scope.locator('.DayPicker-Caption').first();
-    const prevButton = scope.locator('.DayPicker-NavButton--prev');
-    const nextButton = scope.locator('.DayPicker-NavButton--next');
+    const prevButton  = scope.locator('.DayPicker-NavButton--prev');
+    const nextButton  = scope.locator('.DayPicker-NavButton--next');
 
     let safetyNet = 0;
 
-    // 3. Start a loop that acts like a "Search Engine" for the correct month
     while (safetyNet < 48) {
-        // Read the current month/year displayed at the top of the calendar
         const headerText = await monthHeader.innerText();
-        const yearMatch = headerText.match(/\d{4}/);
+        const yearMatch  = headerText.match(/\d{4}/);
+        if (!yearMatch) throw new Error(`Could not find year in calendar header: "${headerText}"`);
 
-        if (!yearMatch) throw new Error(`Could not find year in header: ${headerText}`);
         const currentYear = parseInt(yearMatch[0]);
 
-        // Look for the specific Week Number cell (e.g., "W01") in the current view
-        const weekLocator = scope.locator('.DayPicker-Month').first().locator('.DayPicker-WeekNumber', { hasText: targetWeek });
-        const weekIsPresent = await weekLocator.isVisible();
+        // 3. SUCCESS: Is the target week visible in the first month pane?
+        const weekLocator = scope.locator('.DayPicker-Month').first()
+                                 .locator('.DayPicker-WeekNumber', { hasText: targetWeek });
 
-        /**
-         * 4. SUCCESS CONDITION CHECK
-         * We verify if the week on screen belongs to the correct Fiscal Year.
-         * Logic: It's a match if the year matches OR if it's W52/53 appearing in Jan of the next year.
-         */
-        if (weekIsPresent) {
-            const isCorrectFiscalYear = (currentYear === parseInt(targetYear)) || (currentYear === parseInt(targetYear) + 1 && targetWeekNum > 50);
-
-            if (isCorrectFiscalYear) {
-                // We've found the target! 
-                // We move from the 'Week Label' to its parent row (xpath=..)
-                // Then click the first valid day button that is NOT an 'outside' day (greyed out)
-                await weekLocator.locator('xpath=..').locator('.DayPicker-Day:not(.DayPicker-Day--outside)').first().click();
-
-                console.log(`Success: Selected ${targetWeek} in ${headerText}`);
-                return; // Exit the function successfully
+        if (await weekLocator.isVisible()) {
+            if (currentYear === targetYearInt) {
+                await weekLocator
+                    .locator('xpath=..')
+                    .locator('.DayPicker-Day:not(.DayPicker-Day--outside)')
+                    .first()
+                    .click();
+                console.log(`✅ Selected ${targetWeek} in "${headerText}"`);
+                return;
             }
         }
 
-        /**
-         * 5. NAVIGATION DIRECTION LOGIC
-         * We prioritize the Year first. We only 'hunt' by week if we are in the target year.
-         */
-        const targetYearInt = parseInt(targetYear);
-
+        // 4. NAVIGATION: Move calendar in the right direction
         if (currentYear > targetYearInt) {
             await prevButton.click();
-        }
-        else if (currentYear < targetYearInt) {
+        } else if (currentYear < targetYearInt) {
             await nextButton.click();
-        }
-        else {
-            /** * INTELLIGENT HUNT: 
-             * We are in the target year. We find the first valid week number on screen 
-             * (e.g., "W05") and compare it to our target (e.g., "W30").
-             */
-            const weekNumbers = await scope.locator('.DayPicker-Month').first().locator('.DayPicker-WeekNumber').allInnerTexts();
+        } else {
+            // Same year — use visible week numbers to decide direction
+            const weekNumbers    = await scope.locator('.DayPicker-Month').first()
+                                              .locator('.DayPicker-WeekNumber').allInnerTexts();
             const firstValidWeek = weekNumbers.find(w => /^W\d+$/.test(w));
 
             if (firstValidWeek) {
                 const currentVisibleWeekNum = parseInt(firstValidWeek.replace('W', ''));
-
                 if (currentVisibleWeekNum > targetWeekNum) {
                     await prevButton.click();
                 } else {
                     await nextButton.click();
                 }
             } else {
-                // Fallback: If no week numbers are found (e.g., "---"), move forward
-                await nextButton.click();
+                await nextButton.click(); // Fallback
             }
         }
 
-        // 6. Wait for the UI animation to finish before the next loop starts
-        await scope.page().waitForTimeout(300);
+        // 5. Wait for calendar animation before next loop iteration
+        await page.waitForTimeout(300);
         safetyNet++;
     }
 
-    // 7. If the loop finishes without returning, the date was not found
-    throw new Error(`Failed to find fiscal week ${fiscalString} after 4 years of searching.`);
+    throw new Error(`Failed to find fiscal week "${fiscalString}" after searching ${safetyNet} months.`);
 }
-exports.selectFiscalWeek = selectFiscalWeek;
+
+module.exports = { selectFiscalWeek };
