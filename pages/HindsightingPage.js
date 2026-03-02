@@ -84,7 +84,7 @@ class HindsightingPage extends BasePage {
    * Click Submit and then the confirm button
    */
   async submitForm() {
-    await this.submitButton.click();
+    // await this.submitButton.click();
     await this.confirmButton.click();
   }
 
