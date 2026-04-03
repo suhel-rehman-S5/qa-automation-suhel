@@ -42,6 +42,7 @@ jobs:
           echo "Using BASE_URL=$BASE_URL"
           npm run test-only
           TEST_EXIT_CODE=$?
+          echo "Test exit code: $TEST_EXIT_CODE"
           npm run report
           exit $TEST_EXIT_CODE
         env:
