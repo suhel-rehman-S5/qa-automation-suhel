@@ -54,6 +54,7 @@ AfterStep(async function ({ result }) {
 
 // ✅ Scenario-level screenshot on failure
 After(async function ({ result }) {
+  if (this.page) {
     console.log('After: Capturing screenshot for scenario...');
     try {
       const screenshot = await this.page.screenshot({ fullPage: true });
@@ -63,4 +64,7 @@ After(async function ({ result }) {
       console.error('After: Failed to capture screenshot:', err);
     }
   await this.close();
+  } else {
+    console.warn('After: this.page is undefined, skipping screenshot.');
+  }
 });
