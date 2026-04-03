@@ -1,0 +1,50 @@
+name: Playwright Cucumber CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: 'Client (torrid or boden)'
+        required: true
+        default: 'torrid'
+        type: choice
+        options:
+          - torrid
+          - boden
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      CLIENT: ${{ github.event.inputs.client || 'torrid' }}
+      BASE_URL: ${{ github.event.inputs.client == 'boden' && 'https://qa.boden.oci.s5stratos.com/' || 'https://qa.torrid.oci.s5stratos.com/' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Playwright+Cucumber tests
+        run: |
+          echo "Using BASE_URL=$BASE_URL"
+          npm run test
+        env:
+          BASE_URL: ${{ env.BASE_URL }}
+
+      - name: Generate Cucumber report
+        run: node generate-cucumber-report.js
+
+      - name: Upload Cucumber HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: reports/cucumber-report.html
