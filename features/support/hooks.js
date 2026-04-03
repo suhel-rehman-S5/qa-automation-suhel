@@ -7,7 +7,7 @@ setDefaultTimeout(50000); // 50 seconds
 // ✅ Extend Cucumber's World class so `this.attach` is properly inherited
 class CustomWorld extends World {
   async init() {
-    this.browser = await chromium.launch({ headless: false });
+    this.browser = await chromium.launch({ headless: true });
     // Create a temporary context and page for authentication
     const tempContext = await this.browser.newContext();
     const tempPage = await tempContext.newPage();
