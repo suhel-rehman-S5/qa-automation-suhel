@@ -40,9 +40,9 @@ jobs:
       - name: Run Playwright+Cucumber tests and generate report
         run: |
           echo "Using BASE_URL=$BASE_URL"
-          npm run test
+          npm run test-only
           TEST_EXIT_CODE=$?
-          node generate-cucumber-report.js
+          npm run report
           exit $TEST_EXIT_CODE
         env:
           BASE_URL: ${{ env.BASE_URL }}

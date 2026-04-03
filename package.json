@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "cucumber-js && node generate-cucumber-report.js",
+    "test-only": "cucumber-js",
     "report": "node generate-cucumber-report.js"
   },
   "keywords": [],
