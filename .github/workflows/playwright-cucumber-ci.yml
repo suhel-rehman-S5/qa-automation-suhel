@@ -36,15 +36,16 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: Run Playwright+Cucumber tests
+
+      - name: Run Playwright+Cucumber tests and generate report
         run: |
           echo "Using BASE_URL=$BASE_URL"
           npm run test
+          TEST_EXIT_CODE=$?
+          node generate-cucumber-report.js
+          exit $TEST_EXIT_CODE
         env:
           BASE_URL: ${{ env.BASE_URL }}
-
-      - name: Generate Cucumber report
-        run: node generate-cucumber-report.js
 
       - name: Upload Cucumber HTML report
         uses: actions/upload-artifact@v4
