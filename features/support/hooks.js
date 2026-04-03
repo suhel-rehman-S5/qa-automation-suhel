@@ -36,14 +36,18 @@ Before(async function () {
 
 // ✅ Step-level screenshot on failure — uses buffer directly (no disk I/O needed)
 AfterStep(async function ({ result }) {
-  if (result.status === 'FAILED' && this.page) {
-    console.log('AfterStep: Capturing screenshot for failed step...');
-    try {
-      const screenshot = await this.page.screenshot({ fullPage: true });
-      await this.attach(screenshot, 'image/png');
-      console.log('AfterStep: Screenshot attached successfully.');
-    } catch (err) {
-      console.error('AfterStep: Failed to capture screenshot:', err);
+  if (result.status === 'FAILED') {
+    if (this.page) {
+      console.log('AfterStep: Capturing screenshot for failed step...');
+      try {
+        const screenshot = await this.page.screenshot({ fullPage: true });
+        await this.attach(screenshot, 'image/png');
+        console.log('AfterStep: Screenshot attached successfully.');
+      } catch (err) {
+        console.error('AfterStep: Failed to capture screenshot:', err);
+      }
+    } else {
+      console.warn('AfterStep: this.page is undefined, skipping screenshot.');
     }
   }
 });
