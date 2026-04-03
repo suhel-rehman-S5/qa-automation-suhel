@@ -11,9 +11,9 @@ on:
         options:
           - torrid
           - boden
-  push:
-    branches:
-      - main
+  # push:
+  #   branches:
+  #     - main
 
 jobs:
   test:

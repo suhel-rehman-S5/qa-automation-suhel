@@ -43,7 +43,7 @@ export default defineConfig({
       name: 'chromium',
       use: { 
         ...devices['Desktop Chrome'],
-        headless:false,
+        headless:true,
         screenshot:'on',
         ignoreHTTPSErrors: true,
         permissions:['geolocation'],
