@@ -1,17 +1,41 @@
 # Playwright + Cucumber Automation Framework
 
-This repository provides a robust, scalable end-to-end (E2E) automation framework using [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. It is designed for modern web application testing, with advanced reporting and CI/CD integration.
+## Executive Summary
+
+This repository provides a robust, scalable, and maintainable end-to-end (E2E) automation framework for web applications, built on [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. The framework is designed to support rapid expansion across all S5 Stratos modules and can be adapted for any modern web application. It enables clear communication between technical and non-technical stakeholders through BDD, and supports advanced reporting and CI/CD integration.
 
 ---
 
-## Features
+
+---
+
+## Technology Stack
+
+- **Framework:** Playwright v1.58.2
+- **BDD:** Cucumber.js v12.7.0
+- **Language:** JavaScript (Node.js)
+- **Reporting:** cucumber-html-reporter v7.2.0
+- **Environment Management:** dotenv v17.3.1
+
+---
+
+## Features & Capabilities
 
 - **Playwright** for fast, reliable browser automation
 - **Cucumber.js** for BDD-style feature files and step definitions
 - **Page Object Model (POM)** for maintainable, reusable test code
-- **Automated authentication** with session management
-- **Rich HTML and JSON reporting** with screenshots on failure
-- **CI/CD ready**: GitHub Actions workflow and email integration
+- **Automated authentication** with persistent session state
+- **Comprehensive logging:**
+	- Screenshots on failure
+	- Video recording on failure
+	- Playwright trace files for step-by-step debugging
+- **Rich HTML and JSON reporting** with embedded screenshots
+- **Environment variable management** via `.env` (never commit secrets)
+- **CI/CD ready:** Designed for seamless integration with GitHub Actions and other CI tools
+- **Extensible:** Easily add new modules, browsers, and features
+
+---
+
 
 ---
 
@@ -36,6 +60,7 @@ This repository provides a robust, scalable end-to-end (E2E) automation framewor
 
 ---
 
+
 ## Getting Started
 
 ### 1. Clone & Install
@@ -53,6 +78,7 @@ npm install
 	```sh
 	npx playwright install
 	```
+
 
 ### 3. Run Tests
 
@@ -73,19 +99,40 @@ npm run report
 
 ---
 
+## Playwright Configuration (Default)
+
+| Setting            | Value/Configuration                |
+|--------------------|------------------------------------|
+| Test Directory     | `./tests`                          |
+| Test Timeout       | 50 seconds                         |
+| Parallel Execution | Fully parallel                     |
+| Browser            | Chromium (headless: true)          |
+| Screenshot         | On failure                         |
+| Video Recording    | Retain on failure                  |
+| Trace              | On all runs                        |
+
+All configuration can be customized per project/module as needed.
+
+---
+
+---
+
+
 ## Architecture & Best Practices
 
 ### Page Object Model (POM)
 - All UI interactions are encapsulated in `pages/` classes (e.g., `HindsightingPage.js` extends `BasePage.js`).
 - Step definitions call page methods—no raw selectors in steps.
 
-### Step Definitions & Hooks
-- Step definitions in `features/step_definitions/steps.js` map Gherkin steps to Playwright actions.
-- Hooks in `features/support/hooks.js` handle browser/session setup, authentication, and screenshots on failure.
+### Behavior-Driven Development (BDD)
+- Feature files in `features/` use Gherkin syntax for readable scenarios.
+- Step definitions in `features/step_definitions/` map Gherkin steps to Playwright actions.
+- Hooks in `features/support/` handle browser/session setup, authentication, and screenshots on failure.
 
-### Utilities
-- `tests/utils/authHelper.js`: Handles authentication and session state.
-- `tests/utils/calendarHelper.js`: Selects fiscal week ranges in custom calendars.
+### Utilities & Helpers
+- `tests/utils/authHelper.js`: Handles authentication and session state
+- `tests/utils/calendarHelper.js`: Advanced date picker and fiscal week selection
+- Add new helpers as needed for additional modules/features
 
 ### Reporting
 - Cucumber JSON and HTML reports with embedded screenshots are generated in `reports/`.
@@ -95,13 +142,17 @@ npm run report
 
 ## Continuous Integration (CI) & Email Reporting
 
-- GitHub Actions workflow (see `.github/workflows/test.yml`) runs tests on push/PR.
-- Reports are generated and can be emailed to recipients (see `playwright_CI_Email_Integration.md`).
-- Email credentials are managed via GitHub Secrets.
+- **CI/CD integration is in progress.**
+- The framework is designed for seamless integration with GitHub Actions and other CI/CD tools.
+- Reports can be generated and emailed to stakeholders (see `playwright_CI_Email_Integration.md`).
+- Email credentials and other secrets are managed via GitHub Secrets.
 
 ---
 
-## Adding/Converting Tests
+---
+
+
+## Adding/Converting Tests & Expanding Coverage
 
 - Write new scenarios in Gherkin (`.feature` files in `features/`).
 - Implement step definitions in `features/step_definitions/`.
@@ -117,6 +168,35 @@ npm run report
 - **Screenshots not appearing in reports?** Check `reports/screenshots/` and Cucumber hooks.
 - **Timeouts?** Adjust timeouts in `playwright.config.js` or hooks.
 - **Environment variables?** Use `.env` for secrets, never commit sensitive data.
+
+---
+
+## Project Dependencies
+
+Development:
+- @cucumber/cucumber v12.7.0
+- @playwright/test v1.58.2
+- @types/node v25.3.0
+- cucumber-html-reporter v7.2.0
+
+Production:
+- dotenv v17.3.1
+
+---
+
+## Future Enhancements
+
+- Complete CI/CD pipeline integration (GitHub Actions)
+- Automate stakeholder reporting
+- Expand test coverage to additional S5 Stratos modules
+- Implement multi-browser testing (Firefox, Safari, Edge)
+- Add visual regression testing
+
+---
+
+## Conclusion
+
+This Playwright-based automation framework is designed for rapid expansion, maintainability, and high-quality testing across all S5 Stratos modules and beyond. By following the patterns and structure outlined here, teams can quickly add new features, ensure robust test coverage, and maintain clear communication between technical and non-technical stakeholders.
 
 ---
 
