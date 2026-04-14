@@ -1,0 +1,28 @@
+const { World, setWorldConstructor } = require('@cucumber/cucumber');
+const { chromium } = require('playwright');
+const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
+
+class CustomWorld extends World {
+  async init() {
+    this.browser = await chromium.launch({ headless: true });
+
+    // Temp context solely for authentication — closed immediately after
+    const tempContext = await this.browser.newContext();
+    const tempPage = await tempContext.newPage();
+    await performAuthentication(tempPage);
+    await tempPage.close();
+    await tempContext.close();
+
+    // Real context uses the saved session (storageState)
+    this.context = await this.browser.newContext({ storageState: authFile });
+    this.page = await this.context.newPage();
+  }
+
+  async close() {
+    if (this.page) await this.page.close();
+    if (this.context) await this.context.close();
+    if (this.browser) await this.browser.close();
+  }
+}
+
+setWorldConstructor(CustomWorld);
