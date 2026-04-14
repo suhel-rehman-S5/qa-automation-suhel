@@ -26,7 +26,8 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 - **Page Object Model (POM)** for maintainable, reusable test code
 - **Automated authentication** with persistent session state
 - **Comprehensive logging:**
-	- Screenshots on failure
+	- Step-level screenshots on failure (AfterStep hook)
+	- Final screenshot at the end of every scenario (After hook) for last UI state visibility
 	- Video recording on failure
 	- Playwright trace files for step-by-step debugging
 - **Rich HTML and JSON reporting** with embedded screenshots
@@ -45,7 +46,9 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 ├── features/
 │   ├── *.feature                # Gherkin feature files (BDD scenarios)
 │   ├── step_definitions/        # Step definitions (glue code)
-│   └── support/                 # Hooks, world, and Cucumber setup
+│   └── support/
+│       ├── world.js             # CustomWorld class — browser/session setup
+│       └── hooks.js             # Before/AfterStep/After lifecycle hooks
 ├── pages/                       # Page Object Model classes
 ├── tests/
 │   ├── utils/                   # Test utilities (auth, calendar, etc.)
@@ -73,7 +76,12 @@ npm install
 
 ### 2. Configure Environment
 
-- Copy `.env.example` to `.env` and set required secrets (e.g., `PASSWORD` for authentication).
+- Copy `.env.example` to `.env` and fill in all three required variables:
+	```
+	BASE_URL=https://qa.torrid.oci.s5stratos.com/
+	EMAIL=your.email@s5stratos.com
+	PASSWORD=your_password_here
+	```
 - Ensure Playwright browsers are installed:
 	```sh
 	npx playwright install
@@ -105,7 +113,7 @@ npm run report
 |--------------------|------------------------------------|
 | Test Directory     | `./tests`                          |
 | Test Timeout       | 50 seconds                         |
-| Parallel Execution | Fully parallel                     |
+| Parallel Execution | Controlled by Cucumber runner      |
 | Browser            | Chromium (headless: true)          |
 | Screenshot         | On failure                         |
 | Video Recording    | Retain on failure                  |
@@ -127,10 +135,11 @@ All configuration can be customized per project/module as needed.
 ### Behavior-Driven Development (BDD)
 - Feature files in `features/` use Gherkin syntax for readable scenarios.
 - Step definitions in `features/step_definitions/` map Gherkin steps to Playwright actions.
-- Hooks in `features/support/` handle browser/session setup, authentication, and screenshots on failure.
+- `features/support/world.js` defines `CustomWorld` — handles browser launch, authentication, and context setup per scenario.
+- `features/support/hooks.js` handles lifecycle events: `Before` (init), `AfterStep` (screenshot on failed step), `After` (final screenshot always + browser close).
 
 ### Utilities & Helpers
-- `tests/utils/authHelper.js`: Handles authentication and session state
+- `tests/utils/authHelper.js`: Handles authentication, session persistence, and 8-hour session expiry — re-authenticates automatically when session is stale
 - `tests/utils/calendarHelper.js`: Advanced date picker and fiscal week selection
 - Add new helpers as needed for additional modules/features
 
@@ -178,8 +187,6 @@ Development:
 - @playwright/test v1.58.2
 - @types/node v25.3.0
 - cucumber-html-reporter v7.2.0
-
-Production:
 - dotenv v17.3.1
 
 ---
