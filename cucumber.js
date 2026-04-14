@@ -1,7 +1,6 @@
-console.log("Loaded [cucumber.js](http://_vscodecontentref_/6) config");
 module.exports = {
   default: {
-    require: ['features/support/hooks.js', 'features/step_definitions/steps.js'],
+    require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/steps.js'],
     paths: ['features/**/*.feature'],
     formatOptions: { snippetInterface: 'async-await' },
     format: [
