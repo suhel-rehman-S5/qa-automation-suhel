@@ -6,8 +6,7 @@
  */
 const { BasePage } = require('./BasePage');
 const { selectFiscalWeek } = require('../tests/utils/calendarHelper');
-
-const BASE_URL = 'https://qa.torrid.oci.s5stratos.com/';
+require('dotenv').config();
 
 class HindsightingPage extends BasePage {
   /**
@@ -28,7 +27,6 @@ class HindsightingPage extends BasePage {
     this.datePickerInput = this.datePicker.locator('[data-qa="DatePickerInput"]');
 
     // ── Actions ────────────────────────────────────────────────────────────
-    this.submitButton    = page.getByRole('button', { name: 'Submit' });
     this.confirmButton   = page.getByRole('button').nth(4);
 
     // ── Results / Assertions ───────────────────────────────────────────────
@@ -42,7 +40,7 @@ class HindsightingPage extends BasePage {
    * Open the app and click the Hindsighting nav link
    */
   async open() {
-    await this.navigate(BASE_URL);
+    await this.navigate(process.env.BASE_URL);
     await this.hindsightingNavLink.click();
   }
 
@@ -84,7 +82,6 @@ class HindsightingPage extends BasePage {
    * Click Submit and then the confirm button
    */
   async submitForm() {
-    // await this.submitButton.click();
     await this.confirmButton.click();
   }
 
