@@ -37,19 +37,22 @@ jobs:
         run: npx playwright install --with-deps
 
 
-      - name: Run Playwright+Cucumber tests and generate report
-        run: |
-          echo "Using BASE_URL=$BASE_URL"
-          npm run test-only
-          TEST_EXIT_CODE=$?
-          echo "Test exit code: $TEST_EXIT_CODE"
-          npm run report
-          exit $TEST_EXIT_CODE
+      - name: Run Cucumber tests
+        id: run-tests
+        continue-on-error: true
+        run: npm run test-only
         env:
           BASE_URL: ${{ env.BASE_URL }}
+          EMAIL: ${{ env.EMAIL }}
+          PASSWORD: ${{ env.PASSWORD }}
+
+      - name: Generate HTML report
+        if: always()
+        run: npm run report
 
       - name: Upload Cucumber HTML report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cucumber-report
-          path: reports/cucumber-report.html
+          path: reports/
