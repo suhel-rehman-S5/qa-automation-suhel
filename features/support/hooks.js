@@ -18,9 +18,10 @@ AfterStep(async function ({ result }) {
   }
 });
 
-// Capture final screenshot if scenario failed, then always close the browser
+// Always capture a final screenshot at the end of every scenario (pass or fail)
+// so you can see the last state of the UI in the report
 After(async function ({ result }) {
-  if (result.status === 'FAILED' && this.page) {
+  if (this.page) {
     try {
       const screenshot = await this.page.screenshot({ fullPage: true });
       await this.attach(screenshot, 'image/png');
