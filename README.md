@@ -204,15 +204,3 @@ Development:
 ## Conclusion
 
 This Playwright-based automation framework is designed for rapid expansion, maintainability, and high-quality testing across all S5 Stratos modules and beyond. By following the patterns and structure outlined here, teams can quickly add new features, ensure robust test coverage, and maintain clear communication between technical and non-technical stakeholders.
-
----
-
-## Credits
-
-- Built with [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and [cucumber-html-reporter](https://github.com/gkushang/cucumber-html-reporter).
-
----
-
-## License
-
-ISC
