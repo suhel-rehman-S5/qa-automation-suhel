@@ -4,7 +4,7 @@ const { performAuthentication, authFile } = require('../../tests/utils/authHelpe
 
 class CustomWorld extends World {
   async init() {
-    this.browser = await chromium.launch({ headless: true });
+    this.browser = await chromium.launch({ headless: false });
 
     // Temp context solely for authentication — closed immediately after
     const tempContext = await this.browser.newContext();

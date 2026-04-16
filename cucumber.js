@@ -1,6 +1,6 @@
 module.exports = {
   default: {
-    require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/steps.js'],
+    require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/**/*.js'],
     paths: ['features/**/*.feature'],
     formatOptions: { snippetInterface: 'async-await' },
     format: [
