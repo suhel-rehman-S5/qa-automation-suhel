@@ -21,7 +21,7 @@ const options = {
   jsonFile: 'reports/cucumber-report.json',
   output: reportFile,
   reportSuiteAsScenarios: true,
-  launchReport: true,
+  launchReport: !process.env.CI,
   storeScreenshots: true,   // ✅ Required to embed screenshots in the HTML report
   screenshotsDirectory: 'reports/screenshots/',
   metadata: {

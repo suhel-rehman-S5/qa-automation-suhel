@@ -16,7 +16,7 @@ function isSessionValid() {
 async function performAuthentication(page) {
   const baseUrl = process.env.BASE_URL;
   const email   = process.env.EMAIL;
-  const password = process.env.PASSWORD;
+  const password = Buffer.from(process.env.PASSWORD || '', 'base64').toString('utf8');
 
   const missing = [];
   if (!baseUrl)  missing.push('BASE_URL');

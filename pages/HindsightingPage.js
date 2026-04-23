@@ -49,8 +49,7 @@ class HindsightingPage extends BasePage {
    * @param {string} product
    */
   async selectProduct(product) {
-    await this.productInput.fill(product);
-    await this.page.getByRole('option', { name: product }).click();
+    await this.selectDropdown(this.productInput, product);
   }
 
   /**
@@ -58,8 +57,7 @@ class HindsightingPage extends BasePage {
    * @param {string} location
    */
   async selectLocation(location) {
-    await this.locationInput.fill(location);
-    await this.page.getByRole('option', { name: location }).click();
+    await this.selectDropdown(this.locationInput, location);
   }
 
   /**

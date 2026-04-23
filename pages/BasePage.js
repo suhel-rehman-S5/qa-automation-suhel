@@ -54,6 +54,18 @@ class BasePage {
   async isVisible(locator) {
     return locator.isVisible();
   }
+
+  /**
+   * Fill a text input then wait for and click the matching dropdown option
+   * @param {import('playwright').Locator} inputLocator
+   * @param {string} optionName
+   */
+  async selectDropdown(inputLocator, optionName) {
+    await inputLocator.fill(optionName);
+    const option = this.page.getByRole('option', { name: optionName });
+    await option.waitFor({ state: 'visible' });
+    await option.click();
+  }
 }
 
 module.exports = { BasePage };

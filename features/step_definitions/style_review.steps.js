@@ -18,12 +18,11 @@ When('I navigate to Collection View', async function () {
   await page.navigateToCollectionView();
 });
 
-Then('I should see the data threshold warning message', async function () {
+Then('the data threshold warning should be {string}', async function (expected) {
   const page = getStyleReviewPage(this);
-  await page.verifyThresholdWarningVisible();
-});
-
-Then('I should not see the data threshold warning message', async function () {
-  const page = getStyleReviewPage(this);
-  await page.verifyThresholdWarningNotVisible();
+  if (expected === 'visible') {
+    await page.verifyThresholdWarningVisible();
+  } else {
+    await page.verifyThresholdWarningNotVisible();
+  }
 });

@@ -51,7 +51,6 @@ Then('I should see the check icon', async function () {
 Then('I should see the scope text in the navbar', async function () {
   const page = getHindsightingPage(this);
   const scopeText = await page.getScopeText();
-  console.log('Scope Text:', scopeText);
   expect(scopeText).not.toBeNull();
   expect(scopeText.length).toBeGreaterThan(0);
 });
