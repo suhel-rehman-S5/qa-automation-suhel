@@ -1,4 +1,4 @@
-const { When, Then } = require('@cucumber/cucumber');
+const { When, Then, And } = require('@cucumber/cucumber');
 const { StyleReviewPage } = require('../../pages/StyleReviewPage');
 
 function getStyleReviewPage(world) {
@@ -16,6 +16,26 @@ When('I navigate to Style Review', async function () {
 When('I navigate to Collection View', async function () {
   const page = getStyleReviewPage(this);
   await page.navigateToCollectionView();
+});
+
+When('I navigate to {string} in Style Review', async function (viewName) {
+  const page = getStyleReviewPage(this);
+  await page.navigateToView(viewName);
+});
+
+When('I select {string} from the Group By dropdown', async function (value) {
+  const page = getStyleReviewPage(this);
+  await page.selectGroupByValue(value);
+});
+
+When('I click the {string} Flow Status Toggle', async function (name) {
+  const page = getStyleReviewPage(this);
+  await page.clickFlowStatusToggle(name);
+});
+
+Then('the data should refresh with a spinner and check icon', async function () {
+  const page = getStyleReviewPage(this);
+  await page.verifyDataRefresh();
 });
 
 Then('the data threshold warning should be {string}', async function (expected) {
