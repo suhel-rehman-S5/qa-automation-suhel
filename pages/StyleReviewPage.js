@@ -1,10 +1,6 @@
-/**
- * StyleReviewPage.js
- * Page Object Model for the Style Review feature.
- */
-const { BasePage } = require('./BasePage');
+const { ScopePage } = require('./ScopePage');
 
-class StyleReviewPage extends BasePage {
+class StyleReviewPage extends ScopePage {
   /**
    * @param {import('playwright').Page} page
    */
@@ -21,25 +17,18 @@ class StyleReviewPage extends BasePage {
     this.topTYvsLYViewLink  = page.getByRole('link', { name: ' Top TY vs LY' });
 
     // ── Data Refresh ───────────────────────────────────────────────────────
-    this.groupByDropdown      = page.locator('.s5-MuiFormControl-root.form-control-dropdown').first();
+    this.groupByDropdown  = page.locator('.s5-MuiFormControl-root.form-control-dropdown').first();
     this.flowStatusToggle = (name) => page.getByRole('checkbox', { name });
-    this.spinner              = page.locator('.fas.fa-spinner');
-    this.refreshCheckIcon     = page.locator('.fas.fa-check');
+    this.spinner          = page.locator('.fas.fa-spinner');
 
     // ── Threshold Warning ──────────────────────────────────────────────────
     this.thresholdWarning = page.getByText('Data set is too large to display visually');
   }
 
-  /**
-   * Click the Style Review nav link
-   */
   async navigateToStyleReview() {
     await this.styleReviewLink.click();
   }
 
-  /**
-   * Click the Collection View link
-   */
   async navigateToCollectionView() {
     await this.collectionViewLink.click();
   }
@@ -53,9 +42,9 @@ class StyleReviewPage extends BasePage {
       'Flow Type':       this.flowTypeViewLink,
       'Top TY vs LY':    this.topTYvsLYViewLink,
     };
-    await this.waitForVisible(this.refreshCheckIcon);
+    await this.waitForVisible(this.checkIcon);
     await links[viewName].click();
-    await this.waitForVisible(this.refreshCheckIcon);
+    await this.waitForVisible(this.checkIcon);
   }
 
   async selectGroupByValue(value) {
@@ -69,19 +58,13 @@ class StyleReviewPage extends BasePage {
 
   async verifyDataRefresh() {
     await this.waitForVisible(this.spinner);
-    await this.waitForVisible(this.refreshCheckIcon);
+    await this.waitForVisible(this.checkIcon);
   }
 
-  /**
-   * Assert the threshold warning message is visible
-   */
   async verifyThresholdWarningVisible() {
     await this.waitForVisible(this.thresholdWarning);
   }
 
-  /**
-   * Assert the threshold warning message is not visible
-   */
   async verifyThresholdWarningNotVisible() {
     await this.waitForHidden(this.thresholdWarning);
   }

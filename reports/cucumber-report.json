@@ -21,7 +21,7 @@
             "arguments": [],
             "keyword": "When ",
             "line": 5,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -163,7 +163,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 5,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -243,7 +243,7 @@
             "line": 11,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -256,7 +256,7 @@
             "line": 12,
             "name": "I navigate to Collection View",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:16"
+              "location": "features/step_definitions/style_review.steps.js:20"
             },
             "result": {
               "status": "skipped",
@@ -269,7 +269,7 @@
             "line": 13,
             "name": "the data threshold warning should be \"visible\"",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:41"
+              "location": "features/step_definitions/style_review.steps.js:45"
             },
             "result": {
               "status": "skipped",
@@ -320,7 +320,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 5,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -400,7 +400,7 @@
             "line": 11,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -413,7 +413,7 @@
             "line": 12,
             "name": "I navigate to Collection View",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:16"
+              "location": "features/step_definitions/style_review.steps.js:20"
             },
             "result": {
               "status": "skipped",
@@ -426,7 +426,7 @@
             "line": 13,
             "name": "the data threshold warning should be \"not visible\"",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:41"
+              "location": "features/step_definitions/style_review.steps.js:45"
             },
             "result": {
               "status": "skipped",
@@ -477,7 +477,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 22,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -557,7 +557,7 @@
             "line": 28,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -570,7 +570,7 @@
             "line": 29,
             "name": "I navigate to \"Collection View\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -583,7 +583,7 @@
             "line": 30,
             "name": "I select \"Back Type\" from the Group By dropdown",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:26"
+              "location": "features/step_definitions/style_review.steps.js:30"
             },
             "result": {
               "status": "skipped",
@@ -596,7 +596,7 @@
             "line": 31,
             "name": "the data should refresh with a spinner and check icon",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:40"
             },
             "result": {
               "status": "skipped",
@@ -643,7 +643,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 22,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -723,7 +723,7 @@
             "line": 28,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -736,7 +736,7 @@
             "line": 29,
             "name": "I navigate to \"Canvas View\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -749,7 +749,7 @@
             "line": 30,
             "name": "I select \"Back Type\" from the Group By dropdown",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:26"
+              "location": "features/step_definitions/style_review.steps.js:30"
             },
             "result": {
               "status": "skipped",
@@ -762,7 +762,7 @@
             "line": 31,
             "name": "the data should refresh with a spinner and check icon",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:40"
             },
             "result": {
               "status": "skipped",
@@ -809,7 +809,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 22,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -889,7 +889,7 @@
             "line": 28,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -902,7 +902,7 @@
             "line": 29,
             "name": "I navigate to \"Summary View\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -915,7 +915,7 @@
             "line": 30,
             "name": "I select \"Back Type\" from the Group By dropdown",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:26"
+              "location": "features/step_definitions/style_review.steps.js:30"
             },
             "result": {
               "status": "skipped",
@@ -928,7 +928,7 @@
             "line": 31,
             "name": "the data should refresh with a spinner and check icon",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:40"
             },
             "result": {
               "status": "skipped",
@@ -975,7 +975,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 22,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -1055,7 +1055,7 @@
             "line": 28,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -1068,7 +1068,7 @@
             "line": 29,
             "name": "I navigate to \"Grid View\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -1081,7 +1081,7 @@
             "line": 30,
             "name": "I select \"Back Type\" from the Group By dropdown",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:26"
+              "location": "features/step_definitions/style_review.steps.js:30"
             },
             "result": {
               "status": "skipped",
@@ -1094,7 +1094,7 @@
             "line": 31,
             "name": "the data should refresh with a spinner and check icon",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:40"
             },
             "result": {
               "status": "skipped",
@@ -1141,7 +1141,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 42,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -1221,7 +1221,7 @@
             "line": 48,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -1234,7 +1234,7 @@
             "line": 49,
             "name": "I navigate to \"Flow Type\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -1247,20 +1247,7 @@
             "line": 50,
             "name": "I click the \"New\" Flow Status Toggle",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:31"
-            },
-            "result": {
-              "status": "skipped",
-              "duration": 0
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "Then ",
-            "line": 51,
-            "name": "the data should refresh with a spinner and check icon",
-            "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:35"
             },
             "result": {
               "status": "skipped",
@@ -1311,7 +1298,7 @@
             "arguments": [],
             "keyword": "Given ",
             "line": 42,
-            "name": "I open the Hindsighting page",
+            "name": "I open the \"Bottom Up\" module",
             "match": {
               "location": "features/step_definitions/steps.js:16"
             },
@@ -1391,7 +1378,7 @@
             "line": 48,
             "name": "I navigate to Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:11"
+              "location": "features/step_definitions/style_review.steps.js:15"
             },
             "result": {
               "status": "skipped",
@@ -1404,7 +1391,7 @@
             "line": 49,
             "name": "I navigate to \"Top TY vs LY\" in Style Review",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:21"
+              "location": "features/step_definitions/style_review.steps.js:25"
             },
             "result": {
               "status": "skipped",
@@ -1417,20 +1404,7 @@
             "line": 50,
             "name": "I click the \"New\" Flow Status Toggle",
             "match": {
-              "location": "features/step_definitions/style_review.steps.js:31"
-            },
-            "result": {
-              "status": "skipped",
-              "duration": 0
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "Then ",
-            "line": 51,
-            "name": "the data should refresh with a spinner and check icon",
-            "match": {
-              "location": "features/step_definitions/style_review.steps.js:36"
+              "location": "features/step_definitions/style_review.steps.js:35"
             },
             "result": {
               "status": "skipped",

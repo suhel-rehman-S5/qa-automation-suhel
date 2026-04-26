@@ -1,6 +1,10 @@
 const { When, Then, And } = require('@cucumber/cucumber');
 const { StyleReviewPage } = require('../../pages/StyleReviewPage');
 
+/**
+ * @param {any} world
+ * @returns {StyleReviewPage}
+ */
 function getStyleReviewPage(world) {
   if (!world.styleReviewPage) {
     world.styleReviewPage = new StyleReviewPage(world.page);

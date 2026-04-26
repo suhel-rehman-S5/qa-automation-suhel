@@ -2,7 +2,7 @@ Feature: Style Review
 
   @smoke @style-review @collection-view
   Scenario Outline: 1.3.1 - Collection View threshold warning for <product>
-    Given I open the Hindsighting page
+    Given I open the "Bottom Up" module
     And I select "<product>" as Product
     And I select "Torrid" as Location
     And I open the Hindsighting period date picker
@@ -19,7 +19,7 @@ Feature: Style Review
 
   @style-review @data-refresh
   Scenario Outline: <id> - <view> - Data Refresh
-    Given I open the Hindsighting page
+    Given I open the "Bottom Up" module
     And I select "048. Wovens" as Product
     And I select "Torrid" as Location
     And I open the Hindsighting period date picker
@@ -39,7 +39,7 @@ Feature: Style Review
 
   @style-review @data-refresh @wip
   Scenario Outline: <id> - <view> - Data Refresh
-    Given I open the Hindsighting page
+    Given I open the "Bottom Up" module
     And I select "048. Wovens" as Product
     And I select "Torrid" as Location
     And I open the Hindsighting period date picker
