@@ -63,7 +63,6 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 
 ---
 
-
 ## Getting Started
 
 ### 1. Clone & Install
@@ -76,33 +75,34 @@ npm install
 
 ### 2. Configure Environment
 
-- Copy `.env.example` to `.env` and fill in all three required variables:
-	```
-	BASE_URL=https://qa.torrid.oci.s5stratos.com/
-	EMAIL=your.email@s5stratos.com
-	PASSWORD=your_password_here
-	```
-- Ensure Playwright browsers are installed:
-	```sh
-	npx playwright install
-	```
+Copy `.env.example` to `.env` and fill in the required variables:
 
+```
+BASE_URL=https://qa.torrid.oci.s5stratos.com/
+EMAIL=your.email@s5stratos.com
+PASSWORD=your_password_here
+```
+
+Install Playwright browsers:
+
+```sh
+npx playwright install
+```
 
 ### 3. Run Tests
 
-**BDD (Cucumber) Tests:**
-
 ```sh
+# Run all tests
 npm test
-# or
-npm run test-only
-```
 
-**Generate HTML Report:**
+# Run a specific feature
+npx cucumber-js features/style_review.feature
 
-```sh
+# Run by tag
+npx cucumber-js --tags "@data-refresh" features/style_review.feature
+
+# Generate HTML report only
 npm run report
-# Output: reports/cucumber-report-<timestamp>.html
 ```
 
 ---
@@ -129,8 +129,34 @@ All configuration can be customized per project/module as needed.
 ## Architecture & Best Practices
 
 ### Page Object Model (POM)
-- All UI interactions are encapsulated in `pages/` classes (e.g., `HindsightingPage.js` extends `BasePage.js`).
-- Step definitions call page methods—no raw selectors in steps.
+
+All page objects follow a three-layer inheritance chain:
+
+```
+BasePage.js       — generic Playwright utilities (waitForVisible, getText, etc.)
+    ↑
+ScopePage.js      — shared scope interactions used across all modules:
+                    openModule(), selectProduct(), selectLocation(),
+                    openDatePicker(), selectFiscalWeek(), submitForm(),
+                    waitForCheckIcon(), getScopeText()
+    ↑
+<ModulePage>.js   — module-specific locators and interactions
+                    e.g. StyleReviewPage.js
+```
+
+When adding a new module (e.g. Assortment Build), extend `ScopePage` — all scope form interactions are inherited automatically.
+
+Step definitions call page methods only — no raw selectors in steps.
+
+### BDD Step Design
+
+Steps are written to be dynamic and reusable:
+
+```gherkin
+When I open the "Bottom Up" module          # parameterized — also accepts "Top Down"
+And I select "Back Type" from the Group By dropdown
+And I click the "New" Flow Status Toggle
+```
 
 ### Behavior-Driven Development (BDD)
 - Feature files in `features/` use Gherkin syntax for readable scenarios.
@@ -149,43 +175,25 @@ All configuration can be customized per project/module as needed.
 
 ---
 
-## Continuous Integration (CI) & Email Reporting
+## Continuous Integration (CI)
 
-- **CI/CD integration is in progress.**
-- The framework is designed for seamless integration with GitHub Actions and other CI/CD tools.
-- Reports can be generated and emailed to stakeholders (see `playwright_CI_Email_Integration.md`).
-- Email credentials and other secrets are managed via GitHub Secrets.
+CI/CD integration is in progress. The framework is designed for GitHub Actions. Reports can be generated and emailed to stakeholders. Secrets are managed via GitHub Secrets — never commit `.env`.
 
 ---
 
----
+## Troubleshooting
 
-
-## Adding/Converting Tests & Expanding Coverage
-
-- Write new scenarios in Gherkin (`.feature` files in `features/`).
-- Implement step definitions in `features/step_definitions/`.
-- Add or extend page objects in `pages/`.
-- Utilities and helpers go in `tests/utils/`.
-- Legacy Playwright specs (e.g., `test1.spec.js`) can be referenced for migration.
-
----
-
-## Troubleshooting & FAQ
-
-- **Authentication issues?** Ensure `.env` is set and session file is valid.
-- **Screenshots not appearing in reports?** Check `reports/screenshots/` and Cucumber hooks.
-- **Timeouts?** Adjust timeouts in `playwright.config.js` or hooks.
-- **Environment variables?** Use `.env` for secrets, never commit sensitive data.
+- **Auth issues** — ensure `.env` is set and session file is valid
+- **Screenshots missing** — check `reports/screenshots/` and Cucumber hooks
+- **Timeouts** — adjust in `playwright.config.js` or step-level `{ timeout }` options
+- **Undefined steps** — run `npx cucumber-js --dry-run` to catch missing step definitions early
 
 ---
 
 ## Project Dependencies
 
-Development:
 - @cucumber/cucumber v12.7.0
 - @playwright/test v1.58.2
-- @types/node v25.3.0
 - cucumber-html-reporter v7.2.0
 - dotenv v17.3.1
 
