@@ -4,16 +4,10 @@ const { performAuthentication, authFile } = require('../../tests/utils/authHelpe
 
 class CustomWorld extends World {
   async init() {
+    // Performs token injection login on first call; no-op on subsequent scenarios
+    await performAuthentication();
+
     this.browser = await chromium.launch({ headless: false });
-
-    // Temp context solely for authentication — closed immediately after
-    const tempContext = await this.browser.newContext();
-    const tempPage = await tempContext.newPage();
-    await performAuthentication(tempPage);
-    await tempPage.close();
-    await tempContext.close();
-
-    // Real context uses the saved session (storageState)
     this.context = await this.browser.newContext({ storageState: authFile });
     this.page = await this.context.newPage();
   }

@@ -1,0 +1,5 @@
+{
+  "deploymentUrl": "BASE_URL",
+  "accessToken": "ACCESS_TOKEN",
+  "accessTokenExpire": "ACCESS_TOKEN_EXPIRE"
+}
