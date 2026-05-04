@@ -8,17 +8,14 @@
  * @param {string} [endFiscal]                  - e.g. "2024-W30" (optional — omit for single week)
  */
 async function selectFiscalWeek(scope, page, startFiscal, endFiscal) {
-    // 1. Select the Start Week
     console.log(`--- Selecting Start Week: ${startFiscal} ---`);
     await navigateAndClick(scope, page, startFiscal);
 
-    // 2. Select the End Week (only if provided)
     if (endFiscal) {
         console.log(`--- Selecting End Week: ${endFiscal} ---`);
         await navigateAndClick(scope, page, endFiscal);
     }
 
-    // 3. Click the confirm checkmark button if visible
     const confirmBtn = scope.locator('.fa-check, .DayPicker-Confirm').first();
     if (await confirmBtn.isVisible()) {
         await confirmBtn.click();
@@ -34,25 +31,24 @@ async function selectFiscalWeek(scope, page, startFiscal, endFiscal) {
  * @param {string} fiscalString  - e.g. "2024-W26"
  */
 async function navigateAndClick(scope, page, fiscalString) {
-    // Guard: catch undefined/null early with a clear message
     if (!fiscalString) {
-        throw new Error(`navigateAndClick received an invalid fiscalString: "${fiscalString}". Check that both start and end weeks are passed correctly.`);
+        throw new Error(`navigateAndClick received an invalid fiscalString: "${fiscalString}".`);
     }
 
-    // 1. Parse input — supports both "2024-W26" and "2024_W26"
+    // Parse "2024-W26" or "2024_W26"
     const separator = fiscalString.includes('-') ? '-' : '_';
     const [targetYear, targetWeek] = fiscalString.split(separator);
     const targetWeekNum = parseInt(targetWeek.replace('W', ''));
     const targetYearInt = parseInt(targetYear);
 
     if (!targetYear || !targetWeek || isNaN(targetWeekNum) || isNaN(targetYearInt)) {
-        throw new Error(`Could not parse fiscalString: "${fiscalString}". Expected format: "2024-W26" or "2024_W26".`);
+        throw new Error(`Could not parse fiscalString: "${fiscalString}". Expected format: "2024-W26".`);
     }
 
-    // 2. Locators inside the picker
+    // Two-pane DayPicker: one prev button (far left), one next button (far right)
     const monthHeader = scope.locator('.DayPicker-Caption').first();
-    const prevButton  = scope.locator('.DayPicker-NavButton--prev');
-    const nextButton  = scope.locator('.DayPicker-NavButton--next');
+    const prevButton  = scope.locator('.DayPicker-NavButton--prev').first();
+    const nextButton  = scope.locator('.DayPicker-NavButton--next').last();
 
     let safetyNet = 0;
 
@@ -61,15 +57,17 @@ async function navigateAndClick(scope, page, fiscalString) {
         const yearMatch  = headerText.match(/\d{4}/);
         if (!yearMatch) throw new Error(`Could not find year in calendar header: "${headerText}"`);
 
-        const currentYear = parseInt(yearMatch[0]);
+        const currentYear    = parseInt(yearMatch[0]);
+        const allWeekTexts   = await scope.locator('.DayPicker-WeekNumber').allInnerTexts();
+        const validWeeks     = allWeekTexts.filter(w => /^W\d+$/.test(w));
 
-        // 3. SUCCESS: Is the target week visible in the first month pane?
-        const weekLocator = scope.locator('.DayPicker-Month').first()
-                                 .locator('.DayPicker-WeekNumber', { hasText: targetWeek });
+        // console.log(`  [${safetyNet}] Header: "${headerText}" | Weeks: ${validWeeks.join(', ')} | Target: ${targetWeek}`);
 
-        if (await weekLocator.isVisible()) {
+        // Check if target week is visible in any pane
+        const weekLocator = scope.locator('.DayPicker-WeekNumber', { hasText: targetWeek });
+        if (await weekLocator.first().isVisible()) {
             if (currentYear === targetYearInt) {
-                await weekLocator
+                await weekLocator.first()
                     .locator('xpath=..')
                     .locator('.DayPicker-Day:not(.DayPicker-Day--outside)')
                     .first()
@@ -79,31 +77,38 @@ async function navigateAndClick(scope, page, fiscalString) {
             }
         }
 
-        // 4. NAVIGATION: Move calendar in the right direction
+        // Navigate in the right direction
         if (currentYear > targetYearInt) {
+            // console.log(`  → year ${currentYear} > ${targetYearInt}, clicking PREV`);
             await prevButton.click();
         } else if (currentYear < targetYearInt) {
+            console.log(`  → year ${currentYear} < ${targetYearInt}, clicking NEXT`);
             await nextButton.click();
-        } else {
-            // Same year — use visible week numbers to decide direction
-            const weekNumbers    = await scope.locator('.DayPicker-Month').first()
-                                              .locator('.DayPicker-WeekNumber').allInnerTexts();
-            const firstValidWeek = weekNumbers.find(w => /^W\d+$/.test(w));
+        } else if (validWeeks.length > 0) {
+            // Same year — determine direction from visible week range
+            const firstNum = parseInt(validWeeks[0].replace('W', ''));
+            const lastNum  = parseInt(validWeeks[validWeeks.length - 1].replace('W', ''));
 
-            if (firstValidWeek) {
-                const currentVisibleWeekNum = parseInt(firstValidWeek.replace('W', ''));
-                if (currentVisibleWeekNum > targetWeekNum) {
-                    await prevButton.click();
-                } else {
-                    await nextButton.click();
-                }
+            // Year-boundary wrap: calendar shows high weeks (e.g. W48-W52) AND low weeks (e.g. W01-W04)
+            // In this case, low-numbered targets are AHEAD in time (go NEXT),
+            // high-numbered targets are BEHIND in time (go PREV).
+            const isWrapping = lastNum < firstNum;
+            const goNext = isWrapping
+                ? targetWeekNum <= 26                // low weeks are ahead of the year boundary
+                : targetWeekNum > lastNum;           // target is beyond what's currently shown
+
+            console.log(`  → weeks ${validWeeks[0]}..${validWeeks[validWeeks.length - 1]}, wrap=${isWrapping}, target W${targetWeekNum}, clicking ${goNext ? 'NEXT' : 'PREV'}`);
+            if (goNext) {
+                await nextButton.click();
             } else {
-                await nextButton.click(); // Fallback
+                await prevButton.click();
             }
+        } else {
+            console.log(`  → no valid weeks found, clicking NEXT (fallback)`);
+            await nextButton.click();
         }
 
-        // 5. Wait for calendar animation before next loop iteration
-        await page.waitForTimeout(300);
+        await page.waitForTimeout(600);
         safetyNet++;
     }
 

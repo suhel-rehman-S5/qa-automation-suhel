@@ -12,7 +12,8 @@ class StyleReviewPage extends ScopePage {
     this.collectionViewLink = page.getByRole('link', { name: ' Collection View' });
     this.canvasViewLink     = page.getByRole('link', { name: ' Canvas View' });
     this.summaryViewLink    = page.getByRole('link', { name: ' Summary View' });
-    this.gridViewLink       = page.getByRole('link', { name: ' Grid View' });
+    // this.gridViewLink       = page.locator('[data-qa="GridView-link"]');
+    this.gridViewLink = page.locator('a[href$="style-review/grid-view"]');
     this.flowTypeViewLink   = page.getByRole('link', { name: ' Flow Type' });
     this.topTYvsLYViewLink  = page.getByRole('link', { name: ' Top TY vs LY' });
 
