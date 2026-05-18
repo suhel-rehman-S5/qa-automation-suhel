@@ -4,23 +4,23 @@ on:
   workflow_dispatch:
     inputs:
       client:
-        description: 'Client (torrid or boden)'
+        description: 'Client environment to test against'
         required: true
         default: 'torrid'
         type: choice
         options:
           - torrid
           - boden
-  # push:
-  #   branches:
-  #     - main
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     env:
-      CLIENT: ${{ github.event.inputs.client || 'torrid' }}
+      CLIENT: ${{ github.event.inputs.client }}
       BASE_URL: ${{ github.event.inputs.client == 'boden' && 'https://qa.boden.oci.s5stratos.com/' || 'https://qa.torrid.oci.s5stratos.com/' }}
+      CLIENT_ENV: ${{ github.event.inputs.client == 'boden' && 'bdn' || 'trd' }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,26 +33,65 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
 
+      # Write OCI config — values copied from assortmentui run-e2e.yml
+      - name: Write OCI config file
+        uses: DamianReeves/write-file-action@v1.3
+        with:
+          path: ${{ github.workspace }}/oci.config
+          contents: |
+            [DEFAULT]
+            user=ocid1.user.oc1..aaaaaaaafc5qygj56rb3ctia427aa4h3ce32fyrfskjqig5unvo2tedjacva
+            fingerprint=73:c7:5a:f2:03:a4:3d:f1:ba:44:66:09:ac:99:2b:15
+            tenancy=ocid1.tenancy.oc1..aaaaaaaa4lvcdln5l64nacislbs32k5r4vxgieg57xmnciyrj755kovld3dq
+            region=us-chicago-1
+            key_file=${{ github.workspace }}/oci.pem
+
+      - name: Write OCI private key
+        run: |
+          cat <<'EOF' > "${{ github.workspace }}/oci.pem"
+          ${{ secrets.OCI_AUTOMATION_USER_KEY }}
+          EOF
+          chmod 600 ${{ github.workspace }}/oci.config
+          chmod 600 ${{ github.workspace }}/oci.pem
+
+      # Authenticate to GCR to pull the private cred-helper Docker image
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCR_SA_KEY }}
+
+      - name: Configure Docker for GCR
+        run: gcloud auth configure-docker gcr.io --quiet
+
+      # Option C — pull and run the existing cred-helper image from assortmentui
+      - name: Get credentials via e2e-cred-helper
+        run: |
+          docker run \
+            -v ${{ github.workspace }}:${{ github.workspace }} \
+            gcr.io/s5s-big-hot-k8s/assortment-e2e-cred-helper:latest \
+            --oci-config-path ${{ github.workspace }}/oci.config \
+            --compartment ${{ secrets.OCI_COMPARTMENT_ID }} \
+            --environment ${{ env.CLIENT_ENV }} \
+            --deployment ${{ env.BASE_URL }} > ${{ github.workspace }}/cred-output.txt
+
+          # Load ACCESS_TOKEN and ACCESS_TOKEN_EXPIRE into GitHub env
+          cat ${{ github.workspace }}/cred-output.txt >> $GITHUB_ENV
 
       - name: Run Cucumber tests
-        id: run-tests
-        continue-on-error: true
         run: npm run test-only
         env:
           BASE_URL: ${{ env.BASE_URL }}
-          EMAIL: ${{ env.EMAIL }}
-          PASSWORD: ${{ env.PASSWORD }}
 
       - name: Generate HTML report
         if: always()
         run: npm run report
 
-      - name: Upload Cucumber HTML report
+      - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-report
+          name: cucumber-report-${{ github.event.inputs.client }}-${{ github.run_number }}
           path: reports/

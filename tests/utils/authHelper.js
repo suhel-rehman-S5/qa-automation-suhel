@@ -1,4 +1,12 @@
 'use strict';
+
+// Handles browser session creation via access token injection.
+//
+// The app reads ?injectAccessToken and ?injectAccessTokenExpire from the URL
+// on load and stores the token in localStorage. We capture that browser state
+// (localStorage + cookies) and save it to .auth/loggedIn.json so all scenarios
+// can reuse the same authenticated session without re-injecting every time.
+
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -8,8 +16,8 @@ const authFile = '.auth/loggedIn.json';
 exports.authFile = authFile;
 
 async function performAuthentication() {
+  // Session already exists — reuse it (created once per run in BeforeAll)
   if (fs.existsSync(authFile)) {
-    console.log('Reusing existing auth session...');
     return;
   }
 
@@ -19,13 +27,17 @@ async function performAuthentication() {
 
   if (!accessToken) {
     throw new Error(
-      'ACCESS_TOKEN is not set. Add it to .env for local dev, ' +
-      'or ensure globalSetup acquired it from GCP for CI.'
+      'ACCESS_TOKEN is not set.\n' +
+      '  Local dev: add ACCESS_TOKEN to your .env file\n' +
+      '  CI: ensure GCP discovery succeeded in globalSetup'
     );
   }
+
   if (!accessTokenExpire) {
     throw new Error(
-      'ACCESS_TOKEN_EXPIRE is not set. Add the token expiry unix timestamp to .env.'
+      'ACCESS_TOKEN_EXPIRE is not set.\n' +
+      '  Local dev: add ACCESS_TOKEN_EXPIRE (unix ms timestamp) to your .env file\n' +
+      '  CI: ensure GCP discovery succeeded in globalSetup'
     );
   }
 
@@ -35,8 +47,7 @@ async function performAuthentication() {
   const context = await browser.newContext();
   const page = await context.newPage();
 
-  // App reads ?injectAccessToken and ?injectAccessTokenExpire on load,
-  // stores the token in localStorage as access_token.
+  // App reads these query params on load and stores the token in localStorage
   const injectUrl =
     `${baseUrl}?injectAccessToken=${accessToken}` +
     `&injectAccessTokenExpire=${accessTokenExpire}`;
@@ -44,7 +55,7 @@ async function performAuthentication() {
   console.log('Injecting access token via URL...');
   await page.goto(injectUrl);
   await context.storageState({ path: authFile });
-  console.log('Auth session saved to:', authFile);
+  console.log('Auth session saved to', authFile);
 
   await browser.close();
 }
