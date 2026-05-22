@@ -23,7 +23,7 @@ Feature: Style Review
     And I select "048. Wovens" as Product
     And I select "Torrid" as Location
     And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W26" to "2024-W30"
+    And I select fiscal week "2024-W01" to "2024-W10"
     And I submit the form
     When I navigate to Style Review
     And I navigate to "<view>" in Style Review
@@ -37,18 +37,18 @@ Feature: Style Review
       | 1.3.8  | Summary View    | Back Type |
       | 1.3.11 | Grid View       | Back Type |
 
-  @style-review @data-refresh @wip
-  Scenario Outline: <id> - <view> - Data Refresh
+  @style-review @data-refresh
+  Scenario Outline: <id> - <view> - Flow Status Data Refresh
     Given I open the "Bottom Up" module
     And I select "048. Wovens" as Product
     And I select "Torrid" as Location
     And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W26" to "2024-W30"
+    And I select fiscal week "2025-W05" to "2025-W10"
     And I submit the form
     When I navigate to Style Review
     And I navigate to "<view>" in Style Review
     And I click the "<toggle>" Flow Status Toggle
-    # Then the data should refresh with a spinner and check icon
+    Then the data should refresh with a spinner and check icon
 
     Examples:
       | id     | view         | toggle |

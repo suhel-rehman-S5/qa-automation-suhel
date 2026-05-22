@@ -4,8 +4,9 @@ const { performAuthentication, authFile } = require('../../tests/utils/authHelpe
 
 class CustomWorld extends World {
   async init() {
-    this.browser = await chromium.launch({ headless: false });
 
+    this.browser = await chromium.launch({ headless: false, args: ['--start-maximized'] });
+    
     // Temp context solely for authentication — closed immediately after
     const tempContext = await this.browser.newContext();
     const tempPage = await tempContext.newPage();
@@ -14,7 +15,7 @@ class CustomWorld extends World {
     await tempContext.close();
 
     // Real context uses the saved session (storageState)
-    this.context = await this.browser.newContext({ storageState: authFile });
+    this.context = await this.browser.newContext({ storageState: authFile, viewport: null });
     this.page = await this.context.newPage();
   }
 

@@ -1,12 +1,17 @@
+const environments = require('./config/environments');
+const envTags = Object.keys(environments).map(k => `@${k}`).join(' or ');
+
+const shared = {
+  require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/**/*.js'],
+  paths: ['features/**/*.feature'],
+  formatOptions: { snippetInterface: 'async-await' },
+  format: [
+    'progress',
+    'json:reports/cucumber-report.json'
+  ],
+};
+
 module.exports = {
-  default: {
-    require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/**/*.js'],
-    paths: ['features/**/*.feature'],
-    formatOptions: { snippetInterface: 'async-await' },
-    format: [
-      'progress', // or 'summary'
-      'json:reports/cucumber-report.json'
-    ],
-    // defaultTimeout: 50000 // (optional, not needed for step timeouts)
-  }
+  default: shared,
+  local: { ...shared, tags: envTags },
 };

@@ -5,5 +5,13 @@
   "cucumberautocomplete.syncfeatures": "features/**/*.feature",
   "cucumberautocomplete.strictGherkinCompletion": true,
   "cucumberautocomplete.smartSnippets": true,
-  "cucumberautocomplete.onTypeFormat": true
+  "cucumberautocomplete.onTypeFormat": true,
+
+  "cucumber.features": [
+    "features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "features/support/**/*.js",
+    "features/step_definitions/**/*.js"
+  ]
 }

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "cucumber-js && node generate-cucumber-report.js",
     "test-only": "cucumber-js",
+    "test:local": "cucumber-js --profile local",
     "report": "node generate-cucumber-report.js"
   },
   "keywords": [],
