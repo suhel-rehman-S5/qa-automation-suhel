@@ -76,7 +76,7 @@ async function getTokenFromOci() {
 
   const accessToken = tokenRes.data.access_token;
   // expires_in is in seconds — convert to unix ms timestamp
-  const accessTokenExpire = String(Date.now() + tokenRes.data.expires_in * 1000);
+  const accessTokenExpire = String(Math.floor(Date.now() / 1000) + tokenRes.data.expires_in);
 
   return { accessToken, accessTokenExpire };
 }

@@ -13,9 +13,12 @@ class CustomWorld extends World {
   }
 
   async close() {
-    if (this.page) await this.page.close();
-    if (this.context) await this.context.close();
-    if (this.browser) await this.browser.close();
+    if (this.page) { try { await this.page.close(); } catch (_) {} }
+    if (this.context) { try { await this.context.close(); } catch (_) {} }
+    if (this.browser) { try { await this.browser.close(); } catch (_) {} }
+    this.page = null;
+    this.context = null;
+    this.browser = null;
   }
 }
 

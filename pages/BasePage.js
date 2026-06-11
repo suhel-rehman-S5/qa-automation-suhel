@@ -60,7 +60,14 @@ class BasePage {
    * @param {import('playwright').Locator} inputLocator
    * @param {string} optionName
    */
-  async selectDropdown(inputLocator, optionName) {
+  async selectDropdown(inputLocator, optionName, timeout = 60000) {
+    await inputLocator.waitFor({ state: 'visible', timeout });
+    // Fields are disabled while the app fetches scope data — wait until enabled
+    await this.page.waitForFunction(
+      (el) => !el.disabled,
+      await inputLocator.elementHandle(),
+      { timeout }
+    );
     await inputLocator.fill(optionName);
     const option = this.page.getByRole('option', { name: optionName });
     await option.waitFor({ state: 'visible' });

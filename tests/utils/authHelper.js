@@ -36,7 +36,7 @@ async function performAuthentication() {
   if (!accessTokenExpire) {
     throw new Error(
       'ACCESS_TOKEN_EXPIRE is not set.\n' +
-      '  Local dev: add ACCESS_TOKEN_EXPIRE (unix ms timestamp) to your .env file\n' +
+      '  Local dev: add ACCESS_TOKEN_EXPIRE (unix seconds timestamp) to your .env file\n' +
       '  CI: ensure GCP discovery succeeded in globalSetup'
     );
   }
@@ -54,6 +54,7 @@ async function performAuthentication() {
 
   console.log('Injecting access token via URL...');
   await page.goto(injectUrl);
+  // await page.goto(injectUrl, { waitUntil: 'networkidle' });
   await context.storageState({ path: authFile });
   console.log('Auth session saved to', authFile);
 
