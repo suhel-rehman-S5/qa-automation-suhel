@@ -50,6 +50,10 @@ async function navigateAndClick(scope, page, fiscalString) {
     const prevButton  = scope.locator('.DayPicker-NavButton--prev').first();
     const nextButton  = scope.locator('.DayPicker-NavButton--next').last();
 
+    // DayPicker nav buttons use hover-based CSS visibility. Move the mouse over the
+    // calendar body so the buttons remain visible throughout navigation.
+    await scope.hover({ force: true });
+
     let safetyNet = 0;
 
     while (safetyNet < 48) {
@@ -77,13 +81,15 @@ async function navigateAndClick(scope, page, fiscalString) {
             }
         }
 
-        // Navigate in the right direction
+        // Navigate in the right direction.
+        // dispatchEvent bypasses all Playwright actionability checks (including hover-gated
+        // visibility on the DayPicker nav buttons) and fires a native browser click.
         if (currentYear > targetYearInt) {
             // console.log(`  → year ${currentYear} > ${targetYearInt}, clicking PREV`);
-            await prevButton.click();
+            await prevButton.dispatchEvent('click');
         } else if (currentYear < targetYearInt) {
             console.log(`  → year ${currentYear} < ${targetYearInt}, clicking NEXT`);
-            await nextButton.click();
+            await nextButton.dispatchEvent('click');
         } else if (validWeeks.length > 0) {
             // Same year — determine direction from visible week range
             const firstNum = parseInt(validWeeks[0].replace('W', ''));
@@ -99,13 +105,13 @@ async function navigateAndClick(scope, page, fiscalString) {
 
             console.log(`  → weeks ${validWeeks[0]}..${validWeeks[validWeeks.length - 1]}, wrap=${isWrapping}, target W${targetWeekNum}, clicking ${goNext ? 'NEXT' : 'PREV'}`);
             if (goNext) {
-                await nextButton.click();
+                await nextButton.dispatchEvent('click');
             } else {
-                await prevButton.click();
+                await prevButton.dispatchEvent('click');
             }
         } else {
             console.log(`  → no valid weeks found, clicking NEXT (fallback)`);
-            await nextButton.click();
+            await nextButton.dispatchEvent('click');
         }
 
         await page.waitForTimeout(600);

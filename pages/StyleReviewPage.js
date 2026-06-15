@@ -58,7 +58,12 @@ class StyleReviewPage extends ScopePage {
   }
 
   async verifyDataRefresh() {
-    await this.waitForVisible(this.spinner);
+    // Spinner may not appear for fast refreshes — don't hard-fail if it's missed
+    try {
+      await this.spinner.waitFor({ state: 'visible', timeout: 3000 });
+    } catch {
+      // refresh completed before we could observe the spinner
+    }
     await this.waitForVisible(this.checkIcon);
   }
 

@@ -17,7 +17,7 @@ class ScopePage extends BasePage {
     this.datePickerInput = this.datePicker.locator('[data-qa="DatePickerInput"]');
 
     // ── Submit ──────────────────────────────────────────────────────────────
-    this.confirmButton   = page.getByRole('button').nth(4);
+    this.confirmButton   = page.locator('[data-qa="button-scopeselectorsubmit"]');
 
     // ── Module Navigation ───────────────────────────────────────────────────
     this.moduleNavLink = (dataId) => page.locator(`a[data-id='${dataId}'] label`);
@@ -45,7 +45,14 @@ class ScopePage extends BasePage {
   }
 
   async openDatePicker() {
+    // When inside a view the scope bar is collapsed — click the toolbar Scope button first
+    if (!(await this.datePickerInput.isVisible())) {
+      await this.page.locator('li').filter({ hasText: /^Scope$/ }).locator('button').first().click();
+      await this.datePickerInput.waitFor({ state: 'visible', timeout: 8000 });
+    }
     await this.datePickerInput.click();
+    // Wait for the calendar popup to fully render before the caller tries to navigate it
+    await this.datePicker.locator('.DayPicker-NavButton--prev').waitFor({ state: 'visible', timeout: 8000 });
   }
 
     /**
