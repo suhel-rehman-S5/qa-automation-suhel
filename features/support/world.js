@@ -2,14 +2,11 @@ const { World, setWorldConstructor } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
 
-// Shared across all scenarios in a single run — launched once, closed in AfterAll
+// Browser is shared across all scenarios in a run — launched + auth once, closed in AfterAll.
+// Each scenario gets its own context + page so state never leaks between scenarios.
 let _browser = null;
-let _context = null;
-let _page    = null;
 
 async function closeSharedResources() {
-  if (_page)    { try { await _page.close();    } catch {} _page    = null; }
-  if (_context) { try { await _context.close(); } catch {} _context = null; }
   if (_browser) { try { await _browser.close(); } catch {} _browser = null; }
 }
 
@@ -24,18 +21,19 @@ class CustomWorld extends World {
       await performAuthentication(tempPage);
       await tempPage.close();
       await tempContext.close();
-
-      _context = await _browser.newContext({ storageState: authFile, viewport: null });
-      _page    = await _context.newPage();
     }
 
+    // Each scenario gets its own fresh context + page to avoid state pollution,
+    // but reuses the shared browser so launch + auth only happen once per run.
     this.browser = _browser;
-    this.context = _context;
-    this.page    = _page;
+    this.context = await _browser.newContext({ storageState: authFile, viewport: null });
+    this.page    = await this.context.newPage();
   }
 
   async close() {
-    // no-op: shared resources are closed once in AfterAll
+    if (this.page)    await this.page.close();
+    if (this.context) await this.context.close();
+    // Browser stays alive — closed once in AfterAll
   }
 }
 

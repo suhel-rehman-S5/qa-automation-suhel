@@ -40,13 +40,8 @@ After(async function ({ result }) {
   if (result.status === 'FAILED') {
     await captureScreenshot(this, 'After - Failure');
   }
-  // Dismiss any lingering dialogs so the next scenario starts clean
-  try {
-    if (this.page) {
-      await this.page.keyboard.press('Escape');
-      await this.page.waitForTimeout(300);
-    }
-  } catch {}
+  // Close the per-scenario context + page; browser stays alive for the next scenario
+  await this.close();
 });
 
 AfterAll(async function () {
