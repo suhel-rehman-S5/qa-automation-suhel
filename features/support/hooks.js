@@ -1,6 +1,5 @@
-const { Before, After, AfterAll, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
+const { Before, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const environments = require('../../config/environments');
-const { closeSharedResources } = require('./world');
 
 setDefaultTimeout(50000); // 50 seconds
 
@@ -14,7 +13,7 @@ async function captureScreenshot(world, label) {
   }
 }
 
-Before({ timeout: 210000 }, async function (scenario) {
+Before(async function (scenario) {
   const envTag = scenario.pickle.tags
     .map(t => t.name.replace('@', ''))
     .find(t => environments[t]);
@@ -24,26 +23,13 @@ Before({ timeout: 210000 }, async function (scenario) {
   await this.init();
 });
 
-AfterStep(async function ({ pickleStep, result }) {
+AfterStep(async function ({ result }) {
   if (result.status === 'FAILED') {
-    await captureScreenshot(this, pickleStep.text);
+    await captureScreenshot(this, 'AfterStep');
   }
-
-  // Uncomment below to capture screenshots for every step (all pass + fail).
-  // Note: this embeds large base64 images in the JSON report and will cause
-  // "Invalid string length" when generating the HTML report for large runs.
-  // Only enable for short/targeted debugging sessions.
-  // await captureScreenshot(this, pickleStep.text);
 });
 
-After(async function ({ result }) {
-  if (result.status === 'FAILED') {
-    await captureScreenshot(this, 'After - Failure');
-  }
-  // Close the per-scenario context + page; browser stays alive for the next scenario
+After(async function () {
+  await captureScreenshot(this, 'After');
   await this.close();
-});
-
-AfterAll(async function () {
-  await closeSharedResources();
 });
