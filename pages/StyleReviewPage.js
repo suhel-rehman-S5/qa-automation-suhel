@@ -39,7 +39,8 @@ class StyleReviewPage extends ScopePage {
     // ── Local Search ───────────────────────────────────────────────────────
     this.localSearchInput = page
       .locator('[data-qa="local-search"]')
-      .or(page.locator('input[placeholder*="Search"]'))
+      .or(page.locator('[data-qa="SubheaderSearchInput"]'))
+      .or(page.locator('input[placeholder*="Search this view" i]'))
       .first();
 
     // ── Print ──────────────────────────────────────────────────────────────
@@ -86,6 +87,7 @@ class StyleReviewPage extends ScopePage {
       .first();
     this.companionCollapseBtn = page
       .locator([
+        '.expander-container .expander',
         '[data-qa="companion-collapse"]',
         '.companion-collapse-btn',
         'button[title*="minimize" i]',
@@ -101,10 +103,10 @@ class StyleReviewPage extends ScopePage {
       .locator('.ag-row-selected, .ag-row[aria-selected="true"], .ag-row-focused, .ag-row[class*="focus"], [class*="ag-row"][class*="select"], [class*="ag-row"][class*="highlight"]')
       .first();
     this.selectedCompanionItem = page
-      .locator('[data-qa="companion-item"].selected, .companion-view-item.active, [class*="companion"][class*="item"].active, [class*="companion"][class*="item"].selected, [class*="companion"][class*="item"][class*="focus"], [aria-selected="true"][class*="companion"]')
+      .locator('.flat-card.scroll-target, [data-qa="companion-item"].selected, .companion-view-item.active, [class*="companion"][class*="item"].active, [class*="companion"][class*="item"].selected, [class*="companion"][class*="item"][class*="focus"], [aria-selected="true"][class*="companion"]')
       .first();
     this.minimizedCompanion   = page
-      .locator('[data-qa="companion-minimized"], .companion-minimized, [class*="companion"][class*="minimized"], [class*="companion"][class*="collapsed"]')
+      .locator('.companion-list-view.collapsed, [data-qa="companion-minimized"], .companion-minimized, [class*="companion"][class*="minimized"]')
       .first();
 
     // ── Threshold Warning ──────────────────────────────────────────────────
@@ -188,7 +190,7 @@ class StyleReviewPage extends ScopePage {
 
   async selectGroupByValue(value) {
     await this.groupByDropdown.click();
-    await this.page.getByRole('option', { name: value }).click();
+    await this.page.getByRole('option', { name: value, exact: true }).click();
   }
 
   async clickFlowStatusToggle(name) {

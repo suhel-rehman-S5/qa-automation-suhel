@@ -40,7 +40,8 @@ class StyleColorReviewPage extends StyleReviewPage {
     // ── Local Search ───────────────────────────────────────────────────────
     this.localSearchInput = page
       .locator('[data-qa="local-search"]')
-      .or(page.locator('input[placeholder*="Search"]'))
+      .or(page.locator('[data-qa="SubheaderSearchInput"]'))
+      .or(page.locator('input[placeholder*="Search this view" i]'))
       .first();
 
     // ── Print ──────────────────────────────────────────────────────────────
@@ -61,15 +62,12 @@ class StyleColorReviewPage extends StyleReviewPage {
       .first();
 
     // ── Grid View ──────────────────────────────────────────────────────────
-    this.companionViewItem     = page.locator('[data-qa="companion-item"], .companion-view-item').first();
-    this.companionCollapseBtn  = page
-      .locator('[data-qa="companion-collapse"], .companion-collapse-btn')
-      .first();
-    this.gridRow               = page.locator('.ag-row-level-0, [data-qa="grid-row"]').first();
-    this.gridContextMenu       = page.locator('.ag-menu, [data-qa="grid-context-menu"]').first();
-    this.selectedGridRow       = page.locator('.ag-row-selected, .ag-row-level-0.selected').first();
-    this.selectedCompanionItem = page.locator('[data-qa="companion-item"].selected, .companion-view-item.active').first();
-    this.minimizedCompanion    = page.locator('[data-qa="companion-minimized"], .companion-minimized').first();
+    // Companion/grid locators inherited from StyleReviewPage use broader,
+    // class-pattern fallbacks ([class*="companion"] etc.) — SCR renders the
+    // same companion-view/grid component, so reuse those instead of the
+    // narrower selectors that don't match the actual DOM here.
+    this.gridRow          = page.locator('.ag-row-level-0, [data-qa="grid-row"]').first();
+    this.gridContextMenu  = page.locator('.ag-menu, [data-qa="grid-context-menu"]').first();
 
     // ── Threshold Warning ──────────────────────────────────────────────────
     this.thresholdWarning = page
@@ -81,15 +79,9 @@ class StyleColorReviewPage extends StyleReviewPage {
     this.starMetricValues = page.locator('.star-ratings').first();
 
     // ── Favorites ─────────────────────────────────────────────────────────
-    this.favoriteHeartButton = page
-      .locator('[data-qa="favorite-heart"]')
-      .or(page.locator('.fa-heart').locator('xpath=ancestor::button'))
-      .first();
-    this.favoriteSaveInput  = page
-      .locator('[data-qa="favorite-name-input"]')
-      .or(page.locator('input[placeholder*="avorite"]'))
-      .first();
-    this.favoriteSaveButton = page.getByRole('button', { name: /save/i });
+    // favoriteHeartButton / favoriteSaveInput / favoriteSaveButton are inherited
+    // from StyleReviewPage, which has the broader fallback chain needed to find
+    // the name input (it can appear in a dialog, popover, or plain textbox).
   }
 
   async navigateToStyleColorReview() {
@@ -265,21 +257,13 @@ class StyleColorReviewPage extends StyleReviewPage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  async clickCompanionViewItem() {
-    await this.companionViewItem.click();
-  }
-
   async clickGridRow() {
     await this.gridRow.click();
   }
 
-  async minimizeCompanionView() {
-    await this.companionCollapseBtn.click();
-  }
-
-  async expandCompanionView() {
-    await this.companionCollapseBtn.click();
-  }
+  // clickCompanionViewItem / minimizeCompanionView / expandCompanionView are
+  // inherited from StyleReviewPage (broader companion-view selectors + the
+  // try/catch guard around the collapse button click).
 
   async rightClickGridBody() {
     await this.gridRow.click({ button: 'right' });
@@ -291,16 +275,9 @@ class StyleColorReviewPage extends StyleReviewPage {
     await this.page.getByText(label).click();
   }
 
-  async saveFavorite(name) {
-    await this.favoriteHeartButton.click();
-    await this.favoriteSaveInput.fill(name);
-    await this.favoriteSaveButton.click();
-    await this.waitForVisible(this.checkIcon);
-  }
-
-  async verifyFavoriteSelected(name) {
-    await this.page.getByText(name, { exact: false }).waitFor({ state: 'visible' });
-  }
+  // saveFavorite / verifyFavoriteSelected are inherited from StyleReviewPage —
+  // it handles the "New favorite" reveal step and retries opening the heart
+  // button before asserting, which the SCR favorites popover also needs.
 
   async verifyThresholdWarning(expected) {
     const { expect } = require('@playwright/test');

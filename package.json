@@ -7,6 +7,8 @@
     "test": "cucumber-js && node generate-cucumber-report.js",
     "test-only": "cucumber-js",
     "test:local": "cucumber-js --profile local",
+    "test:trd-qa": "ENV=trd-qa cucumber-js --tags @trd-qa",
+    "test:bdn-qa": "ENV=bdn-qa cucumber-js --tags @bdn-qa",
     "report": "node generate-cucumber-report.js"
   },
   "keywords": [],

@@ -66,6 +66,9 @@ class ScopePage extends BasePage {
 
   async submitForm() {
     await this.confirmButton.click();
+    // Wait for the dashboard to finish loading before callers navigate further —
+    // without this, the sidebar nav links aren't reliably present/clickable yet.
+    await this.waitForVisible(this.checkIcon);
   }
 
   async waitForCheckIcon() {

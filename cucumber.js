@@ -14,6 +14,4 @@ const shared = {
 module.exports = {
   default: shared,
   local: { ...shared, tags: envTags },
-  scr: { ...shared, paths: ['features/style_color_review.feature'] },
-  sr:  { ...shared, paths: ['features/style_review.feature'] },
 };

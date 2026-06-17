@@ -1,9 +1,11 @@
 const { World, setWorldConstructor } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
 const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
+const environments = require('../../config/environments');
 
 class CustomWorld extends World {
   async init() {
+    this.envConfig = environments[process.env.ENV] || {};
 
     this.browser = await chromium.launch({ headless: false, args: ['--start-maximized'] });
 

@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const authFile = 'playwright/.auth/user.json';
+const authFile = `playwright/.auth/${process.env.ENV || 'user'}.json`;
 exports.authFile = authFile;
 
 function safeAuthPath() {
@@ -19,8 +19,8 @@ function isSessionValid(authPath) {
 }
 
 async function performAuthentication(page) {
-  const baseUrl = process.env.BASE_URL;
-  const email   = process.env.EMAIL;
+  const baseUrl  = process.env.BASE_URL;
+  const email    = process.env.EMAIL;
   const password = Buffer.from(process.env.PASSWORD || '', 'base64').toString('utf8');
 
   const missing = [];

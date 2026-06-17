@@ -1,3 +1,4 @@
+@trd-qa
 Feature: Style Color Review
 
   # ──────────────────────────────────────────────────────────────────────────────
@@ -11,8 +12,8 @@ Feature: Style Color Review
   @smoke @style-color-review @threshold
   Scenario Outline: 1.2.1 - Test for # of Items Threshold
     Given I open the "Bottom Up" module
-    And I select "<product>" as Product
     And I select "Torrid" as Location
+    And I select "<product>" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W30"
     And I submit the form
@@ -47,8 +48,8 @@ Feature: Style Color Review
   @style-color-review @collection-view
   Scenario: 1.2.2 - Collection View - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -105,23 +106,30 @@ Feature: Style Color Review
     Then the print dialog should open
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # 3.  Collection View - Data Refresh
+  # 3.  Data Refresh (Collection / Canvas / Summary / Grid View)
   #   3.1  Click on Group by and select a value.
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-color-review @data-refresh
-  Scenario: 1.2.3 - Collection View - Data Refresh
+  Scenario Outline: <id> - <view> - Data Refresh
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W01" to "2024-W10"
     And I submit the form
     # 3.1 - Group By triggers data refresh
     When I navigate to Style Color Review
-    And I navigate to "Collection View" in Style Color Review
+    And I navigate to "<view>" in Style Color Review
     And I select "Back Type" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
+
+    Examples:
+      | id     | view             |
+      | 1.2.3  | Collection View  |
+      | 1.2.5  | Canvas View      |
+      | 1.2.8  | Summary View     |
+      | 1.2.11 | Grid View        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 4.  Canvas View - Basic Functionality
@@ -145,8 +153,8 @@ Feature: Style Color Review
   @style-color-review @canvas-view
   Scenario: 1.2.4 - Canvas View - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -203,25 +211,6 @@ Feature: Style Color Review
     Then the print dialog should open
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # 5.  Canvas View - Data Refresh
-  #   5.1  Click on Group by and select a value.
-  # ──────────────────────────────────────────────────────────────────────────────
-
-  @style-color-review @data-refresh
-  Scenario: 1.2.5 - Canvas View - Data Refresh
-    Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
-    And I select "Torrid" as Location
-    And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W01" to "2024-W10"
-    And I submit the form
-    # 5.1 - Group By triggers data refresh
-    When I navigate to Style Color Review
-    And I navigate to "Canvas View" in Style Color Review
-    And I select "Back Type" from the Group By dropdown
-    Then the data should refresh with a spinner and check icon
-
-  # ──────────────────────────────────────────────────────────────────────────────
   # 6.  Summary View - Basic Functionality
   #   6.1   Access the view. Review metrics for the selected Scope and Filters. Confirm information shown is accurate.
   #   6.2   Review the Star Metric Values.
@@ -242,8 +231,8 @@ Feature: Style Color Review
   @style-color-review @summary-view
   Scenario: 1.2.6 - Summary View - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -307,8 +296,8 @@ Feature: Style Color Review
   @style-color-review @configure @summary-view
   Scenario: 1.2.7 - Summary View - Configure
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -327,25 +316,6 @@ Feature: Style Color Review
     When I open Configure
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
-
-  # ──────────────────────────────────────────────────────────────────────────────
-  # 8.  Summary View - Data Refresh
-  #   8.1  Click on Group by and select a value.
-  # ──────────────────────────────────────────────────────────────────────────────
-
-  @style-color-review @data-refresh
-  Scenario: 1.2.8 - Summary View - Data Refresh
-    Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
-    And I select "Torrid" as Location
-    And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W01" to "2024-W10"
-    And I submit the form
-    # 8.1 - Group By triggers data refresh
-    When I navigate to Style Color Review
-    And I navigate to "Summary View" in Style Color Review
-    And I select "Back Type" from the Group By dropdown
-    Then the data should refresh with a spinner and check icon
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 9.  Grid View - Basic Functionality
@@ -370,14 +340,13 @@ Feature: Style Color Review
   #   9.19  Exporting grid data: Right click in the body of the grid and test CSV Export and Excel Export.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  # DISABLED: failing on "I click an item in the Companion View" — the companion
-  # item locator can't be confirmed without DOM inspection. Re-enable once the
-  # correct selector is identified.
+  # DISABLED: fails at "When I select Back Type from the Group By dropdown" (9.16) —
+  # a stray overlay (data-qa-component="Overlay") intercepts the click. Root cause not
+  # yet isolated to a specific prior step (session filters / flow toggle / fast nav /
+  # local search all ran clean individually). Revisit later.
   # @style-color-review @grid-view
   # Scenario: 1.2.9 - Grid View - Basic Functionality
-  #   Given I open the "Bottom Up" module
   #   And I select "048. Wovens" as Product
-  #   And I select "Torrid" as Location
   #   And I open the Hindsighting period date picker
   #   And I select fiscal week "2024-W26" to "2024-W26"
   #   And I submit the form
@@ -459,65 +428,44 @@ Feature: Style Color Review
   #   10.8  With the Favorite selected, navigate to another view and then navigate back to the original view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  # DISABLED: failing on the Configure Favorite flow — favorite name input/save
-  # locator can't be confirmed without DOM inspection. Re-enable once fixed.
-  # @style-color-review @configure @grid-view
-  # Scenario: 1.2.10 - Grid View - Configure
-  #   Given I open the "Bottom Up" module
-  #   And I select "048. Wovens" as Product
-  #   And I select "Torrid" as Location
-  #   And I open the Hindsighting period date picker
-  #   And I select fiscal week "2024-W26" to "2024-W26"
-  #   And I submit the form
-  #   When I navigate to Style Color Review
-  #   And I navigate to "Grid View" in Style Color Review
-  #   # 10.1 - Open Configure panel
-  #   And I open Configure
-  #   Then the Style Color Review view should display data accurately
-  #   # 10.2 - Toggle metric visibility
-  #   When I toggle the visibility of "FGM %" in Configure
-  #   # 10.3 - Drag & drop to reorder metrics (manual verification)
-  #   # 10.4 - Apply changes
-  #   And I apply Configure changes
-  #   Then the Style Color Review view should display data accurately
-  #   # 10.5 - Reset to default
-  #   When I open Configure
-  #   And I reset Configure to default
-  #   Then the Style Color Review view should display data accurately
-  #   # 10.6 - Search keyword in Configure and toggle metric
-  #   When I open Configure
-  #   And I search "Sales" in the Configure search box
-  #   And I toggle the visibility of "R$ Sales" in Configure
-  #   And I toggle the visibility of "R$ Sales" in Configure
-  #   And I apply Configure changes
-  #   Then the Style Color Review view should display data accurately
-  #   # 10.7 - Create a favorite after adjustments
-  #   When I open Configure
-  #   And I apply Configure changes
-  #   And I save a Configure Favorite named "SCR Test Favorite"
-  #   # 10.8 - Navigate away and back; confirm favorite persists
-  #   When I navigate to "Summary View" in Style Color Review
-  #   And I navigate to "Grid View" in Style Color Review
-  #   Then the "SCR Test Favorite" favorite should still be selected
-
-  # ──────────────────────────────────────────────────────────────────────────────
-  # 11.  Grid View - Data Refresh
-  #   11.1  Click on Group by and select a value.
-  # ──────────────────────────────────────────────────────────────────────────────
-
-  @style-color-review @data-refresh
-  Scenario: 1.2.11 - Grid View - Data Refresh
+  @style-color-review @configure @grid-view
+  Scenario: 1.2.10 - Grid View - Configure
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W01" to "2024-W10"
+    And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
-    # 11.1 - Group By triggers data refresh
     When I navigate to Style Color Review
     And I navigate to "Grid View" in Style Color Review
-    And I select "Back Type" from the Group By dropdown
-    Then the data should refresh with a spinner and check icon
+    # 10.1 - Open Configure panel
+    And I open Configure
+    Then the Style Color Review view should display data accurately
+    # 10.2 - Toggle metric visibility
+    When I toggle the visibility of "FGM %" in Configure
+    # 10.3 - Drag & drop to reorder metrics (manual verification)
+    # 10.4 - Apply changes
+    And I apply Configure changes
+    Then the Style Color Review view should display data accurately
+    # 10.5 - Reset to default
+    When I open Configure
+    And I reset Configure to default
+    Then the Style Color Review view should display data accurately
+    # 10.6 - Search keyword in Configure and toggle metric
+    When I open Configure
+    And I search "Sales" in the Configure search box
+    And I toggle the visibility of "R$ Sales" in Configure
+    And I toggle the visibility of "R$ Sales" in Configure
+    And I apply Configure changes
+    Then the Style Color Review view should display data accurately
+    # 10.7 - Create a favorite after adjustments
+    When I open Configure
+    And I apply Configure changes
+    And I save a Configure Favorite named "SCR Test Favorite"
+    # 10.8 - Navigate away and back; confirm favorite persists
+    When I navigate to "Summary View" in Style Color Review
+    And I navigate to "Grid View" in Style Color Review
+    Then the "SCR Test Favorite" favorite should still be selected
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 12.  Flow Type - Basic Functionality
@@ -538,8 +486,8 @@ Feature: Style Color Review
   @style-color-review @flow-type
   Scenario: 1.2.12 - Flow Type - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -598,8 +546,8 @@ Feature: Style Color Review
   @style-color-review @configure @flow-type
   Scenario: 1.2.13 - Flow Type - Configure
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -620,23 +568,28 @@ Feature: Style Color Review
     Then the Style Color Review view should display data accurately
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # 14.  Flow Type - Data Refresh
+  # 14.  Data Refresh (Flow Type / Top TY vs LY) - Flow Status Toggle
   #   14.1  Click on a Flow Status Toggle.
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-color-review @data-refresh
-  Scenario: 1.2.14 - Flow Type - Data Refresh
+  Scenario Outline: <id> - <view> - Flow Status Data Refresh
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2025-W05" to "2025-W10"
     And I submit the form
     # 14.1 - Flow Status Toggle triggers data refresh
     When I navigate to Style Color Review
-    And I navigate to "Flow Type" in Style Color Review
+    And I navigate to "<view>" in Style Color Review
     And I click the "New" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
+
+    Examples:
+      | id     | view         |
+      | 1.2.14 | Flow Type    |
+      | 1.2.17 | Top TY vs LY |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 15.  Top TY vs LY - Basic Functionality
@@ -657,8 +610,8 @@ Feature: Style Color Review
   @style-color-review @top-ty-vs-ly
   Scenario: 1.2.15 - Top TY vs LY - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -717,8 +670,8 @@ Feature: Style Color Review
   @style-color-review @configure @top-ty-vs-ly
   Scenario: 1.2.16 - Top TY vs LY - Configure
     Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
     And I select "Torrid" as Location
+    And I select "048. Wovens" as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2024-W26" to "2024-W26"
     And I submit the form
@@ -738,21 +691,3 @@ Feature: Style Color Review
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
 
-  # ──────────────────────────────────────────────────────────────────────────────
-  # 17.  Top TY vs LY View - Data Refresh
-  #   17.1  Click on a Flow Status Toggle.
-  # ──────────────────────────────────────────────────────────────────────────────
-
-  @style-color-review @data-refresh
-  Scenario: 1.2.17 - Top TY vs LY - Data Refresh
-    Given I open the "Bottom Up" module
-    And I select "048. Wovens" as Product
-    And I select "Torrid" as Location
-    And I open the Hindsighting period date picker
-    And I select fiscal week "2025-W05" to "2025-W10"
-    And I submit the form
-    # 17.1 - Flow Status Toggle triggers data refresh
-    When I navigate to Style Color Review
-    And I navigate to "Top TY vs LY" in Style Color Review
-    And I click the "New" Flow Status Toggle
-    Then the data should refresh with a spinner and check icon
