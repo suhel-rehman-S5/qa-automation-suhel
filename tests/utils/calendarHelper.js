@@ -46,75 +46,77 @@ async function navigateAndClick(scope, page, fiscalString) {
     }
 
     // Two-pane DayPicker: one prev button (far left), one next button (far right)
-    const monthHeader = scope.locator('.DayPicker-Caption').first();
-    const prevButton  = scope.locator('.DayPicker-NavButton--prev').first();
-    const nextButton  = scope.locator('.DayPicker-NavButton--next').last();
-
-    // DayPicker nav buttons use hover-based CSS visibility. Move the mouse over the
-    // calendar body so the buttons remain visible throughout navigation.
-    await scope.hover({ force: true });
+    const prevButton = scope.locator('.DayPicker-NavButton--prev').first();
+    const nextButton = scope.locator('.DayPicker-NavButton--next').last();
 
     let safetyNet = 0;
 
     while (safetyNet < 48) {
-        const headerText = await monthHeader.innerText();
+        const headerText = await scope.locator('.DayPicker-Caption').first().innerText();
         const yearMatch  = headerText.match(/\d{4}/);
         if (!yearMatch) throw new Error(`Could not find year in calendar header: "${headerText}"`);
+        const currentYear = parseInt(yearMatch[0]);
 
-        const currentYear    = parseInt(yearMatch[0]);
-        const allWeekTexts   = await scope.locator('.DayPicker-WeekNumber').allInnerTexts();
-        const validWeeks     = allWeekTexts.filter(w => /^W\d+$/.test(w));
+        const allWeekTexts = await scope.locator('.DayPicker-WeekNumber').allInnerTexts();
+        const validWeeks   = allWeekTexts.filter(w => /^W\d+$/.test(w));
 
-        // console.log(`  [${safetyNet}] Header: "${headerText}" | Weeks: ${validWeeks.join(', ')} | Target: ${targetWeek}`);
+        const firstNum   = validWeeks.length > 0 ? parseInt(validWeeks[0].replace('W', '')) : 0;
+        const lastNum    = validWeeks.length > 0 ? parseInt(validWeeks[validWeeks.length - 1].replace('W', '')) : 0;
+        const isWrapping = validWeeks.length > 0 && lastNum < firstNum;
 
-        // Check if target week is visible in any pane
+        // A fiscal year occasionally has 53 weeks. When the display wraps AND firstNum > 52,
+        // the high-numbered week (W53) is the overflow tail of the PREVIOUS fiscal year shown
+        // in the new year's calendar page — so the visible low weeks (W01..lastNum) belong to
+        // currentYear (the left-pane caption year).
+        // When firstNum <= 52, it is a normal year-end boundary: high weeks belong to
+        // currentYear, low weeks belong to currentYear+1.
+        const isOverflowWeek = isWrapping && firstNum > 52;
+
+        // Check if target week is visible in any pane.
         const weekLocator = scope.locator('.DayPicker-WeekNumber', { hasText: targetWeek });
         if (await weekLocator.first().isVisible()) {
-            if (currentYear === targetYearInt) {
+            const effectiveYear = (isWrapping && targetWeekNum <= lastNum)
+                ? (isOverflowWeek ? currentYear : currentYear + 1)
+                : currentYear;
+
+            if (effectiveYear === targetYearInt) {
                 await weekLocator.first()
                     .locator('xpath=..')
                     .locator('.DayPicker-Day:not(.DayPicker-Day--outside)')
                     .first()
                     .click();
-                console.log(`✅ Selected ${targetWeek} in "${headerText}"`);
+                console.log(`✅ Selected ${targetWeek} in "${headerText}" (effectiveYear=${effectiveYear})`);
                 return;
             }
         }
 
-        // Navigate in the right direction.
-        // dispatchEvent bypasses all Playwright actionability checks (including hover-gated
-        // visibility on the DayPicker nav buttons) and fires a native browser click.
+        // Navigate in the right direction
         if (currentYear > targetYearInt) {
-            // console.log(`  → year ${currentYear} > ${targetYearInt}, clicking PREV`);
-            await prevButton.dispatchEvent('click');
+            await prevButton.click();
         } else if (currentYear < targetYearInt) {
             console.log(`  → year ${currentYear} < ${targetYearInt}, clicking NEXT`);
-            await nextButton.dispatchEvent('click');
+            await nextButton.click();
         } else if (validWeeks.length > 0) {
-            // Same year — determine direction from visible week range
-            const firstNum = parseInt(validWeeks[0].replace('W', ''));
-            const lastNum  = parseInt(validWeeks[validWeeks.length - 1].replace('W', ''));
-
-            // Year-boundary wrap: calendar shows high weeks (e.g. W48-W52) AND low weeks (e.g. W01-W04)
-            // In this case, low-numbered targets are AHEAD in time (go NEXT),
-            // high-numbered targets are BEHIND in time (go PREV).
-            const isWrapping = lastNum < firstNum;
+            // Same year. When wrapping with an overflow W53, low weeks (W01+) belong to
+            // currentYear — target beyond lastNum means go NEXT. For a normal year-end
+            // boundary (firstNum <= 52) the low weeks belong to currentYear+1, so any
+            // target that is currentYear must lie earlier in the year → always go PREV.
             const goNext = isWrapping
-                ? targetWeekNum <= 26                // low weeks are ahead of the year boundary
-                : targetWeekNum > lastNum;           // target is beyond what's currently shown
+                ? (isOverflowWeek && targetWeekNum > lastNum)
+                : targetWeekNum > lastNum;
 
             console.log(`  → weeks ${validWeeks[0]}..${validWeeks[validWeeks.length - 1]}, wrap=${isWrapping}, target W${targetWeekNum}, clicking ${goNext ? 'NEXT' : 'PREV'}`);
             if (goNext) {
-                await nextButton.dispatchEvent('click');
+                await nextButton.click();
             } else {
-                await prevButton.dispatchEvent('click');
+                await prevButton.click();
             }
         } else {
             console.log(`  → no valid weeks found, clicking NEXT (fallback)`);
-            await nextButton.dispatchEvent('click');
+            await nextButton.click();
         }
 
-        await page.waitForTimeout(600);
+        await page.waitForTimeout(300);
         safetyNet++;
     }
 
