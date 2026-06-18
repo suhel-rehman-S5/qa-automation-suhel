@@ -57,7 +57,7 @@ tests/
 ├── utils/
 │   ├── authHelper.js          # Authentication with 8-hour session persistence
 │   └── calendarHelper.js      # Fiscal week calendar navigation
-├── test1.spec.js              # Legacy reference spec (not part of BDD suite)
+├── test1.spec.mjs              # Legacy reference spec (not part of BDD suite)
 └── example.spec.js            # Legacy reference spec (not part of BDD suite)
 ```
 
@@ -93,7 +93,7 @@ tests/
 - `HindsightingPage.js:30` — `getByRole('button').nth(4)` is a fragile selector (tracked in ENHANCEMENTS.md)
 - `calendarHelper.js` assumes DayPicker library CSS class structure
 - `ignoreHTTPSErrors: true` in `playwright.config.js` is intentional for the QA environment
-- `test1.spec.js` and `example.spec.js` are legacy reference files — do not modify or include in BDD suite
+- `test1.spec.mjs` and `example.spec.js` are legacy reference files — do not modify or include in BDD suite
 
 ---
 

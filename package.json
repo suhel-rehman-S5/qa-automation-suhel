@@ -9,7 +9,8 @@
     "test:local": "cucumber-js --profile local",
     "test:trd-qa": "ENV=trd-qa cucumber-js --tags @trd-qa",
     "test:bdn-qa": "ENV=bdn-qa cucumber-js --tags @bdn-qa",
-    "report": "node generate-cucumber-report.js"
+    "report": "node generate-cucumber-report.js",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -17,9 +18,12 @@
   "type": "commonjs",
   "devDependencies": {
     "@cucumber/cucumber": "^12.7.0",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.58.2",
     "@types/node": "^25.3.0",
-    "cucumber-html-reporter": "^7.2.0"
+    "cucumber-html-reporter": "^7.2.0",
+    "eslint": "^10.5.0",
+    "globals": "^17.6.0"
   },
   "dependencies": {
     "dotenv": "^17.3.1"
