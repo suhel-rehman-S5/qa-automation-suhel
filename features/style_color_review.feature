@@ -1,4 +1,3 @@
-@trd-qa
 Feature: Style Color Review
 
   # ──────────────────────────────────────────────────────────────────────────────
@@ -9,7 +8,7 @@ Feature: Style Color Review
   #   1.4  Confirm the message in red does not show in the Collection View.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @smoke @style-color-review @threshold
+ @style-color-review @threshold
   Scenario Outline: 1.2.1 - Test for # of Items Threshold
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -45,7 +44,7 @@ Feature: Style Color Review
   #   2.15  Select Print Icon to print view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @style-color-review @collection-view
+  @style-color-review @collection-view @trd-qa
   Scenario: 1.2.2 - Collection View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -64,7 +63,9 @@ Feature: Style Color Review
     When I click the Sort direction arrow
     Then the view should update successfully
     # 2.4 - Group by attribute
-    When I select "Back Type" from the Group By dropdown
+    # When I select "Back Type" from the Group By dropdown   # TRD-specific attribute, not available on BDN
+    # "Category" is a common Group By attribute available on both TRD and BDN
+    When I select "Price Status" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
     # 2.5 - Navigate to Canvas View via Fast Nav
     When I navigate to "Canvas View" via Fast Nav
@@ -76,7 +77,9 @@ Feature: Style Color Review
     When I open the Hindsighting period date picker
     And I select fiscal week "2025-W05" to "2025-W10"
     And I submit the form
-    And I click the "New" Flow Status Toggle
+    # And I click the "New" Flow Status Toggle    # TRD-specific toggle, not available on BDN
+    # "Flow" is a common flow status toggle available on both TRD and BDN
+    And I click the "Flow" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
     # 2.8 - Open Session Filters
     When I open Session Filters

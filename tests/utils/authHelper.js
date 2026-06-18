@@ -2,25 +2,20 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const authFile = `playwright/.auth/${process.env.ENV || 'user'}.json`;
+const authFile = 'playwright/.auth/user.json';
 exports.authFile = authFile;
-
-function safeAuthPath() {
-  // normalize in case of different separators or relative usage
-  return path.join(process.cwd(), authFile);
-}
 
 const SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000; // 8 hours
 
-function isSessionValid(authPath) {
-  if (!fs.existsSync(authPath)) return false;
-  const { mtimeMs } = fs.statSync(authPath);
+function isSessionValid() {
+  if (!fs.existsSync(authFile)) return false;
+  const { mtimeMs } = fs.statSync(authFile);
   return Date.now() - mtimeMs < SESSION_MAX_AGE_MS;
 }
 
 async function performAuthentication(page) {
-  const baseUrl  = process.env.BASE_URL;
-  const email    = process.env.EMAIL;
+  const baseUrl = process.env.BASE_URL;
+  const email = process.env.EMAIL;
   const password = Buffer.from(process.env.PASSWORD || '', 'base64').toString('utf8');
 
   const missing = [];
@@ -34,21 +29,19 @@ async function performAuthentication(page) {
     );
   }
 
-  const authPath = safeAuthPath();
-
-  if (isSessionValid(authPath)) {
+  if (isSessionValid()) {
     console.log('Using existing auth session (less than 8 hours old)...');
-    return authPath;
+    return authFile;
   }
 
-  if (fs.existsSync(authPath)) {
+  if (fs.existsSync(authFile)) {
     console.log('Existing session found but expired — re-authenticating...');
   } else {
     console.log('No session found. Logging in...');
   }
 
   // Ensure the auth directory exists
-  fs.mkdirSync(path.dirname(authPath), { recursive: true });
+  fs.mkdirSync(path.dirname(authFile), { recursive: true });
 
   // 1. Navigate to the app
   await page.goto(baseUrl);
@@ -65,15 +58,14 @@ async function performAuthentication(page) {
   await page.getByLabel('Enter your password').fill(password);
   await page.getByRole('button', { name: 'Next' }).click();
 
-  // 4. Wait for the app to fully load — allow up to 3 minutes for 2MFA completion
-  console.log('⏳ If prompted for 2FA/MFA, please complete it in the browser window now...');
-  await page.locator("a[data-id='bottom-up'] label").waitFor({ state: 'visible', timeout: 180000 });
+  // 4. Wait for the app to fully load
+  await page.locator("a[data-id='bottom-up'] label").waitFor({ state: 'visible', timeout: 30000 });
 
   // 5. Save session to disk
-  await page.context().storageState({ path: authPath });
-  console.log('Auth session saved successfully to:', authPath);
+  await page.context().storageState({ path: authFile });
+  console.log('Auth session saved successfully to:', authFile);
 
-  return authPath;
+  return authFile;
 }
 
 exports.performAuthentication = performAuthentication;

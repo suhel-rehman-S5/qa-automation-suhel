@@ -1,4 +1,3 @@
-@trd-qa
 Feature: Hindsighting Access
 
   Scenario: User accesses Hindsighting and selects fiscal week

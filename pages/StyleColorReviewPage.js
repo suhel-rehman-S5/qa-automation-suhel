@@ -11,12 +11,12 @@ class StyleColorReviewPage extends StyleReviewPage {
     this.styleColorReviewLink = page.getByText('STYLE COLOR REVIEW');
 
     // Override view links — parent uses style-review hrefs; SCR needs its own
-    this.collectionViewLink = page.locator('a[href$="style-color-review/collection-view"]');
-    this.canvasViewLink     = page.locator('a[href$="style-color-review/canvas-view"]');
-    this.summaryViewLink    = page.locator('a[href$="style-color-review/summary-view"]');
-    this.gridViewLink       = page.locator('a[href$="style-color-review/grid-view"]');
-    this.flowTypeViewLink   = page.locator('a[href$="style-color-review/flow-type"]');
-    this.topTYvsLYViewLink  = page.locator('a[href$="style-color-review/top-ty-vs-ly"]');
+    this.collectionViewLink = page.locator('a[href$="style-color-review/collection-view"]:not([href*="assortment-build"])');
+    this.canvasViewLink     = page.locator('a[href$="style-color-review/canvas-view"]:not([href*="assortment-build"])');
+    this.summaryViewLink    = page.locator('a[href$="style-color-review/summary-view"]:not([href*="assortment-build"])');
+    this.gridViewLink       = page.locator('a[href$="style-color-review/grid-view"]:not([href*="assortment-build"])');
+    this.flowTypeViewLink   = page.locator('a[href$="style-color-review/flow-type"]:not([href*="assortment-build"])');
+    this.topTYvsLYViewLink  = page.locator('a[href$="style-color-review/top-ty-vs-ly"]:not([href*="assortment-build"])');
 
     // ── Sort Controls ──────────────────────────────────────────────────────
     this.sortDropdown         = page.locator('.s5-MuiFormControl-root.form-control-dropdown').nth(1);
@@ -151,8 +151,12 @@ class StyleColorReviewPage extends StyleReviewPage {
   }
 
   async submitSessionFilters() {
-    // Submit is disabled when no filter values have changed since the panel opened.
-    // Strip the disabled attribute and fire a native DOM click so React receives it.
+    // Clear any pre-populated filter values first to avoid applying default filters that zero out the grid
+    if (await this.removeFiltersBtn.isEnabled()) {
+      await this.removeFiltersBtn.click();
+      await this.page.waitForTimeout(300);
+    }
+    // Force-submit the now-empty filter state
     await this.filterSubmitBtn.evaluate(el => {
       el.removeAttribute('disabled');
       el.click();
@@ -161,10 +165,14 @@ class StyleColorReviewPage extends StyleReviewPage {
   }
 
   async removeAllSessionFilters() {
-    // Panel may close after submit — reopen if needed before clearing
+    // If panel is already closed, nothing to clear — avoid opening it as that can reset grid state
     if (!(await this.filterSubmitBtn.isVisible())) {
+      return;
+    }
+    // Clear button is disabled when no active filters exist — close and return
+    if (!(await this.removeFiltersBtn.isEnabled())) {
       await this.sessionFiltersButton.click();
-      await this.waitForVisible(this.filterSubmitBtn);
+      return;
     }
     await this.removeFiltersBtn.click();
     await this.page.waitForTimeout(300);

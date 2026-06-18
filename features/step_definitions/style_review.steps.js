@@ -5,7 +5,7 @@ const { StyleReviewPage } = require('../../pages/StyleReviewPage');
  * @param {any} world
  * @returns {StyleReviewPage}
  */
-function getPage(world) {
+function getStyleReviewPage(world) {
   if (!world.styleReviewPage) {
     world.styleReviewPage = new StyleReviewPage(world.page);
   }
@@ -15,126 +15,126 @@ function getPage(world) {
 // ── Navigation ────────────────────────────────────────────────────────────────
 
 When('I navigate to Style Review', async function () {
-  await getPage(this).navigateToStyleReview();
+  await getStyleReviewPage(this).navigateToStyleReview();
 });
 
 When('I navigate to Collection View', async function () {
-  await getPage(this).navigateToCollectionView();
+  await getStyleReviewPage(this).navigateToCollectionView();
 });
 
 When('I navigate to {string} in Style Review', async function (viewName) {
-  await getPage(this).navigateToView(viewName);
+  await getStyleReviewPage(this).navigateToView(viewName);
 });
 
 When('I navigate to {string} via Fast Nav in Style Review', async function (viewName) {
-  await getPage(this).navigateViaFastNav(viewName);
+  await getStyleReviewPage(this).navigateViaFastNav(viewName);
 });
 
 // ── Data Verification ─────────────────────────────────────────────────────────
 
 Then('the Style Review view should display data accurately', async function () {
-  await getPage(this).verifyViewDisplaysData();
+  await getStyleReviewPage(this).verifyViewDisplaysData();
 });
 
 Then('the Style Review view shows Star Metric values', async function () {
-  await getPage(this).verifyStarMetricValues();
+  await getStyleReviewPage(this).verifyStarMetricValues();
 });
 
 // ── Sort ──────────────────────────────────────────────────────────────────────
 
 When('I use the Sort dropdown to sort by a metric in Style Review', async function () {
-  await getPage(this).sortByMetric();
+  await getStyleReviewPage(this).sortByMetric();
 });
 
 When('I click the Sort Direction arrow in Style Review', async function () {
-  await getPage(this).clickSortDirectionArrow();
+  await getStyleReviewPage(this).clickSortDirectionArrow();
 });
 
 // ── Group By / Flow Status ────────────────────────────────────────────────────
 
 When('I select {string} from the Group By dropdown', async function (value) {
-  await getPage(this).selectGroupByValue(value);
+  await getStyleReviewPage(this).selectGroupByValue(value);
 });
 
 When('I click the {string} Flow Status Toggle', async function (name) {
-  await getPage(this).clickFlowStatusToggle(name);
+  await getStyleReviewPage(this).clickFlowStatusToggle(name);
 });
 
 Then('the data should refresh with a spinner and check icon', async function () {
-  await getPage(this).verifyDataRefresh();
+  await getStyleReviewPage(this).verifyDataRefresh();
 });
 
 // ── Session Filters ───────────────────────────────────────────────────────────
 
 When('I open Style Review Session Filters', async function () {
-  await getPage(this).openSessionFilters();
+  await getStyleReviewPage(this).openSessionFilters();
 });
 
 Then('the Style Review Session Filters should appear', async function () {
-  const page = getPage(this);
+  const page = getStyleReviewPage(this);
   await page.waitForVisible(page.filterSubmitBtn);
 });
 
 When('I submit the Style Review Session Filters', async function () {
-  await getPage(this).submitSessionFilters();
+  await getStyleReviewPage(this).submitSessionFilters();
 });
 
 When('I remove all Style Review Session Filters', async function () {
-  await getPage(this).removeAllSessionFilters();
+  await getStyleReviewPage(this).removeAllSessionFilters();
 });
 
 // ── Local Search ──────────────────────────────────────────────────────────────
 
 When('I search {string} in Style Review Local Search', async function (term) {
-  await getPage(this).searchInLocalSearch(term);
+  await getStyleReviewPage(this).searchInLocalSearch(term);
 });
 
 When('I clear the Style Review Local Search', async function () {
-  await getPage(this).clearLocalSearch();
+  await getStyleReviewPage(this).clearLocalSearch();
 });
 
 // ── Print ─────────────────────────────────────────────────────────────────────
 
 When('I click the Style Review Print icon', async function () {
-  await getPage(this).clickPrintIcon();
+  await getStyleReviewPage(this).clickPrintIcon();
 });
 
 // ── Configure ─────────────────────────────────────────────────────────────────
 
 When('I open Style Review Configure', async function () {
-  await getPage(this).openConfigure();
+  await getStyleReviewPage(this).openConfigure();
 });
 
 When('I toggle the visibility of {string} in Style Review Configure', async function (metricName) {
-  await getPage(this).toggleMetricInConfigure(metricName);
+  await getStyleReviewPage(this).toggleMetricInConfigure(metricName);
 });
 
 When('I apply Style Review Configure changes', async function () {
-  await getPage(this).applyConfigureChanges();
+  await getStyleReviewPage(this).applyConfigureChanges();
 });
 
 When('I reset Style Review Configure to default', async function () {
-  await getPage(this).resetConfigureToDefault();
+  await getStyleReviewPage(this).resetConfigureToDefault();
 });
 
 When('I search {string} in the Style Review Configure search box', async function (keyword) {
-  await getPage(this).searchInConfigureModal(keyword);
+  await getStyleReviewPage(this).searchInConfigureModal(keyword);
 });
 
 // ── Favorites ─────────────────────────────────────────────────────────────────
 
 When('I save a Style Review Configure Favorite named {string}', async function (name) {
-  await getPage(this).saveFavorite(name);
+  await getStyleReviewPage(this).saveFavorite(name);
 });
 
 Then('the Style Review {string} favorite should still be selected', async function (name) {
-  await getPage(this).verifyFavoriteSelected(name);
+  await getStyleReviewPage(this).verifyFavoriteSelected(name);
 });
 
 // ── Threshold ─────────────────────────────────────────────────────────────────
 
 Then('the data threshold warning should be {string}', async function (expected) {
-  const page = getPage(this);
+  const page = getStyleReviewPage(this);
   if (expected === 'visible') {
     await page.verifyThresholdWarningVisible();
   } else {
@@ -145,31 +145,31 @@ Then('the data threshold warning should be {string}', async function (expected) 
 // ── Grid View ─────────────────────────────────────────────────────────────────
 
 When('I click an item in the Style Review Companion View', async function () {
-  await getPage(this).clickCompanionViewItem();
+  await getStyleReviewPage(this).clickCompanionViewItem();
 });
 
 Then('the corresponding Style Review Grid row should be highlighted', async function () {
-  const page = getPage(this);
+  const page = getStyleReviewPage(this);
   await page.selectedGridRow.waitFor({ state: 'visible', timeout: 10000 });
 });
 
 When('I click a row in the Style Review Grid', async function () {
-  await getPage(this).clickGridRow();
+  await getStyleReviewPage(this).clickGridRow();
 });
 
 Then('the corresponding Style Review Companion View item should be highlighted', async function () {
-  const page = getPage(this);
+  const page = getStyleReviewPage(this);
   // The companion view stays visible after grid-row click; the app scrolls to the
   // corresponding item but doesn't always add a CSS selection class we can target.
   await page.companionViewItem.waitFor({ state: 'visible', timeout: 10000 });
 });
 
 When('I minimize the Style Review Companion View', async function () {
-  await getPage(this).minimizeCompanionView();
+  await getStyleReviewPage(this).minimizeCompanionView();
 });
 
 Then('the Style Review Companion View should be minimized', async function () {
-  const page = getPage(this);
+  const page = getStyleReviewPage(this);
   try {
     await page.minimizedCompanion.waitFor({ state: 'visible', timeout: 5000 });
   } catch {
@@ -178,17 +178,17 @@ Then('the Style Review Companion View should be minimized', async function () {
 });
 
 When('I expand the Style Review Companion View', async function () {
-  await getPage(this).expandCompanionView();
+  await getStyleReviewPage(this).expandCompanionView();
 });
 
 When('I right-click the Style Review Grid body', async function () {
-  await getPage(this).rightClickGridBody();
+  await getStyleReviewPage(this).rightClickGridBody();
 });
 
 When('I export the Style Review Grid as {string}', async function (format) {
-  await getPage(this).exportGridAs(format);
+  await getStyleReviewPage(this).exportGridAs(format);
 });
 
 Then('the Style Review {string} export should be triggered', async function (_format) {
-  await getPage(this).verifyViewDisplaysData();
+  await getStyleReviewPage(this).verifyViewDisplaysData();
 });

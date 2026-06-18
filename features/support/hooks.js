@@ -13,7 +13,7 @@ async function captureScreenshot(world, label) {
   }
 }
 
-Before({ timeout: 120000 }, async function (scenario) {
+Before(async function (scenario) {
   const envTag = scenario.pickle.tags
     .map(t => t.name.replace('@', ''))
     .find(t => environments[t]);

@@ -20,12 +20,12 @@ When('I open the {string} module', async function (moduleName) {
 
 When('I select {string} as Product', async function (product) {
   const page = getScopePage(this);
-  await page.selectProduct(this.envConfig?.product || product);
+  await page.selectProduct(product);
 });
 
 When('I select {string} as Location', async function (location) {
   const page = getScopePage(this);
-  await page.selectLocation(this.envConfig?.location || location);
+  await page.selectLocation(location);
 });
 
 When('I open the Hindsighting period date picker', async function () {
@@ -35,13 +35,7 @@ When('I open the Hindsighting period date picker', async function () {
 
 When('I select fiscal week {string} to {string}', async function (startweek, endweek) {
   const page = getScopePage(this);
-  // trd-qa: uses dates directly from feature file
-  // await page.selectFiscalWeek(startweek, endweek);
-  // bdn-qa: uses startWeek/endWeek from environments.js, falls back to feature file
-  await page.selectFiscalWeek(
-    this.envConfig?.startWeek || startweek,
-    this.envConfig?.endWeek   || endweek
-  );
+  await page.selectFiscalWeek(startweek, endweek);
 });
 
 When('I submit the form', async function () {
