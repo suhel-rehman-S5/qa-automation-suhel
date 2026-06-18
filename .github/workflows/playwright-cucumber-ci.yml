@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       client:
-        description: 'Client (torrid or boden)'
+        description: "Client (torrid or boden)"
         required: true
-        default: 'torrid'
+        default: "torrid"
         type: choice
         options:
           - torrid
@@ -17,7 +17,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: arc-runner-set
     env:
       CLIENT: ${{ github.event.inputs.client || 'torrid' }}
       BASE_URL: ${{ github.event.inputs.client == 'boden' && 'https://qa.boden.oci.s5stratos.com/' || 'https://qa.torrid.oci.s5stratos.com/' }}
@@ -28,14 +28,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24.x'
+          node-version: "24.x"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
-
 
       - name: Run Cucumber tests
         id: run-tests
