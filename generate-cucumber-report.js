@@ -1,7 +1,5 @@
 // filepath: generate-cucumber-report.js
 const reporter = require('cucumber-html-reporter');
-const fs = require('fs');
-const path = require('path');
 
 // Generate timestamp for unique report name (compact format)
 const now = new Date();
