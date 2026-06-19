@@ -8,8 +8,9 @@ class CustomWorld extends World {
     await performAuthentication();
 
 
-    this.browser = await chromium.launch({ headless: !!process.env.CI, args: ['--start-maximized'] });
-        this.context = await this.browser.newContext({ storageState: authFile, viewport: null });
+    const isCI = !!process.env.CI;
+    this.browser = await chromium.launch({ headless: isCI, args: isCI ? [] : ['--start-maximized'] });
+    this.context = await this.browser.newContext({ storageState: authFile, viewport: isCI ? { width: 1920, height: 1080 } : null, });
     this.page = await this.context.newPage();
   }
 

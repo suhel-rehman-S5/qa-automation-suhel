@@ -1,4 +1,4 @@
-name: Playwright Cucumber CI
+name: QA Automation - Playwright-Cucumber-CI
 
 on:
   workflow_dispatch:
@@ -93,4 +93,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cucumber-report-${{ github.event.inputs.client }}-${{ github.run_number }}
-          path: reports/
+          path: reports/cucumber-report-*.html

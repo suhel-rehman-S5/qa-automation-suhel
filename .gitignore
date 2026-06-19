@@ -10,5 +10,5 @@ node_modules/
 .env
 /reports/
 reports/cucumber-report.html
-reports/cucumber-report.json
+reports/*
 package-lock.json
