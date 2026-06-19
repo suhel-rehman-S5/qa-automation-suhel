@@ -91,16 +91,24 @@ jobs:
       - name: Write job summary
         if: always()
         run: |
-          PASSED=$(grep -o '"status":"passed"' reports/cucumber-report.json | wc -l | tr -d ' ')
-          FAILED=$(grep -o '"status":"failed"' reports/cucumber-report.json | wc -l | tr -d ' ')
-          TOTAL=$((PASSED + FAILED))
-          if [ "$FAILED" -eq 0 ]; then STATUS="✅ All tests passed"; else STATUS="❌ Some tests failed"; fi
-          echo "## 🧪 Test Report — ${{ github.event.inputs.client }} | Run #${{ github.run_number }}" >> $GITHUB_STEP_SUMMARY
-          echo "| Total | Passed | Failed |" >> $GITHUB_STEP_SUMMARY
-          echo "|-------|--------|--------|" >> $GITHUB_STEP_SUMMARY
-          echo "| $TOTAL | $PASSED | $FAILED |" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Status:** $STATUS" >> $GITHUB_STEP_SUMMARY
+          node -e "
+            const data = require('./reports/cucumber-report.json');
+            let passed = 0, failed = 0;
+            data.forEach(f => (f.elements || []).forEach(s => {
+              (s.steps || []).some(st => st.result && st.result.status === 'failed') ? failed++ : passed++;
+            }));
+            const total = passed + failed;
+            const status = failed === 0 ? '✅ All tests passed' : '❌ Some tests failed';
+            const fs = require('fs');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+              '## 🧪 Test Report — ${{ github.event.inputs.client }} | Run #${{ github.run_number }}',
+              '| Total | Passed | Failed |',
+              '|-------|--------|--------|',
+              '| ' + total + ' | ' + passed + ' | ' + failed + ' |',
+              '',
+              '**Status:** ' + status
+            ].join('\n') + '\n');
+          "
 
       - name: Upload test report
         if: always()
