@@ -1,6 +1,5 @@
 Feature: Hindsighting Access
 
-  @smoke1
   Scenario: User accesses Hindsighting and selects fiscal week
     # Authentication is handled globally in hooks
     When I open the "Bottom Up" module
