@@ -4,25 +4,23 @@ const { performAuthentication, authFile } = require('../../tests/utils/authHelpe
 
 class CustomWorld extends World {
   async init() {
+    // Performs token injection login on first call; no-op on subsequent scenarios
+    await performAuthentication();
 
-    this.browser = await chromium.launch({ headless: false, args: ['--start-maximized'] });
-    
-    // Temp context solely for authentication — closed immediately after
-    const tempContext = await this.browser.newContext();
-    const tempPage = await tempContext.newPage();
-    await performAuthentication(tempPage);
-    await tempPage.close();
-    await tempContext.close();
 
-    // Real context uses the saved session (storageState)
-    this.context = await this.browser.newContext({ storageState: authFile, viewport: null });
+    const isCI = !!process.env.CI;
+    this.browser = await chromium.launch({ headless: isCI, args: isCI ? [] : ['--start-maximized'] });
+    this.context = await this.browser.newContext({ storageState: authFile, viewport: isCI ? { width: 1920, height: 1080 } : null, });
     this.page = await this.context.newPage();
   }
 
   async close() {
-    if (this.page) await this.page.close();
-    if (this.context) await this.context.close();
-    if (this.browser) await this.browser.close();
+    if (this.page) { try { await this.page.close(); } catch { /* ignore */ } }
+    if (this.context) { try { await this.context.close(); } catch { /* ignore */ } }
+    if (this.browser) { try { await this.browser.close(); } catch { /* ignore */ } }
+    this.page = null;
+    this.context = null;
+    this.browser = null;
   }
 }
 

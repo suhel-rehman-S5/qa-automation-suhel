@@ -24,6 +24,10 @@
     "globals": "^17.6.0"
   },
   "dependencies": {
-    "dotenv": "^17.3.1"
+    "axios": "^1.9.0",
+    "dotenv": "^17.3.1",
+    "oci-common": "2.109.0",
+    "oci-secrets": "2.109.0",
+    "oci-vault": "2.109.0"
   }
 }

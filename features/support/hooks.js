@@ -1,7 +1,13 @@
-const { Before, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
+const { Before, BeforeAll, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const environments = require('../../config/environments');
+const globalSetup = require('../../tests/utils/globalSetup');
 
 setDefaultTimeout(50000); // 50 seconds
+
+// Runs once before all scenarios — acquires ACCESS_TOKEN from GCP if not in env
+BeforeAll(async function () {
+  await globalSetup();
+});
 
 async function captureScreenshot(world, label) {
   if (!world.page) return;

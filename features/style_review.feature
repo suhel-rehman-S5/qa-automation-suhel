@@ -1,6 +1,6 @@
 Feature: Style Review
 
-  @smoke @style-review @collection-view
+  @style-review @collection-view
   Scenario Outline: 1.3.1 - Collection View threshold warning for <product>
     Given I open the "Bottom Up" module
     And I select "<product>" as Product

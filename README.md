@@ -2,63 +2,64 @@
 
 ## Executive Summary
 
-This repository provides a robust, scalable, and maintainable end-to-end (E2E) automation framework for web applications, built on [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. The framework is designed to support rapid expansion across all S5 Stratos modules and can be adapted for any modern web application. It enables clear communication between technical and non-technical stakeholders through BDD, and supports advanced reporting and CI/CD integration.
-
----
-
+This repository provides a robust, scalable, and maintainable end-to-end (E2E) automation framework for web applications, built on [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. The framework targets S5 Stratos modules (Torrid, Boden) and supports BDD-style test authoring, multi-environment execution, persistent authentication sessions, and rich HTML reporting.
 
 ---
 
 ## Technology Stack
 
-- **Framework:** Playwright v1.58.2
-- **BDD:** Cucumber.js v12.7.0
-- **Language:** JavaScript (Node.js)
-- **Reporting:** cucumber-html-reporter v7.2.0
-- **Environment Management:** dotenv v17.3.1
+| Package | Version |
+|---|---|
+| `@playwright/test` | ^1.58.2 |
+| `@cucumber/cucumber` | ^12.7.0 |
+| `cucumber-html-reporter` | ^7.2.0 |
+| `dotenv` | ^17.3.1 |
+
+**Language:** JavaScript (Node.js, CommonJS)
 
 ---
 
 ## Features & Capabilities
 
-- **Playwright** for fast, reliable browser automation
-- **Cucumber.js** for BDD-style feature files and step definitions
-- **Page Object Model (POM)** for maintainable, reusable test code
-- **Automated authentication** with persistent session state
-- **Comprehensive logging:**
-	- Step-level screenshots on failure (AfterStep hook)
-	- Final screenshot at the end of every scenario (After hook) for last UI state visibility
-	- Video recording on failure
-	- Playwright trace files for step-by-step debugging
-- **Rich HTML and JSON reporting** with embedded screenshots
-- **Environment variable management** via `.env` (never commit secrets)
-- **CI/CD ready:** Designed for seamless integration with GitHub Actions and other CI tools
-- **Extensible:** Easily add new modules, browsers, and features
-
----
-
+- **BDD with Cucumber.js** — Gherkin feature files and parameterised, reusable step definitions
+- **Page Object Model (POM)** — three-layer class hierarchy (`BasePage → ScopePage → ModulePage`) for maintainable selectors and actions
+- **Multi-environment support** — switch between Torrid QA and Boden QA via scenario tags; no code changes needed
+- **Persistent auth sessions** — 8-hour session caching with automatic re-authentication; password stored as Base64 in `.env`
+- **Lifecycle hooks:**
+  - `Before` — resolves environment tag, launches browser, authenticates
+  - `AfterStep` — captures a full-page screenshot on step failure
+  - `After` — captures a final screenshot of every scenario; closes browser
+- **Timestamped HTML reports** — Bootstrap-themed Cucumber HTML reports with embedded screenshots, saved per run
+- **CI/CD ready** — retries, `forbidOnly`, and single-worker mode are configured for `CI=true` environments
 
 ---
 
 ## Folder Structure
 
 ```
+├── config/
+│   └── environments.js          # Environment map (tag → baseUrl)
 ├── features/
 │   ├── *.feature                # Gherkin feature files (BDD scenarios)
 │   ├── step_definitions/        # Step definitions (glue code)
 │   └── support/
-│       ├── world.js             # CustomWorld class — browser/session setup
-│       └── hooks.js             # Before/AfterStep/After lifecycle hooks
-├── pages/                       # Page Object Model classes
+│       ├── world.js             # CustomWorld — browser launch & auth per scenario
+│       └── hooks.js             # Before / AfterStep / After lifecycle hooks
+├── pages/
+│   ├── BasePage.js              # Generic Playwright utilities
+│   ├── ScopePage.js             # Shared scope form interactions
+│   └── StyleReviewPage.js       # Style Review module locators & actions
 ├── tests/
-│   ├── utils/                   # Test utilities (auth, calendar, etc.)
-│   └── ...                      # (Legacy Playwright specs for reference)
-├── reports/                     # Cucumber HTML/JSON reports & screenshots
-├── playwright.config.js         # Playwright configuration
-├── cucumber.js                  # Cucumber configuration
-├── generate-cucumber-report.js  # Report generation script
-├── package.json                 # Project dependencies & scripts
-└── .env                         # (Not committed) Environment variables
+│   ├── utils/
+│   │   ├── authHelper.js        # Session management & login flow
+│   │   └── calendarHelper.js    # Fiscal week date-picker helper
+│   └── test1.spec.js            # (Legacy Playwright spec — reference only)
+├── reports/                     # Timestamped HTML & JSON reports (gitignored)
+├── playwright.config.js         # Playwright project configuration
+├── cucumber.js                  # Cucumber profiles (default / local)
+├── generate-cucumber-report.js  # HTML report generator
+├── package.json
+└── .env                         # (Not committed) Runtime environment variables
 ```
 
 ---
@@ -71,144 +72,191 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 git clone <repo-url>
 cd Playwright_Automation
 npm install
+npx playwright install
 ```
 
 ### 2. Configure Environment
 
-Copy `.env.example` to `.env` and fill in the required variables:
+Copy `.env.example` to `.env` and fill in the values:
 
 ```
 BASE_URL=https://qa.torrid.oci.s5stratos.com/
 EMAIL=your.email@s5stratos.com
-PASSWORD=your_password_here
+PASSWORD=<base64-encoded password>
 ```
 
-Install Playwright browsers:
-
-```sh
-npx playwright install
-```
+> **Password encoding:** The framework decodes `PASSWORD` from Base64 at runtime.
+> Encode your password before storing it:
+> ```sh
+> node -e "console.log(Buffer.from('yourpassword').toString('base64'))"
+> ```
 
 ### 3. Run Tests
 
 ```sh
-# Run all tests
+# Run all tests and generate an HTML report
 npm test
 
-# Run a specific feature
+# Run tests without generating a report
+npm run test-only
+
+# Run with the local profile (filters scenarios by @trd-qa or @bdn-qa environment tag)
+npm run test:local
+
+# Run a specific feature file
 npx cucumber-js features/style_review.feature
 
 # Run by tag
+npx cucumber-js --tags "@smoke" features/style_review.feature
 npx cucumber-js --tags "@data-refresh" features/style_review.feature
 
-# Generate HTML report only
+# Generate an HTML report from the last JSON output
 npm run report
 ```
 
 ---
 
-## Playwright Configuration (Default)
+## Multi-Environment Support
 
-| Setting            | Value/Configuration                |
-|--------------------|------------------------------------|
-| Test Directory     | `./tests`                          |
-| Test Timeout       | 50 seconds                         |
-| Parallel Execution | Controlled by Cucumber runner      |
-| Browser            | Chromium (headless: true)          |
-| Screenshot         | On failure                         |
-| Video Recording    | Retain on failure                  |
-| Trace              | On all runs                        |
+Supported environments are declared in `config/environments.js`:
 
-All configuration can be customized per project/module as needed.
+| Tag | Base URL |
+|---|---|
+| `@trd-qa` | `https://qa.torrid.oci.s5stratos.com/` |
+| `@bdn-qa` | `https://qa.boden.oci.s5stratos.com/` |
+
+Tag a scenario with `@trd-qa` or `@bdn-qa` and the `Before` hook will set `BASE_URL` automatically before the browser launches. Running `npm run test:local` (the `local` Cucumber profile) restricts execution to scenarios that carry one of these environment tags.
 
 ---
 
+## Cucumber Profiles
+
+`cucumber.js` defines two profiles:
+
+| Profile | Command | Behaviour |
+|---|---|---|
+| `default` | `npm test` / `npm run test-only` | Runs all feature files |
+| `local` | `npm run test:local` | Runs only scenarios tagged `@trd-qa` or `@bdn-qa` |
+
 ---
 
+## Test Coverage
+
+### Feature: Hindsighting Access (`hindsighting_access.feature`)
+
+| Scenario | Tags |
+|---|---|
+| User accesses Hindsighting and selects fiscal week | _(none)_ |
+
+### Feature: Style Review (`style_review.feature`)
+
+| Scenario | Tags |
+|---|---|
+| Collection View threshold warning (Outline × 2 products) | `@smoke @style-review @collection-view` |
+| Data Refresh per view — Group By (Outline × 4 views) | `@style-review @data-refresh` |
+| Flow Status Data Refresh (Outline × 2 views) | `@style-review @data-refresh` |
+
+**Style Review views covered:** Collection View, Canvas View, Summary View, Grid View, Flow Type, Top TY vs LY
+
+### Available Tags
+
+| Tag | Purpose |
+|---|---|
+| `@smoke` | Critical happy-path scenarios |
+| `@style-review` | All Style Review scenarios |
+| `@collection-view` | Collection View scenarios |
+| `@data-refresh` | Data refresh / Group By / Flow Status scenarios |
+| `@trd-qa` | Torrid QA environment |
+| `@bdn-qa` | Boden QA environment |
+
+---
 
 ## Architecture & Best Practices
 
 ### Page Object Model (POM)
 
-All page objects follow a three-layer inheritance chain:
-
 ```
-BasePage.js       — generic Playwright utilities (waitForVisible, getText, etc.)
+BasePage.js       — navigate(), waitForVisible(), waitForHidden(), getText(), isVisible(), selectDropdown()
     ↑
-ScopePage.js      — shared scope interactions used across all modules:
-                    openModule(), selectProduct(), selectLocation(),
+ScopePage.js      — openModule(), selectProduct(), selectLocation(),
                     openDatePicker(), selectFiscalWeek(), submitForm(),
                     waitForCheckIcon(), getScopeText()
     ↑
-<ModulePage>.js   — module-specific locators and interactions
-                    e.g. StyleReviewPage.js
+StyleReviewPage.js — navigateToStyleReview(), navigateToView(),
+                     selectGroupByValue(), clickFlowStatusToggle(),
+                     verifyDataRefresh(), verifyThresholdWarningVisible/NotVisible()
 ```
 
-When adding a new module (e.g. Assortment Build), extend `ScopePage` — all scope form interactions are inherited automatically.
+New modules (e.g. Assortment Build) should extend `ScopePage` — all scope form interactions are inherited automatically. Step definitions call page methods only — no raw selectors in steps.
 
-Step definitions call page methods only — no raw selectors in steps.
+### Authentication (`authHelper.js`)
 
-### BDD Step Design
+- Launches a short-lived browser context purely to perform login
+- Saves storage state (cookies + localStorage) to `playwright/.auth/user.json`
+- Skips login if the saved session is less than 8 hours old (mtime check)
+- Automatically re-authenticates when the session expires
+- Password is read from `process.env.PASSWORD` and decoded from Base64
 
-Steps are written to be dynamic and reusable:
+### Calendar Helper (`calendarHelper.js`)
 
-```gherkin
-When I open the "Bottom Up" module          # parameterized — also accepts "Top Down"
-And I select "Back Type" from the Group By dropdown
-And I click the "New" Flow Status Toggle
-```
-
-### Behavior-Driven Development (BDD)
-- Feature files in `features/` use Gherkin syntax for readable scenarios.
-- Step definitions in `features/step_definitions/` map Gherkin steps to Playwright actions.
-- `features/support/world.js` defines `CustomWorld` — handles browser launch, authentication, and context setup per scenario.
-- `features/support/hooks.js` handles lifecycle events: `Before` (init), `AfterStep` (screenshot on failed step), `After` (final screenshot always + browser close).
-
-### Utilities & Helpers
-- `tests/utils/authHelper.js`: Handles authentication, session persistence, and 8-hour session expiry — re-authenticates automatically when session is stale
-- `tests/utils/calendarHelper.js`: Advanced date picker and fiscal week selection
-- Add new helpers as needed for additional modules/features
+- Accepts fiscal week strings in `YYYY-WNN` or `YYYY_WNN` format
+- Navigates a two-pane DayPicker calendar by comparing visible week numbers against the target
+- Handles year-boundary wrapping (e.g. W52 → W01)
+- Confirms the selection with the calendar's checkmark button
 
 ### Reporting
-- Cucumber JSON and HTML reports with embedded screenshots are generated in `reports/`.
-- See `generate-cucumber-report.js` for customization.
+
+- `npm test` runs Cucumber and then calls `generate-cucumber-report.js`
+- Reports are saved to `reports/cucumber-report-<timestamp>.html` (Bootstrap theme)
+- Screenshots captured by `AfterStep` and `After` hooks are embedded in the HTML
+- On CI (`CI=true`), `launchReport` is disabled so the browser does not open
 
 ---
 
-## Continuous Integration (CI)
+## Playwright Configuration
 
-CI/CD integration is in progress. The framework is designed for GitHub Actions. Reports can be generated and emailed to stakeholders. Secrets are managed via GitHub Secrets — never commit `.env`.
+| Setting | Value |
+|---|---|
+| Test directory | `./tests` |
+| Default timeout | 50 seconds |
+| Browser | Chromium |
+| Headless (Playwright specs) | `true` |
+| Headless (Cucumber via world.js) | `false` (maximised window) |
+| Screenshot | On (all runs) |
+| Video | Retain on failure |
+| Trace | On (all runs) |
+| Retries | 2 on CI, 0 locally |
+| Workers | 1 on CI, auto locally |
 
 ---
 
 ## Troubleshooting
 
-- **Auth issues** — ensure `.env` is set and session file is valid
-- **Screenshots missing** — check `reports/screenshots/` and Cucumber hooks
-- **Timeouts** — adjust in `playwright.config.js` or step-level `{ timeout }` options
-- **Undefined steps** — run `npx cucumber-js --dry-run` to catch missing step definitions early
+| Symptom | Fix |
+|---|---|
+| `Missing required env vars` error | Ensure `.env` exists and all three variables are set |
+| Auth fails / login loop | Check that `PASSWORD` is Base64-encoded; delete `playwright/.auth/user.json` to force a fresh login |
+| Screenshots not embedded in report | Verify `AfterStep`/`After` hooks are running; check `reports/screenshots/` |
+| Step timeouts | Increase `setDefaultTimeout` in `hooks.js` or the per-step `{ timeout }` option |
+| Undefined step error | Run `npx cucumber-js --dry-run` to catch missing step definitions |
 
 ---
 
-## Project Dependencies
+## CI/CD Integration
 
-- @cucumber/cucumber v12.7.0
-- @playwright/test v1.58.2
-- cucumber-html-reporter v7.2.0
-- dotenv v17.3.1
+The framework is designed for GitHub Actions:
+
+- Set `BASE_URL`, `EMAIL`, and `PASSWORD` (Base64-encoded) as GitHub Secrets
+- `CI=true` is set automatically by GitHub Actions runners, enabling retries and disabling report auto-open
+- HTML reports can be uploaded as workflow artifacts or emailed to stakeholders post-run
 
 ---
 
 ## Future Enhancements
 
-- Complete CI/CD pipeline integration (GitHub Actions)
-- Automate stakeholder reporting
-- Expand test coverage to additional S5 Stratos modules
-- Implement multi-browser testing (Firefox, Safari, Edge)
-- Add visual regression testing
-
----
-
-## Conclusion
-
-This Playwright-based automation framework is designed for rapid expansion, maintainability, and high-quality testing across all S5 Stratos modules and beyond. By following the patterns and structure outlined here, teams can quickly add new features, ensure robust test coverage, and maintain clear communication between technical and non-technical stakeholders.
+- Complete CI/CD pipeline with GitHub Actions workflow file
+- Automated stakeholder report delivery
+- Expand coverage to additional S5 Stratos modules (Assortment Build, Top Down)
+- Multi-browser testing (Firefox, WebKit/Safari, Edge)
+- Visual regression testing
+- Parallel scenario execution
