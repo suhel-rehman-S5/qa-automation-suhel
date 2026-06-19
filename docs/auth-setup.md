@@ -9,24 +9,26 @@ browser storage state is reused across all test scenarios.
 ## How It Works — Overview
 
 ```
-Local Dev                              CI
-─────────────────────                  ──────────────────────────────────────
-ACCESS_TOKEN in .env        OR         GCP Secret Manager → FusionAuth token
-        │                                        │
-        └──────────────┬──────────────────────────┘
-                       ▼
+Local Dev                                  CI
+─────────────────────────────              ──────────────────────────────────────
+If ACCESS_TOKEN in .env → use it           Docker cred-helper sets ACCESS_TOKEN
+If not → auto-discover from OCI Vault      before tests run (OCI SDK never called)
+         using ~/.oci/config
+        │                                            │
+        └──────────────────┬──────────────────────────┘
+                           ▼
            globalSetup sets process.env.ACCESS_TOKEN
-                       │
-                       ▼
-         Browser visits:
-         BASE_URL?injectAccessToken=<token>&injectAccessTokenExpire=<expiry>
-         App stores token in localStorage
-                       │
-                       ▼
-         Playwright saves .auth/loggedIn.json
-                       │
-                       ▼
-         All scenarios load storageState from .auth/loggedIn.json
+                           │
+                           ▼
+             Browser visits:
+             BASE_URL?injectAccessToken=<token>&injectAccessTokenExpire=<expiry>
+             App stores token in localStorage
+                           │
+                           ▼
+             Playwright saves .auth/loggedIn.json
+                           │
+                           ▼
+             All scenarios load storageState from .auth/loggedIn.json
 ```
 
 ---
@@ -44,8 +46,7 @@ Playwright_Automation/
 │   └── environments.js       # Multi-environment base URLs (trd-qa, bdn-qa, etc.)
 ├── tests/
 │   └── utils/
-│       ├── globalSetup.js    # Runs once — acquires ACCESS_TOKEN (env or GCP)
-│       ├── getSecretsFromUrl.js  # CI only — GCP auto-discovery + FusionAuth call
+│       ├── globalSetup.js    # Runs once — acquires ACCESS_TOKEN (env or OCI Vault)
 │       └── authHelper.js     # Performs browser token injection, saves session
 └── features/
     └── support/
@@ -60,9 +61,10 @@ Playwright_Automation/
 | Variable | Required | Description |
 |---|---|---|
 | `BASE_URL` | Yes | App URL e.g. `https://qa.torrid.oci.s5stratos.com/` |
-| `ACCESS_TOKEN` | Local dev | FusionAuth bearer token — skip for CI (auto-discovered) |
-| `ACCESS_TOKEN_EXPIRE` | Local dev | Token expiry as unix timestamp in ms |
-| `GCP_PROJECT` | CI | GCP project ID where secrets live |
+| `OCI_COMPARTMENT_ID` | Yes (if no token) | OCI compartment OCID — get from infra team |
+| `CLIENT_ENV` | Yes (if no token) | Client short code: `trd`, `bdn`, `aeo`, `ann`, etc. |
+| `ACCESS_TOKEN` | Optional | Skip OCI; use this token directly |
+| `ACCESS_TOKEN_EXPIRE` | Optional | Token expiry as Unix timestamp in **seconds** |
 
 Copy `.env.example` to `.env` and fill in values for local dev. Never commit `.env`.
 
@@ -70,16 +72,35 @@ Copy `.env.example` to `.env` and fill in values for local dev. Never commit `.e
 
 ## Local Dev Setup
 
-1. Get `ACCESS_TOKEN` and `ACCESS_TOKEN_EXPIRE` from your infra/app team or the FusionAuth admin UI.
+**Option A — Use OCI auto-discovery (recommended):**
+
+1. Ensure `~/.oci/config` is set up with your OCI credentials (ask your infra team).
+
+2. Add to `.env`:
+   ```
+   BASE_URL=https://qa.torrid.oci.s5stratos.com/
+   OCI_COMPARTMENT_ID=ocid1.compartment.oc1..xxxxx
+   CLIENT_ENV=trd
+   ```
+
+3. Run tests — `globalSetup` will call OCI Vault automatically:
+   ```bash
+   npm test
+   ```
+
+**Option B — Use a token directly:**
+
+1. Obtain `ACCESS_TOKEN` and `ACCESS_TOKEN_EXPIRE` from FusionAuth or your infra team.
 
 2. Add them to `.env`:
    ```
    BASE_URL=https://qa.torrid.oci.s5stratos.com/
    ACCESS_TOKEN=eyJhbGciOiJSUzI1NiIs...
-   ACCESS_TOKEN_EXPIRE=1746000000000
+   ACCESS_TOKEN_EXPIRE=1746000000
    ```
+   > Note: `ACCESS_TOKEN_EXPIRE` is a Unix timestamp in **seconds** (not milliseconds).
 
-3. Run tests:
+3. Run tests — `globalSetup` detects the token and skips OCI:
    ```bash
    npm test
    ```
@@ -89,116 +110,95 @@ and all subsequent scenarios reuse it. No re-login happens during the same run.
 
 ---
 
-## CI Flow — Detailed
+## OCI Vault Auto-Discovery Flow (Local Dev — Option A)
 
-The CI runner has no `ACCESS_TOKEN` in its environment. Instead, it auto-discovers
-credentials from GCP infrastructure before any test runs.
+When `ACCESS_TOKEN` is not set, `globalSetup.js` calls `getTokenFromOci()`:
+
+```
+1. Read OCI_COMPARTMENT_ID and CLIENT_ENV from env
+
+2. Load ~/.oci/config via ConfigFileAuthenticationDetailsProvider
+
+3. List secrets in compartment (VaultsClient.listSecrets)
+   Filter: name = "{CLIENT_ENV}-fusionauth", lifecycleState = ACTIVE
+   Example secret name: "trd-fusionauth"
+
+4. Fetch secret content (SecretsClient.getSecretBundle)
+   Decode Base64 → parse JSON:
+   {
+     "api_entity_id":        "...",
+     "client_entity_id":     "...",
+     "client_entity_secret": "..."
+   }
+
+5. GET {BASE_URL}/asst/api/config/frontend
+   → Extract response.data.auth.fusionauthUrl
+
+6. POST {fusionauthUrl}/oauth2/token
+   Body (FormData):
+     client_id     = client_entity_id
+     client_secret = client_entity_secret
+     grant_type    = client_credentials
+     audience      = api_entity_id
+     scope         = target-entity:{api_entity_id}
+
+   Returns: { "access_token": "eyJ...", "expires_in": 3600 }
+
+7. Set process.env.ACCESS_TOKEN = access_token
+   Set process.env.ACCESS_TOKEN_EXPIRE = Math.floor(Date.now()/1000) + expires_in
+```
+
+---
+
+## CI Flow — Docker Cred-Helper
+
+In CI, the GitHub Actions workflow writes OCI credentials to disk and runs the private
+`assortment-e2e-cred-helper` Docker image to obtain the token **before** tests start.
+By the time `globalSetup()` runs, `ACCESS_TOKEN` is already in the environment.
 
 ### Step-by-step
 
 ```
-1. BeforeAll hook fires
-        │
-        ▼
-2. globalSetup() — sees ACCESS_TOKEN is empty → calls getAccessTokenFromUrl()
-        │
-        ▼
-3. Lists all GCP Load Balancers in the project
-   (UrlMapsClient.list)
-        │
-        ▼
-4. For each Load Balancer, walks the chain:
-   URL Map → Backend Service → Instance Group → VM Instance
-        │
-        ▼
-5. Reads VM instance metadata:
-   ┌─────────────────────────────────────────────────┐
-   │  config.domain_asst  →  matched against BASE_URL │
-   │  data_layer          →  e.g. "torrid"            │
-   │  client              →  e.g. "qa"                │
-   └─────────────────────────────────────────────────┘
-        │
-        ▼
-6. Constructs GCP secret name:
-   "{data_layer}-{client}-fa"   →   e.g. "torrid-qa-fa"
-        │
-        ▼
-7. Fetches secret from GCP Secret Manager
-   Returns JSON:
-   {
-     "client_entity_id":     "...",
-     "client_entity_secret": "...",
-     "api_entity_id":        "...",
-     "host":                 "https://your-fusionauth-host.com"
-   }
-        │
-        ▼
-8. Calls FusionAuth token endpoint:
-   POST {host}/oauth2/token
-   Authorization: Basic {client_entity_id}:{client_entity_secret}
-   Body: grant_type=client_credentials
-         &scope=target-entity:{api_entity_id}
+1. Write OCI config file to disk
+   (user, fingerprint, tenancy, region, key_file path from workflow)
 
-   Returns: { "access_token": "eyJ..." }
-        │
-        ▼
-9. Sets process.env.ACCESS_TOKEN = "eyJ..."
-        │
-        ▼
-10. First scenario runs performAuthentication():
-    Browser visits BASE_URL?injectAccessToken=eyJ...&injectAccessTokenExpire=...
-    Session saved to .auth/loggedIn.json
-        │
-        ▼
-11. All scenarios reuse .auth/loggedIn.json
+2. Write OCI private key from secrets.OCI_AUTOMATION_USER_KEY → oci.pem
+
+3. Authenticate to GCR (Google Container Registry)
+   credentials_json: secrets.GCR_SA_KEY
+
+4. docker run gcr.io/s5s-big-hot-k8s/assortment-e2e-cred-helper:latest \
+     --oci-config-path  <path>/oci.config \
+     --compartment      secrets.OCI_COMPARTMENT_ID \
+     --environment      CLIENT_ENV (e.g. trd) \
+     --deployment       BASE_URL
+   → Outputs: ACCESS_TOKEN=eyJ... ACCESS_TOKEN_EXPIRE=1234567890
+   → Appended to $GITHUB_ENV
+
+5. npm run test-only
+   → globalSetup sees ACCESS_TOKEN already set → skips OCI → uses token directly
+
+6. npm run report → Upload reports/ artifact
 ```
 
-### What GCP Secret Manager Is
+### GitHub Secrets Required
 
-GCP Secret Manager is a Google Cloud service that stores sensitive credentials
-(tokens, passwords, certificates) encrypted at rest. At runtime, your code fetches
-them using the GCP SDK — nothing sensitive lives in code or CI environment variables.
-
-The secret for this project is a JSON object stored under the name `{data_layer}-{client}-fa`.
-
----
-
-## CI Prerequisites
-
-### 1. Install CI-only packages
-```bash
-npm install @google-cloud/compute @google-cloud/secret-manager axios
-```
-
-### 2. Update GCP project ID
-In `tests/utils/getSecretsFromUrl.js`, line 12:
-```js
-const projectId = process.env.GCP_PROJECT || 'YOUR_GCP_PROJECT_ID';
-```
-Set `GCP_PROJECT` in your CI environment variables, or update the fallback directly.
-
-### 3. Confirm with your infra/app team
-| Item | What to Confirm |
-|---|---|
-| VM metadata key | Is it `domain_asst` or something else? |
-| Secret name pattern | Is it `{data_layer}-{client}-fa`? |
-| Token injection URL param | Does the app support `?injectAccessToken=`? |
-
-### 4. CI runner IAM permissions required
-The service account running CI tests needs these GCP roles:
-- `roles/secretmanager.secretAccessor` — to read secrets
-- `roles/compute.viewer` — to list load balancers and VM metadata
+| Secret | Purpose |
+|--------|---------|
+| `OCI_AUTOMATION_USER_KEY` | OCI API signing private key (PEM format) |
+| `GCR_SA_KEY` | GCP service account JSON for pulling Docker image from GCR |
+| `OCI_COMPARTMENT_ID` | OCI compartment OCID where Vault secrets live |
 
 ---
 
 ## Why This Pattern (vs. UI Login)
 
-| UI Login (old approach) | Token Injection (this approach) |
+| UI Login | Token Injection (this approach) |
 |---|---|
 | Fragile — breaks when login UI changes | No dependency on login UI |
-| Slow — full browser interaction per auth | Fast — single page.goto() |
-| Credentials in `.env` / CI secrets | Credentials fetched from Secret Manager |
-| Password rotation breaks tests | Rotation handled by Secret Manager |
+| Slow — full browser interaction per auth | Fast — single `page.goto()` |
+| Credentials in `.env` / CI secrets | Credentials fetched from OCI Vault |
+| Password rotation breaks tests | Rotation handled by OCI Vault |
 | Re-auth needed per session expiry | Token expiry explicit and controllable |
 
 ---
@@ -210,14 +210,17 @@ npm test
   │
   ├─ BeforeAll: globalSetup()
   │     Wipes .auth/loggedIn.json
-  │     Sets ACCESS_TOKEN (from env or GCP)
+  │     ACCESS_TOKEN present → use it
+  │     ACCESS_TOKEN absent  → OCI Vault discovery → set in env
   │
   ├─ Scenario 1: Before hook → world.init()
-  │     performAuthentication() → creates .auth/loggedIn.json
+  │     performAuthentication() → .auth/loggedIn.json does not exist
+  │       → browser visits BASE_URL?injectAccessToken=...&injectAccessTokenExpire=...
+  │       → saves storageState → .auth/loggedIn.json
   │     browser.newContext({ storageState: '.auth/loggedIn.json' })
   │
   ├─ Scenario 2: Before hook → world.init()
-  │     performAuthentication() → skips (file exists)
+  │     performAuthentication() → .auth/loggedIn.json exists → skip
   │     browser.newContext({ storageState: '.auth/loggedIn.json' })
   │
   └─ ... all remaining scenarios reuse the same session
@@ -228,18 +231,25 @@ npm test
 ## Troubleshooting
 
 **`ACCESS_TOKEN is not set`**
-→ Add `ACCESS_TOKEN` to your `.env` file (local dev) or check CI GCP discovery logs.
+→ Add `ACCESS_TOKEN` to your `.env` or check that OCI auto-discovery ran successfully (look for `Access token acquired from OCI Vault` in console output).
 
-**`ACCESS_TOKEN_EXPIRE is not set`**
-→ Add `ACCESS_TOKEN_EXPIRE` (unix timestamp in ms) to your `.env` file.
+**`OCI_COMPARTMENT_ID is not set`**
+→ Add `OCI_COMPARTMENT_ID` to your `.env`. Get the OCID from your infra team or the OCI Console.
 
-**`GCP discovery returned an empty token`**
-→ `BASE_URL` didn't match any VM's `domain_asst` metadata. Verify the metadata key
-with your infra team and check `GCP_PROJECT` is set correctly.
+**`CLIENT_ENV is not set`**
+→ Add `CLIENT_ENV` to your `.env` (e.g. `trd` for Torrid, `bdn` for Boden).
 
-**`Secret Manager permission denied`**
-→ The CI service account is missing `roles/secretmanager.secretAccessor` on the GCP project.
+**`Secret "trd-fusionauth" not found in compartment`**
+→ The secret name is `{CLIENT_ENV}-fusionauth`. Verify `CLIENT_ENV` matches the prefix of an ACTIVE secret in the compartment.
+
+**`~/.oci/config` auth errors**
+→ Your OCI config or private key may be missing/misconfigured. Run `oci iam user get --user-id <your-user-ocid>` to verify OCI CLI works.
+
+**`GET /asst/api/config/frontend` fails**
+→ `BASE_URL` is unreachable or incorrect. Verify the URL and your network access to the QA environment.
 
 **Auth session not persisting between scenarios**
-→ Check that `.auth/loggedIn.json` is being written. The `performAuthentication()`
-function logs `Auth session saved to: .auth/loggedIn.json` on success.
+→ Check that `.auth/loggedIn.json` is being written. `authHelper.js` logs `Auth session saved to: .auth/loggedIn.json` on success.
+
+**`ACCESS_TOKEN_EXPIRE` format**
+→ The value must be a Unix timestamp in **seconds** (not milliseconds). Example: `Math.floor(Date.now() / 1000) + 3600`.

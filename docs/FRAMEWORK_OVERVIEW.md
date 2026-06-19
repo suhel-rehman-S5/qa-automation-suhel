@@ -42,8 +42,10 @@
 | Language | JavaScript (Node.js) | Node 24.x |
 | Reporting | cucumber-html-reporter | v7.2.0 |
 | Env management | dotenv | v17.3.1 |
+| HTTP client | axios | v1.9.0 |
+| Secret management (local/CI) | OCI Vault | oci-* v2.109.0 |
 | CI/CD | GitHub Actions | — |
-| Secret management (CI) | GCP Secret Manager | — |
+| CI credential helper | Docker image (GCR) | assortment-e2e-cred-helper |
 
 ---
 
@@ -63,14 +65,11 @@ Playwright_Automation/
 ├── config/
 │   ├── default.json                    # Default config values (null placeholders)
 │   ├── custom-environment-variables.json  # Maps process.env keys to config keys
-│   └── environments.js                 # Environment → base URL mapping
+│   └── environments.js                 # Environment tag → base URL mapping
 │
 ├── docs/
 │   ├── FRAMEWORK_OVERVIEW.md           # This document
-│   ├── auth-setup.md                   # Deep-dive: authentication flow
-│   ├── E2E_AUTH_BLUEPRINT.md           # Reference blueprint for other projects
-│   ├── test-coverage.md                # Test case coverage matrix
-│   └── enhancement_codex.md            # Improvement recommendations & roadmap
+│   └── auth-setup.md                   # Deep-dive: authentication flow
 │
 ├── features/
 │   ├── hindsighting_access.feature     # Hindsighting module scenarios
@@ -99,8 +98,7 @@ Playwright_Automation/
 │   └── utils/
 │       ├── globalSetup.js              # Runs once before all tests — acquires token
 │       ├── authHelper.js               # Token injection & session persistence
-│       ├── calendarHelper.js           # Fiscal week calendar navigation helper
-│       └── getSecretsFromUrl.js        # CI-only: fetches credentials from GCP
+│       └── calendarHelper.js           # Fiscal week calendar navigation helper
 │
 ├── .env                                # (GITIGNORED) Local environment variables
 ├── .env.example                        # Template for .env setup
@@ -140,7 +138,7 @@ BasePage (shared utilities)
 
 ### 4.3 CustomWorld (Cucumber World)
 
-Cucumber's `World` object is extended to hold the browser, context, page, and instantiated page objects. This allows all step definitions to share a single browser session per scenario without global variables.
+Cucumber's `World` object is extended to hold the browser, context, and page. Page object instances (`scopePage`, `styleReviewPage`) are lazy-initialised inside step definitions on first use and cached on the world object — they are not pre-created in `world.js`.
 
 ### 4.4 Authentication Strategy (Token Injection)
 
@@ -155,7 +153,7 @@ The app reads these URL params and stores the token in `localStorage`. The resul
 This approach:
 - Does not depend on login UI elements (never breaks due to login page changes)
 - Is fast (single `page.goto()` vs. full login flow)
-- Supports CI environments where credentials come from GCP Secret Manager
+- Supports both local dev (via OCI Vault) and CI (via a Docker cred-helper)
 
 ---
 
@@ -208,7 +206,7 @@ This approach:
 
 | Script | Command | Description |
 |--------|---------|-------------|
-| `npm test` | `npm run test-only && npm run report` | Full run + report |
+| `npm test` | `cucumber-js && node generate-cucumber-report.js` | Full run + report |
 | `npm run test-only` | `cucumber-js` | Cucumber run only |
 | `npm run test:local` | `cucumber-js --profile local` | Run with environment tags |
 | `npm run report` | `node generate-cucumber-report.js` | Generate HTML from JSON |
@@ -224,34 +222,29 @@ npm test
   └── BeforeAll hook
         └── globalSetup()
               ├── Wipes .auth/loggedIn.json
-              └── Reads ACCESS_TOKEN from .env
-                    └── performAuthentication()
-                          ├── Launches headless browser
-                          ├── goto BASE_URL?injectAccessToken=...&injectAccessTokenExpire=...
-                          └── Saves browser state → .auth/loggedIn.json
+              ├── If ACCESS_TOKEN in .env → use directly
+              └── If not → getTokenFromOci()
+                    ├── Reads ~/.oci/config for auth
+                    ├── Lists OCI Vault secrets in OCI_COMPARTMENT_ID
+                    ├── Fetches secret "{CLIENT_ENV}-fusionauth"
+                    ├── Gets FusionAuth URL from BASE_URL/asst/api/config/frontend
+                    └── POSTs client_credentials to FusionAuth /oauth2/token
+                          └── Sets ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE in env
 ```
 
-### CI (GCP Auto-Discovery)
+### CI (Docker Cred-Helper)
 
-When `ACCESS_TOKEN` is absent in the environment:
+The CI workflow runs a Docker-based credential helper before the test step that sets `ACCESS_TOKEN` and `ACCESS_TOKEN_EXPIRE` in `$GITHUB_ENV`. By the time `globalSetup()` runs, the token is already present in the environment — OCI SDK is never called in CI.
 
 ```
-globalSetup()
-  └── getSecretsFromUrl()
-        ├── Lists GCP Load Balancers (UrlMapsClient)
-        ├── Walks LB → Backend → Instance Group → VM
-        ├── Reads VM metadata: domain_asst, data_layer, client
-        ├── Constructs secret name: {data_layer}-{client}-fa
-        ├── Fetches JSON secret from GCP Secret Manager:
-        │     { client_entity_id, client_entity_secret, api_entity_id, host }
-        └── POSTs to FusionAuth /oauth2/token (client_credentials grant)
-              └── Returns access_token → used in performAuthentication()
+Workflow steps:
+  1. Write OCI config + private key to disk (from GitHub Secrets)
+  2. Authenticate to GCR (to pull private Docker image)
+  3. docker run assortment-e2e-cred-helper
+        → outputs ACCESS_TOKEN=... ACCESS_TOKEN_EXPIRE=... >> $GITHUB_ENV
+  4. npm run test-only
+        → globalSetup sees ACCESS_TOKEN already set → skips OCI discovery
 ```
-
-**CI Prerequisites:**
-- `GCP_PROJECT` env var
-- GCP service account with `roles/secretmanager.secretAccessor` + `roles/compute.viewer`
-- VM instances with metadata keys: `domain_asst`, `data_layer`, `client`
 
 ---
 
@@ -261,7 +254,7 @@ globalSetup()
 
 Tests module navigation, scope form interaction (product, location, fiscal week picker), and form submission.
 
-**Tags:** `@trd-qa`
+**Tags:** _(none — runs in all profiles)_
 
 **Scenarios:**
 - User opens Bottom Up module, selects product/location, selects fiscal week range (2024-W26 to 2024-W30), submits form, and verifies check icon + scope text in navbar.
@@ -270,25 +263,27 @@ Tests module navigation, scope form interaction (product, location, fiscal week 
 
 Tests Style Review module across multiple views and UI interaction types.
 
-**Tags:** `@trd-qa`, `@smoke`, `@style-review`, `@data-refresh`, `@collection-view`, `@wip`
+**Tags:** `@smoke`, `@style-review`, `@data-refresh`, `@collection-view`, `@bdn-qa`, `@wip`
 
 **Scenarios:**
 
-| Test ID | Scenario | View | Type |
+| Test ID | Scenario | View | Tags |
 |---------|----------|------|------|
-| 1.3.1 | Threshold warning (visible/not visible) | Collection | Scenario Outline |
-| 1.3.3 | Data refresh via Group By dropdown | Collection | Scenario |
-| 1.3.5 | Data refresh via Group By dropdown | Canvas | Scenario |
-| 1.3.8 | Data refresh via Group By dropdown | Summary | Scenario |
-| 1.3.11 | Data refresh via Group By dropdown | Grid | Scenario |
-| 1.3.14 | Flow Status toggle data refresh | Flow Type | Scenario (WIP) |
-| 1.3.17 | Flow Status toggle data refresh | Top TY vs LY | Scenario (WIP) |
+| 1.3.1 | Threshold warning (visible/not visible) | Collection | `@smoke @collection-view @bdn-qa` |
+| 1.3.3 | Data refresh via Group By dropdown | Collection | `@style-review @data-refresh` |
+| 1.3.5 | Data refresh via Group By dropdown | Canvas | `@style-review @data-refresh` |
+| 1.3.8 | Data refresh via Group By dropdown | Summary | `@style-review @data-refresh` |
+| 1.3.11 | Data refresh via Group By dropdown | Grid | `@style-review @data-refresh` |
+| 1.3.14 | Flow Status toggle data refresh | Flow Type | `@style-review @data-refresh @wip` |
+| 1.3.17 | Flow Status toggle data refresh | Top TY vs LY | `@style-review @data-refresh @wip` |
 
 ---
 
 ## 8. Step Definitions
 
 ### 8.1 `features/step_definitions/steps.js` — Scope Form
+
+Page objects are lazy-instantiated per scenario via a `getScopePage(world)` helper that caches on the world object.
 
 | Gherkin Step | Page Object Method |
 |---|---|
@@ -302,6 +297,8 @@ Tests Style Review module across multiple views and UI interaction types.
 | `Then I should see the scope text in the navbar` | `scopePage.getScopeText()` + assertion |
 
 ### 8.2 `features/step_definitions/style_review.steps.js` — Style Review
+
+Lazy-instantiated via `getStyleReviewPage(world)`.
 
 | Gherkin Step | Page Object Method |
 |---|---|
@@ -330,7 +327,7 @@ Base class all page objects extend. Wraps Playwright APIs with consistent timeou
 | `waitForHidden(locator, timeout=30000)` | Waits until element is hidden/removed |
 | `getText(locator)` | Returns trimmed `textContent` |
 | `isVisible(locator)` | Returns boolean visibility |
-| `selectDropdown(inputLocator, optionName)` | Fills input, clicks matching option by text |
+| `selectDropdown(inputLocator, optionName, timeout=60000)` | Waits for element enabled, fills input, clicks matching option by role |
 
 ### 9.2 `pages/ScopePage.js` — extends BasePage
 
@@ -338,22 +335,22 @@ Handles all scope form interactions shared across modules.
 
 **Key Locators:**
 
-| Property | Selector | Purpose |
+| Property | Selector Strategy | Purpose |
 |----------|----------|---------|
-| `productInput` | `.productInput` | Product dropdown text input |
-| `locationInput` | `.locationInput` | Location dropdown text input |
-| `datePicker` | `.datePicker` | Fiscal week calendar container |
-| `datePickerInput` | `.datePickerInput` | Date picker trigger input |
-| `confirmButton` | `button:nth-of-type(4)` | Submit form button |
-| `moduleNavLink(id)` | `[data-id="${id}"]` | Module sidebar nav item |
-| `checkIcon` | `.checkIcon` | Post-submission success indicator |
-| `navbarScopeText` | `.navbarScopeText` | Scope summary in top navbar |
+| `productInput` | `.s5-MuiFormControl-root:has-text("Product") input` | Product dropdown text input |
+| `locationInput` | `.s5-MuiFormControl-root:has-text("Location") input` | Location dropdown text input |
+| `datePicker` | `[data-qa="datepicker-hindsightingperiod"]` | Fiscal week calendar container |
+| `datePickerInput` | `datePicker » [data-qa="DatePickerInput"]` | Date picker trigger input |
+| `confirmButton` | `button` nth(4) | Submit form button |
+| `moduleNavLink(id)` | `a[data-id='${id}'] label` | Module sidebar nav item |
+| `checkIcon` | `span.fas.fa-check` (first) | Post-submission success indicator |
+| `navbarScopeText` | `span.nav.navbar-nav.navbar-left` | Scope summary in top navbar |
 
 **Methods:**
 
 | Method | Behaviour |
 |--------|-----------|
-| `openModule(moduleName)` | Resolves module name → data-id, clicks nav link |
+| `openModule(moduleName)` | Resolves module name → data-id, navigates to BASE_URL, clicks nav link |
 | `selectProduct(product)` | `selectDropdown(productInput, product)` |
 | `selectLocation(location)` | `selectDropdown(locationInput, location)` |
 | `openDatePicker()` | Clicks date picker input to open calendar |
@@ -368,19 +365,19 @@ Style Review module-specific interactions.
 
 **Key Locators:**
 
-| Property | Selector | Purpose |
+| Property | Selector Strategy | Purpose |
 |----------|----------|---------|
-| `styleReviewLink` | `text=STYLE REVIEW` | Top nav link |
-| `collectionViewLink` | `text=Collection View` | Tab |
-| `canvasViewLink` | `text=Canvas View` | Tab |
-| `summaryViewLink` | `text=Summary View` | Tab |
-| `gridViewLink` | `text=Grid View` | Tab |
-| `flowTypeViewLink` | `text=Flow Type` | Tab |
-| `topTYvsLYViewLink` | `text=Top TY vs LY` | Tab |
-| `groupByDropdown` | `.groupByDropdown` | Group By selector |
-| `flowStatusToggle(name)` | `label:has-text("${name}") input` | Flow Status checkbox |
-| `spinner` | `.spinner` | Loading indicator |
-| `thresholdWarning` | `text=Data set is too large` | Threshold warning |
+| `styleReviewLink` | `getByText('STYLE REVIEW')` | Top nav link |
+| `collectionViewLink` | `getByRole('link', { name: ' Collection View' })` | Tab |
+| `canvasViewLink` | `getByRole('link', { name: ' Canvas View' })` | Tab |
+| `summaryViewLink` | `getByRole('link', { name: ' Summary View' })` | Tab |
+| `gridViewLink` | `getByRole('link', { name: ' Grid View' })` | Tab |
+| `flowTypeViewLink` | `getByRole('link', { name: ' Flow Type' })` | Tab |
+| `topTYvsLYViewLink` | `getByRole('link', { name: ' Top TY vs LY' })` | Tab |
+| `groupByDropdown` | `.s5-MuiFormControl-root.form-control-dropdown` (first) | Group By selector |
+| `flowStatusToggle(name)` | `getByRole('checkbox', { name })` | Flow Status checkbox |
+| `spinner` | `.fas.fa-spinner` | Loading indicator |
+| `thresholdWarning` | `getByText('Data set is too large to display visually')` | Threshold warning |
 
 **Methods:**
 
@@ -388,10 +385,10 @@ Style Review module-specific interactions.
 |--------|-----------|
 | `navigateToStyleReview()` | Clicks Style Review top-nav link |
 | `navigateToCollectionView()` | Clicks Collection View tab |
-| `navigateToView(viewName)` | Parameterised tab navigation |
+| `navigateToView(viewName)` | Waits for check icon, clicks named tab, waits for check icon again |
 | `selectGroupByValue(value)` | Clicks Group By dropdown, selects option by text |
-| `clickFlowStatusToggle(name)` | Clicks Flow Status toggle checkbox by label |
-| `verifyDataRefresh()` | Asserts spinner visible, waits for it to disappear, asserts check icon |
+| `clickFlowStatusToggle(name)` | Clicks Flow Status checkbox by label name |
+| `verifyDataRefresh()` | Asserts spinner visible, then asserts check icon |
 | `verifyThresholdWarningVisible()` | Asserts threshold warning text is visible |
 | `verifyThresholdWarningNotVisible()` | Asserts threshold warning text is hidden |
 
@@ -403,25 +400,25 @@ Style Review module-specific interactions.
 
 Extends Cucumber's `World` to provide a scoped browser session per scenario.
 
-**Properties attached to `this` (world):**
+**Properties attached to `this` (world) at runtime:**
 
 | Property | Type | Description |
 |----------|------|-------------|
 | `browser` | `Browser` | Chromium instance (non-headless by default) |
 | `context` | `BrowserContext` | Context loaded with `.auth/loggedIn.json` storage state |
 | `page` | `Page` | Active Playwright page |
-| `scopePage` | `ScopePage` | Cached page object instance |
-| `styleReviewPage` | `StyleReviewPage` | Cached page object instance |
+| `scopePage` | `ScopePage` | Lazy-initialised by step definitions, cached here |
+| `styleReviewPage` | `StyleReviewPage` | Lazy-initialised by step definitions, cached here |
 
 **Lifecycle:**
-- `init()` — Called from `Before` hook. Launches browser → creates context with stored auth → opens page.
+- `init()` — Called from `Before` hook. Calls `performAuthentication()` (no-op if session exists), then launches browser → creates context with stored auth → opens page.
 - `close()` — Called from `After` hook. Closes page, context, and browser.
 
 ### 10.2 `features/support/hooks.js` — Lifecycle Hooks
 
 | Hook | Timing | Actions |
 |------|--------|---------|
-| `BeforeAll` | Once, before any scenario | Calls `globalSetup()` — acquires token, wipes old session file |
+| `BeforeAll` | Once, before any scenario | Calls `globalSetup()` — acquires token (from env or OCI Vault), wipes old session file |
 | `Before` | Before each scenario | Reads environment tag (`@trd-qa`, `@bdn-qa`) → sets `BASE_URL`, calls `world.init()` |
 | `AfterStep` | After each step | Captures full-page screenshot on step failure |
 | `After` | After each scenario | Captures final full-page screenshot (always), calls `world.close()` |
@@ -451,9 +448,9 @@ Extends Cucumber's `World` to provide a scoped browser session per scenario.
 
 - Accepts fiscal strings in `"YYYY-WNN"` or `"YYYY_WNN"` format
 - Navigates calendar prev/next buttons to reach the target year + week
-- Supports single week selection or week range selection
+- Supports single week selection or week range selection; clicks a confirm checkmark if visible after selection
 - Waits 300ms between navigation clicks (calendar animation)
-- Safety cap: 48 navigation clicks maximum per direction
+- Safety cap: 48 navigation clicks maximum
 
 ### 11.3 `tests/utils/globalSetup.js`
 
@@ -463,25 +460,17 @@ Runs once via `BeforeAll` hook:
 1. Sets `TEST_START_TIME` env var
 2. Deletes `.auth/loggedIn.json` to force fresh auth each run
 3. Checks `process.env.ACCESS_TOKEN`:
-   - Present → uses it directly
-   - Absent → calls `getSecretsFromUrl()` to auto-discover from GCP
+   - **Present** → logs and returns (token came from `.env` or CI cred-helper)
+   - **Absent** → calls `getTokenFromOci()` to auto-discover from OCI Vault
 
-### 11.4 `tests/utils/getSecretsFromUrl.js`
-
-**Export:** `getSecretsFromUrl()`
-
-CI-only GCP credential discovery:
-
-```
-Lists GCP Load Balancers
-  → For each LB, walks: URL Map → Backend → Instance Group → VM
-    → Reads VM metadata: domain_asst, data_layer, client
-      → Matches domain_asst against BASE_URL
-        → Builds secret name: {data_layer}-{client}-fa
-          → Fetches JSON from GCP Secret Manager
-            → POSTs client_credentials to FusionAuth /oauth2/token
-              → Returns access_token
-```
+**`getTokenFromOci()` flow (local dev without ACCESS_TOKEN):**
+1. Reads `OCI_COMPARTMENT_ID` and `CLIENT_ENV` from env
+2. Uses `~/.oci/config` via `ConfigFileAuthenticationDetailsProvider`
+3. Lists secrets in compartment, finds `{CLIENT_ENV}-fusionauth` (e.g. `trd-fusionauth`)
+4. Decodes Base64 secret → extracts `api_entity_id`, `client_entity_id`, `client_entity_secret`
+5. Fetches FusionAuth host from `BASE_URL/asst/api/config/frontend`
+6. POSTs `client_credentials` grant to FusionAuth `/oauth2/token`
+7. Sets `process.env.ACCESS_TOKEN` and `process.env.ACCESS_TOKEN_EXPIRE`
 
 ---
 
@@ -497,11 +486,9 @@ Converts the raw `reports/cucumber-report.json` into a human-readable HTML repor
 - Bootstrap theme
 - Embedded screenshots from `reports/screenshots/`
 - Metadata: browser, platform, execution timestamp
-- Auto-opens in browser on local runs (disabled in CI via `launch: false` in CI env)
+- Auto-opens in browser on local runs
 
 ### 12.2 Screenshots
-
-Screenshots are captured at two points:
 
 | When | File location | Format |
 |------|--------------|--------|
@@ -517,30 +504,33 @@ Screenshots are embedded in the HTML report automatically.
 ### 13.1 `.github/workflows/playwright-cucumber-ci.yml`
 
 **Trigger:** Manual (`workflow_dispatch`) with a `client` input:
-- `torrid` → sets `BASE_URL` to `https://qa.torrid.oci.s5stratos.com/`
-- `boden` → sets `BASE_URL` to `https://qa.boden.oci.s5stratos.com/`
+- `torrid` → `BASE_URL=https://qa.torrid.oci.s5stratos.com/`, `CLIENT_ENV=trd`
+- `boden` → `BASE_URL=https://qa.boden.oci.s5stratos.com/`, `CLIENT_ENV=bdn`
 
 **Workflow Steps:**
 
 ```
 1. Checkout repository
 2. Set up Node.js v24.x
-3. npm ci                                     # Install dependencies
-4. npx playwright install --with-deps         # Install Chromium + system deps
-5. npm run test-only                          # Run Cucumber tests
-6. npm run report                             # Generate HTML report
-7. Upload artifacts: reports/                 # Always, even on failure
+3. npm ci                                        # Install dependencies
+4. npx playwright install --with-deps chromium   # Install Chromium + system deps
+5. Write OCI config file to disk                 # From hardcoded values in workflow
+6. Write OCI private key to disk                 # From secrets.OCI_AUTOMATION_USER_KEY
+7. Authenticate to Google Cloud (GCR)            # From secrets.GCR_SA_KEY
+8. Configure Docker for GCR
+9. docker run assortment-e2e-cred-helper         # Outputs ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE to $GITHUB_ENV
+10. npm run test-only                            # Run Cucumber tests
+11. npm run report                               # Generate HTML report (always)
+12. Upload artifacts: reports/                  # Always, even on failure
 ```
 
-**Environment Variables in CI:**
+**GitHub Secrets Required:**
 
-| Variable | Set by |
-|----------|--------|
-| `BASE_URL` | Derived from `client` workflow input |
-| `CLIENT` | Workflow input |
-| `GCP_PROJECT` | Hardcoded (should be GitHub Secret) |
-
-> **Note:** `EMAIL` and `PASSWORD` are currently hardcoded in the workflow. These should be moved to GitHub Secrets.
+| Secret | Purpose |
+|--------|---------|
+| `OCI_AUTOMATION_USER_KEY` | OCI API signing private key (PEM) |
+| `GCR_SA_KEY` | GCP service account JSON key for authenticating to GCR |
+| `OCI_COMPARTMENT_ID` | OCI compartment where Vault secrets live |
 
 ---
 
@@ -551,20 +541,21 @@ Screenshots are embedded in the HTML report automatically.
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `BASE_URL` | Yes | App URL, e.g. `https://qa.torrid.oci.s5stratos.com/` |
-| `ACCESS_TOKEN` | Yes | FusionAuth M2M bearer token |
-| `ACCESS_TOKEN_EXPIRE` | Yes | Token expiry as Unix timestamp (ms) |
+| `OCI_COMPARTMENT_ID` | Yes (if no token) | OCI compartment OCID containing the Vault secrets |
+| `CLIENT_ENV` | Yes (if no token) | Client short code e.g. `trd`, `bdn`, `aeo` |
+| `ACCESS_TOKEN` | Optional | Skip OCI discovery and use this token directly |
+| `ACCESS_TOKEN_EXPIRE` | Optional | Token expiry as Unix timestamp in **seconds** |
 
 Copy `.env.example` to `.env` and fill in values before running locally.
 
 ### CI Environment
 
-| Variable | Required | Source |
-|----------|----------|--------|
-| `BASE_URL` | Yes | Set by workflow from `client` input |
-| `CLIENT` | Yes | Workflow `workflow_dispatch` input |
-| `GCP_PROJECT` | Yes | Hardcoded / should be GitHub Secret |
-
-When `ACCESS_TOKEN` is not present in CI, `getSecretsFromUrl.js` auto-discovers it from GCP infrastructure.
+| Variable | Source |
+|----------|--------|
+| `BASE_URL` | Derived from `client` workflow input |
+| `CLIENT_ENV` | Derived from `client` workflow input |
+| `ACCESS_TOKEN` | Set by Docker cred-helper step |
+| `ACCESS_TOKEN_EXPIRE` | Set by Docker cred-helper step |
 
 ---
 
@@ -590,7 +581,8 @@ npx playwright install chromium
 ```bash
 # Copy and fill environment template
 cp .env.example .env
-# Edit .env with BASE_URL, ACCESS_TOKEN, ACCESS_TOKEN_EXPIRE
+# Edit .env: set BASE_URL, OCI_COMPARTMENT_ID, CLIENT_ENV
+# ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE are optional — omit to use OCI auto-discovery
 ```
 
 ### Running
@@ -614,7 +606,7 @@ npm run report
 ```bash
 npx cucumber-js --tags "@smoke"
 npx cucumber-js --tags "@style-review and not @wip"
-npx cucumber-js --tags "@trd-qa"
+npx cucumber-js --tags "@bdn-qa"
 ```
 
 ---
@@ -625,14 +617,13 @@ npx cucumber-js --tags "@trd-qa"
 
 | Priority | Issue |
 |----------|-------|
-| High | Positional selectors (e.g. `button:nth-of-type(4)`) are fragile — should use `data-qa` attributes |
-| High | `waitForTimeout()` used in calendar helper — brittle, should use element-state waits |
+| High | Positional selector (`button.nth(4)`) for confirm button is fragile — should use `data-qa` attribute |
+| High | `waitForTimeout(300)` in calendar helper — brittle, should use element-state waits |
 | High | Auth session not validated before reuse — expired session could cause silent failures |
-| High | CI workflow uses hardcoded credentials; should use GitHub Secrets |
-| High | `continue-on-error: true` in CI masks test failures from build status |
-| Medium | Cucumber runtime and Playwright config are not in sync (separate browser configs) |
+| High | OCI config in CI workflow contains hardcoded user/fingerprint/tenancy — should all come from Secrets |
 | Medium | Assertions verify icons/spinners, not actual data values |
 | Medium | No ESLint or Prettier configured |
+| Low | `continue-on-error` not set; test failures will fail the build (intentional now) |
 
 ### Tag Strategy
 
@@ -651,7 +642,8 @@ npx cucumber-js --tags "@trd-qa"
 | Module / View | Automated | Total Cases | Coverage |
 |---------------|-----------|-------------|---------|
 | Hindsighting (access + scope form) | 1 | 1 | 100% |
-| Style Review — Collection View | 2 | ~5 | 40% |
+| Style Review — Collection View (threshold) | 1 | ~5 | 20% |
+| Style Review — Collection View (data refresh) | 1 | ~5 | 20% |
 | Style Review — Canvas View | 1 | ~5 | 20% |
 | Style Review — Summary View | 1 | ~5 | 20% |
 | Style Review — Grid View | 1 | ~5 | 20% |
@@ -661,10 +653,9 @@ npx cucumber-js --tags "@trd-qa"
 ### Improvement Roadmap
 
 **Phase 1 — Stabilize**
-- Replace positional and text-match selectors with `data-qa` attributes (requires app-side change)
-- Remove all `waitForTimeout()` calls; replace with proper `waitForVisible`/`waitForHidden`
-- Move CI secrets to GitHub Secrets
-- Fix CI `continue-on-error` to let failures propagate
+- Replace positional `button.nth(4)` with a `data-qa` attribute (requires app-side change)
+- Remove `waitForTimeout()` in calendar helper; replace with element-state waits
+- Move hardcoded OCI user/fingerprint/tenancy in CI workflow to GitHub Secrets
 
 **Phase 2 — Maintain**
 - Add ESLint + Prettier
