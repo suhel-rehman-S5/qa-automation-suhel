@@ -7,8 +7,9 @@ class CustomWorld extends World {
     // Performs token injection login on first call; no-op on subsequent scenarios
     await performAuthentication();
 
-    this.browser = await chromium.launch({ headless: false });
-    this.context = await this.browser.newContext({ storageState: authFile });
+
+    this.browser = await chromium.launch({ headless: false, args: ['--start-maximized'] });
+        this.context = await this.browser.newContext({ storageState: authFile, viewport: null });
     this.page = await this.context.newPage();
   }
 

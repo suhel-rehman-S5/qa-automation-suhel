@@ -1,4 +1,4 @@
-const { When, Then, And } = require('@cucumber/cucumber');
+const { When, Then } = require('@cucumber/cucumber');
 const { StyleReviewPage } = require('../../pages/StyleReviewPage');
 
 /**

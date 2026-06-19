@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import { test } from '@playwright/test';
 import { selectFiscalWeek } from './utils/calendarHelper';
 import { performAuthentication } from './utils/authHelper';
 
