@@ -15,9 +15,9 @@ class CustomWorld extends World {
   }
 
   async close() {
-    if (this.page) { try { await this.page.close(); } catch (_e) { /* ignore */ } }
-    if (this.context) { try { await this.context.close(); } catch (_e) { /* ignore */ } }
-    if (this.browser) { try { await this.browser.close(); } catch (_e) { /* ignore */ } }
+    if (this.page) { try { await this.page.close(); } catch { /* ignore */ } }
+    if (this.context) { try { await this.context.close(); } catch { /* ignore */ } }
+    if (this.browser) { try { await this.browser.close(); } catch { /* ignore */ } }
     this.page = null;
     this.context = null;
     this.browser = null;
