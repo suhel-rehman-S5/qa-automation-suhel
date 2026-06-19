@@ -88,6 +88,20 @@ jobs:
         if: always()
         run: npm run report
 
+      - name: Write job summary
+        if: always()
+        run: |
+          PASSED=$(grep -o '"status":"passed"' reports/cucumber-report.json | wc -l | tr -d ' ')
+          FAILED=$(grep -o '"status":"failed"' reports/cucumber-report.json | wc -l | tr -d ' ')
+          TOTAL=$((PASSED + FAILED))
+          if [ "$FAILED" -eq 0 ]; then STATUS="✅ All tests passed"; else STATUS="❌ Some tests failed"; fi
+          echo "## 🧪 Test Report — ${{ github.event.inputs.client }} | Run #${{ github.run_number }}" >> $GITHUB_STEP_SUMMARY
+          echo "| Total | Passed | Failed |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| $TOTAL | $PASSED | $FAILED |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Status:** $STATUS" >> $GITHUB_STEP_SUMMARY
+
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
