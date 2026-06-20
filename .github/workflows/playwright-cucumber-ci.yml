@@ -99,11 +99,11 @@ jobs:
 
       - name: Run Cucumber tests
         run: |
-          TAGS="@${{ env.CLIENT_CODE }}"
           if [ -n "${{ inputs.tags }}" ]; then
-            TAGS="$TAGS and @${{ inputs.tags }}"
+            npm run test-only -- --tags "@${{ inputs.tags }}"
+          else
+            npm run test-only
           fi
-          npm run test-only -- --tags "$TAGS"
         env:
           ENV_TIER: ${{ inputs.tier }}
 
