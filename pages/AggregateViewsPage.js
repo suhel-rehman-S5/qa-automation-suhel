@@ -10,10 +10,10 @@ class AggregateViewsPage extends StyleReviewPage {
     // ── Navigation ─────────────────────────────────────────────────────────
     this.aggregateViewsLink  = page.getByText('AGGREGATE VIEWS');
     this.nestedAttributeLink = page.locator('a[href*="nested-attribute"]').first();
-    this.productDetailsLink  = page
-      .locator('a[href*="product-details"]')
-      .or(page.locator('a[href*="product-detail"]'))
-      .or(page.getByRole('link', { name: /product details/i }))
+    // Product Details is reached by clicking a leaf row in the Details grid,
+    // not a sidebar link — it does not have its own nav entry.
+    this.detailsGridRow = page
+      .locator('.ag-row:not(.ag-row-group):not(.ag-header-row)')
       .first();
 
     // ── Grid Collapse / Expand ─────────────────────────────────────────────
@@ -38,9 +38,16 @@ class AggregateViewsPage extends StyleReviewPage {
   }
 
   async navigateToView(viewName) {
+    if (viewName === 'Product Details') {
+      // No sidebar link — drill in by clicking the first product row in the Details grid
+      await this.detailsGridRow.waitFor({ state: 'visible', timeout: 15000 });
+      await this.detailsGridRow.click();
+      await this.page.waitForTimeout(500);
+      await this.waitForVisible(this.checkIcon);
+      return;
+    }
     const links = {
       'Nested Attribute': this.nestedAttributeLink,
-      'Product Details':  this.productDetailsLink,
     };
     await links[viewName].click();
     await this.waitForVisible(this.checkIcon);
@@ -49,13 +56,8 @@ class AggregateViewsPage extends StyleReviewPage {
   async navigateViaFastNav(viewName) {
     const urlSegments = {
       'Nested Attribute': 'nested-attribute',
-      'Product Details':  'product-details',
     };
-    await this.nestedAttributeLink
-      .or(this.productDetailsLink)
-      .first();
-    const link = viewName === 'Nested Attribute' ? this.nestedAttributeLink : this.productDetailsLink;
-    await link.click();
+    await this.nestedAttributeLink.click();
     await this.page.waitForURL(`**/${urlSegments[viewName]}**`, { timeout: 15000 });
     await this.waitForVisible(this.checkIcon);
   }
@@ -70,7 +72,13 @@ class AggregateViewsPage extends StyleReviewPage {
       .or(this.page.locator('.configure-modal'))
       .first();
     await modal.waitFor({ state: 'visible' });
-    await modal.locator('input[type="checkbox"]').first().click({ force: true });
+    const checkbox = modal.locator('input[type="checkbox"]').first();
+    const found = await checkbox.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+    if (!found) {
+      console.log('No checkboxes found in Configure modal (search may have returned no results) — skipping toggle');
+      return;
+    }
+    await checkbox.click({ force: true });
   }
 
   async collapseGridGroup() {

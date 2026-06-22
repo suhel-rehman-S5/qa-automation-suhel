@@ -51,6 +51,10 @@ When('I remove all Session Filters', async function () {
   await getPage(this).removeAllSessionFilters();
 });
 
+When(/^I choose the (.+) in Session Filters$/, async function (filterName) {
+  await getPage(this).chooseSessionFilter(filterName);
+});
+
 // ── Local Search ──────────────────────────────────────────────────────────────
 
 When('I search {string} in Local Search', async function (term) {

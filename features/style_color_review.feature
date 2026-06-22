@@ -44,7 +44,7 @@ Feature: Style Color Review
   #   2.15  Select Print Icon to print view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @style-color-review @collection-view @trd-qa
+  @style-color-review @collection-view @trd
   Scenario: 1.2.2 - Collection View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location

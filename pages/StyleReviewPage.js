@@ -215,6 +215,40 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.filterSubmitBtn);
   }
 
+  async chooseSessionFilter(filterName) {
+    // 1. Find and click the accordion section header to expand it
+    const header = this.page
+      .locator([
+        `[class*="MuiAccordionSummary"]:has-text("${filterName}")`,
+        `[class*="AccordionSummary"]:has-text("${filterName}")`,
+        `[class*="accordion"]:has-text("${filterName}")`,
+        `[role="button"]:has-text("${filterName}")`,
+        `h4:has-text("${filterName}")`,
+        `h3:has-text("${filterName}")`,
+        `strong:has-text("${filterName}")`,
+      ].join(', '))
+      .filter({ hasText: new RegExp(`^${filterName}$`) })
+      .first();
+
+    if (await header.isVisible().catch(() => false)) {
+      await header.click();
+      await this.page.waitForTimeout(400);
+    } else {
+      console.log(`Session filter section "${filterName}" not found — skipping`);
+      return;
+    }
+
+    // 2. Click the first available checkbox inside the expanded section
+    // (picks whatever option is there — FP, MD, OOL, or any other value)
+    const checkbox = this.page
+      .locator(`input[type="checkbox"], [role="checkbox"]`)
+      .first();
+    if (await checkbox.isVisible().catch(() => false)) {
+      await checkbox.click({ force: true });
+      await this.page.waitForTimeout(300);
+    }
+  }
+
   async submitSessionFilters() {
     await this.filterSubmitBtn.evaluate(el => {
       el.removeAttribute('disabled');

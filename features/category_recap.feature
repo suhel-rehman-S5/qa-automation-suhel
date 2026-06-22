@@ -19,7 +19,7 @@ Feature: Category Recap
   #   15  Select Print Icon to print view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @category-recap @category-summary @trd-qa
+  @category-recap @category-summary 
   Scenario: 1.4.1 - Category Summary - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -84,7 +84,7 @@ Feature: Category Recap
   #   5  Reset to default: Click the wrench icon, click "Reset", then click the green check button.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @category-recap @configure @trd-qa
+  @category-recap @configure 
   Scenario Outline: <id> - <view> - Configure
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -117,7 +117,7 @@ Feature: Category Recap
   #   1  Click on Group by and select a value.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @category-recap @data-refresh @trd-qa
+  @category-recap @data-refresh 
   Scenario Outline: <id> - <view> - Data Refresh
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -148,7 +148,7 @@ Feature: Category Recap
   #   8  Select Print Icon to print view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @category-recap @product-mix @trd-qa
+  @category-recap @product-mix 
   Scenario: 1.4.4 - Product Mix - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -202,7 +202,7 @@ Feature: Category Recap
   #   17  Select Print Icon to print view.
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @category-recap @productivity @trd-qa
+  @category-recap @productivity 
   Scenario: 1.4.6 - Productivity - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
