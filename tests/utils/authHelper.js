@@ -1,71 +1,64 @@
+'use strict';
+
+// Handles browser session creation via access token injection.
+//
+// The app reads ?injectAccessToken and ?injectAccessTokenExpire from the URL
+// on load and stores the token in localStorage. We capture that browser state
+// (localStorage + cookies) and save it to .auth/loggedIn.json so all scenarios
+// can reuse the same authenticated session without re-injecting every time.
+
+const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const authFile = 'playwright/.auth/user.json';
+const authFile = '.auth/loggedIn.json';
 exports.authFile = authFile;
 
-const SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000; // 8 hours
+async function performAuthentication() {
+  // Session already exists — reuse it (created once per run in BeforeAll)
+  if (fs.existsSync(authFile)) {
+    return;
+  }
 
-function isSessionValid() {
-  if (!fs.existsSync(authFile)) return false;
-  const { mtimeMs } = fs.statSync(authFile);
-  return Date.now() - mtimeMs < SESSION_MAX_AGE_MS;
-}
-
-async function performAuthentication(page) {
   const baseUrl = process.env.BASE_URL;
-  const email = process.env.EMAIL;
-  const password = Buffer.from(process.env.PASSWORD || '', 'base64').toString('utf8');
+  const accessToken = process.env.ACCESS_TOKEN;
+  const accessTokenExpire = process.env.ACCESS_TOKEN_EXPIRE;
 
-  const missing = [];
-  if (!baseUrl)  missing.push('BASE_URL');
-  if (!email)    missing.push('EMAIL');
-  if (!password) missing.push('PASSWORD');
-  if (missing.length > 0) {
+  if (!accessToken) {
     throw new Error(
-      `Missing required env vars: ${missing.join(', ')}. ` +
-      'Copy .env.example to .env and fill in the values.'
+      'ACCESS_TOKEN is not set.\n' +
+      '  Local dev: add ACCESS_TOKEN to your .env file\n' +
+      '  CI: ensure GCP discovery succeeded in globalSetup'
     );
   }
 
-  if (isSessionValid()) {
-    console.log('Using existing auth session (less than 8 hours old)...');
-    return authFile;
+  if (!accessTokenExpire) {
+    throw new Error(
+      'ACCESS_TOKEN_EXPIRE is not set.\n' +
+      '  Local dev: add ACCESS_TOKEN_EXPIRE (unix seconds timestamp) to your .env file\n' +
+      '  CI: ensure GCP discovery succeeded in globalSetup'
+    );
   }
 
-  if (fs.existsSync(authFile)) {
-    console.log('Existing session found but expired — re-authenticating...');
-  } else {
-    console.log('No session found. Logging in...');
-  }
-
-  // Ensure the auth directory exists
   fs.mkdirSync(path.dirname(authFile), { recursive: true });
 
-  // 1. Navigate to the app
-  await page.goto(baseUrl);
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext();
+  const page = await context.newPage();
 
-  // 2. Initial login screen
-  await page.getByRole('textbox', { name: 'Email' }).fill(email);
-  await page.getByRole('button', { name: 'Next' }).click();
+  // App reads these query params on load and stores the token in localStorage
+  const injectUrl =
+    `${baseUrl}?injectAccessToken=${accessToken}` +
+    `&injectAccessTokenExpire=${accessTokenExpire}`;
 
-  // 3. Google / Auth.io screen
-  const googleEmail = email.split('@')[0]; // use the local part only
-  await page.getByLabel('Enter your email').fill(googleEmail);
-  await page.getByRole('button', { name: 'Next' }).click();
+  console.log('Injecting access token via URL...');
+  await page.goto(injectUrl);
+  // await page.goto(injectUrl, { waitUntil: 'networkidle' });
+  await context.storageState({ path: authFile });
+  console.log('Auth session saved to', authFile);
 
-  await page.getByLabel('Enter your password').fill(password);
-  await page.getByRole('button', { name: 'Next' }).click();
-
-  // 4. Wait for the app to fully load
-  await page.locator("a[data-id='bottom-up'] label").waitFor({ state: 'visible', timeout: 30000 });
-
-  // 5. Save session to disk
-  await page.context().storageState({ path: authFile });
-  console.log('Auth session saved successfully to:', authFile);
-
-  return authFile;
+  await browser.close();
 }
 
 exports.performAuthentication = performAuthentication;

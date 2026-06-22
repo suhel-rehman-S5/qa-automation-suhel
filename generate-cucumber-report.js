@@ -20,8 +20,8 @@ const options = {
   output: reportFile,
   reportSuiteAsScenarios: true,
   launchReport: !process.env.CI,
-  storeScreenshots: true,   // ✅ Required to embed screenshots in the HTML report
-  screenshotsDirectory: 'reports/screenshots/',
+  storeScreenshots: false,   // ✅ Required to embed screenshots in the HTML report
+  // screenshotsDirectory: 'reports/screenshots/',
   metadata: {
     "Browser": "Chrome",
     "Platform": process.platform,
