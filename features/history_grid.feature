@@ -70,7 +70,7 @@ Feature: History Grid
     Then the History Grid view should display data accurately
     When I clear the Local Search
     Then the History Grid view should display data accurately
-    # 16-18 - Session Filters: open, choose a filter, submit, remove
+    # 16-18 - Session Filters: open, choose a filter, submit and remove
     When I open Session Filters
     Then the Session Filters popover should appear
     When I choose the Price Status in Session Filters
