@@ -4,21 +4,39 @@ on:
   workflow_dispatch:
     inputs:
       client:
-        description: 'Client environment to test against'
+        description: 'Client'
         required: true
-        default: "torrid"
         type: choice
         options:
-          - torrid
-          - boden
+          - Torrid
+          - Boden
+          - Belk
+          - Evereve
+          - Express
+          - Loft
+          - Los
+          - Ann
+          - Atfs
+          - Lilly Pulitzer
+          - Tory Burch
+          - AEO
+          - Aerie
+      tier:
+        description: 'Environment'
+        required: true
+        default: qa
+        type: choice
+        options:
+          - qa
+          - stage
+      tags:
+        description: 'Additional tag filter (e.g. smoke, regression) — optional'
+        required: false
+        type: string
 
 jobs:
   test:
     runs-on: arc-runner-set
-    env:
-      CLIENT: ${{ github.event.inputs.client }}
-      BASE_URL: ${{ github.event.inputs.client == 'boden' && 'https://qa.boden.oci.s5stratos.com/' || 'https://qa.torrid.oci.s5stratos.com/' }}
-      CLIENT_ENV: ${{ github.event.inputs.client == 'boden' && 'bd' || 'trd' }}
 
     steps:
       - name: Checkout repository
@@ -35,7 +53,18 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      # Write OCI config — values copied from assortmentui run-e2e.yml
+      - name: Resolve client code and BASE_URL
+        run: |
+          node -e "
+            const { CLIENT_NAME_MAP, CLIENT_ENV_MAP } = require('./config/environments');
+            const code = CLIENT_NAME_MAP['${{ inputs.client }}'];
+            if (!code) { console.error('Unknown client: ${{ inputs.client }}'); process.exit(1); }
+            const url = CLIENT_ENV_MAP[code]['${{ inputs.tier }}'];
+            if (!url) { console.error('Unknown tier: ${{ inputs.tier }}'); process.exit(1); }
+            require('fs').appendFileSync(process.env.GITHUB_ENV, 'CLIENT_CODE=' + code + '\nBASE_URL=' + url + '\n');
+            console.log('CLIENT_CODE=' + code + '  BASE_URL=' + url);
+          "
+
       - name: Write OCI config file
         uses: DamianReeves/write-file-action@v1.3
         with:
@@ -56,16 +85,6 @@ jobs:
           chmod 600 ${{ github.workspace }}/oci.config
           chmod 600 ${{ github.workspace }}/oci.pem
 
-      # Authenticate to GCR to pull the private cred-helper Docker image
-      # - name: Authenticate to Google Cloud
-      #   uses: google-github-actions/auth@v2
-      #   with:
-      #     credentials_json: ${{ secrets.GCR_SA_KEY }}
-
-      # - name: Configure Docker for GCR
-      #   run: gcloud auth configure-docker gcr.io --quiet
-
-      # Option C — pull and run the existing cred-helper image from assortmentui
       - name: Get credentials via e2e-cred-helper
         run: |
           docker run \
@@ -73,24 +92,50 @@ jobs:
             gcr.io/s5s-big-hot-k8s/assortment-e2e-cred-helper:latest \
             --oci-config-path ${{ github.workspace }}/oci.config \
             --compartment ${{ secrets.OCI_COMPARTMENT_ID }} \
-            --environment ${{ env.CLIENT_ENV }} \
+            --environment ${{ env.CLIENT_CODE }} \
             --deployment ${{ env.BASE_URL }} > ${{ github.workspace }}/cred-output.txt
 
-          # Load ACCESS_TOKEN and ACCESS_TOKEN_EXPIRE into GitHub env
           cat ${{ github.workspace }}/cred-output.txt >> $GITHUB_ENV
 
       - name: Run Cucumber tests
-        run: npm run test-only
+        run: |
+          if [ -n "${{ inputs.tags }}" ]; then
+            npm run test-only -- --tags "@${{ inputs.tags }}"
+          else
+            npm run test-only
+          fi
         env:
-          BASE_URL: ${{ env.BASE_URL }}
+          ENV_TIER: ${{ inputs.tier }}
 
       - name: Generate HTML report
         if: always()
         run: npm run report
 
+      - name: Write job summary
+        if: always()
+        run: |
+          node -e "
+            const data = require('./reports/cucumber-report.json');
+            let passed = 0, failed = 0;
+            data.forEach(f => (f.elements || []).forEach(s => {
+              (s.steps || []).some(st => st.result && st.result.status === 'failed') ? failed++ : passed++;
+            }));
+            const total = passed + failed;
+            const status = failed === 0 ? '✅ All tests passed' : '❌ Some tests failed';
+            const fs = require('fs');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+              '## 🧪 Test Report — ${{ inputs.client }} (${{ inputs.tier }}) | Run #${{ github.run_number }}',
+              '| Total | Passed | Failed |',
+              '|-------|--------|--------|',
+              '| ' + total + ' | ' + passed + ' | ' + failed + ' |',
+              '',
+              '**Status:** ' + status
+            ].join('\n') + '\n');
+          "
+
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-report-${{ github.event.inputs.client }}-${{ github.run_number }}
+          name: cucumber-report-${{ inputs.client }}-${{ inputs.tier }}-${{ github.run_number }}
           path: reports/cucumber-report-*.html
