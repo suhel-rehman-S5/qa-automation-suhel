@@ -27,7 +27,7 @@
 |-------|-------|
 | **Project** | Playwright_Automation |
 | **Version** | 1.0.0 |
-| **Purpose** | E2E test automation for S5 Stratos QA environments (Torrid & Boden) |
+| **Purpose** | E2E test automation for S5 Stratos environments across 13 client brands and 2 deployment tiers |
 | **Architecture** | BDD (Behavior-Driven Development) + Page Object Model (POM) |
 | **App Under Test** | Retail planning & merchandising application (Hindsighting, Style Review modules) |
 
@@ -43,6 +43,7 @@
 | Reporting | cucumber-html-reporter | v7.2.0 |
 | Env management | dotenv | v17.3.1 |
 | HTTP client | axios | v1.9.0 |
+| Linting | ESLint | v10.5.0 |
 | Secret management (local/CI) | OCI Vault | oci-* v2.109.0 |
 | CI/CD | GitHub Actions | — |
 | CI credential helper | Docker image (GCR) | assortment-e2e-cred-helper |
@@ -59,13 +60,18 @@ Playwright_Automation/
 │   └── loggedIn.json                   # (GENERATED) Saved browser session after auth injection
 │
 ├── .github/
+│   ├── agents/
+│   │   ├── playwright-test-generator.agent.md  # Claude agent for test generation
+│   │   ├── playwright-test-healer.agent.md     # Claude agent for test repair
+│   │   └── playwright-test-planner.agent.md    # Claude agent for test planning
 │   └── workflows/
-│       └── playwright-cucumber-ci.yml  # GitHub Actions CI workflow
+│       ├── playwright-cucumber-ci.yml  # Main CI workflow (workflow_dispatch)
+│       └── pr-checks.yml               # PR gate: ESLint on every PR
 │
 ├── config/
 │   ├── default.json                    # Default config values (null placeholders)
 │   ├── custom-environment-variables.json  # Maps process.env keys to config keys
-│   └── environments.js                 # Environment tag → base URL mapping
+│   └── environments.js                 # CLIENT_NAME_MAP, CLIENT_ENV_MAP, scenarioEnvs
 │
 ├── docs/
 │   ├── FRAMEWORK_OVERVIEW.md           # This document
@@ -94,14 +100,15 @@ Playwright_Automation/
 │   └── screenshots/                    # (GENERATED) Per-step failure screenshots
 │
 ├── tests/
-│   ├── test1.spec.js                   # Legacy Playwright spec (reference only)
+│   ├── test1.spec.mjs                  # Legacy Playwright spec (reference only)
 │   └── utils/
-│       ├── globalSetup.js              # Runs once before all tests — acquires token
+│       ├── globalSetup.js              # globalSetup() clears auth; fetchToken() acquires OCI token
 │       ├── authHelper.js               # Token injection & session persistence
 │       └── calendarHelper.js           # Fiscal week calendar navigation helper
 │
 ├── .env                                # (GITIGNORED) Local environment variables
 ├── .env.example                        # Template for .env setup
+├── eslint.config.mjs                   # ESLint flat config
 ├── cucumber.js                         # Cucumber runtime configuration
 ├── playwright.config.js                # Playwright runner configuration
 ├── package.json                        # Dependencies and npm scripts
@@ -153,7 +160,18 @@ The app reads these URL params and stores the token in `localStorage`. The resul
 This approach:
 - Does not depend on login UI elements (never breaks due to login page changes)
 - Is fast (single `page.goto()` vs. full login flow)
-- Supports both local dev (via OCI Vault) and CI (via a Docker cred-helper)
+- Supports both local dev (via OCI Vault auto-discovery) and CI (via a Docker cred-helper)
+
+### 4.5 Multi-Client, Multi-Tier Environment Resolution
+
+Environment selection is entirely tag-driven. Scenarios are tagged `@{code}-{tier}` (e.g. `@trd-qa`, `@bd-stage`). The `Before` hook:
+
+1. Extracts the client code and tier from scenario tags
+2. Looks up the URL in `CLIENT_ENV_MAP[clientCode][tier]`
+3. Sets `process.env.BASE_URL`
+4. Calls `fetchToken(clientCode)` lazily (once per run)
+
+There is no need to touch `.env` when switching between clients or tiers.
 
 ---
 
@@ -180,26 +198,49 @@ This approach:
 ### 5.2 `cucumber.js`
 
 ```js
+const envTags = Object.keys(environments).map(k => `@${k}`).join(' or ');
+// envTags dynamically enumerates all @{code}-{tier} combinations
+
 {
   default: {
     require: ['features/support/world.js', 'features/support/hooks.js', 'features/step_definitions/**/*.js'],
     paths: ['features/**/*.feature'],
     format: ['progress', 'json:reports/cucumber-report.json'],
-    timeout: 50000
+    formatOptions: { snippetInterface: 'async-await' }
   },
-  local: {
-    tags: '@trd-qa or @bdn-qa'
-  }
+  local: { ...default, tags: envTags }  // filters to scenarios with recognised env tags
 }
 ```
 
+The `local` profile's tag filter is generated dynamically from `environments.js` — adding a new client/tier to `CLIENT_ENV_MAP` automatically includes it in `npm run test:local` without any manual change to `cucumber.js`.
+
 ### 5.3 `config/environments.js`
+
+Three exports:
+
+**`CLIENT_NAME_MAP`** — full display name (CI dropdown) → short client code:
 
 ```js
 {
-  'trd-qa': { baseUrl: 'https://qa.torrid.oci.s5stratos.com/' },
-  'bdn-qa': { baseUrl: 'https://qa.boden.oci.s5stratos.com/' }
+  'Torrid': 'trd', 'Boden': 'bd', 'Belk': 'belk',
+  'Evereve': 'eve', 'Express': 'exp', 'Loft': 'loft',
+  'AEO': 'aeo', 'Aerie': 'aer', // … 13 clients total
 }
+```
+
+**`CLIENT_ENV_MAP`** — client code → tier → base URL:
+
+```js
+{
+  trd:  { qa: 'https://qa.torrid.oci.s5stratos.com/',  stage: 'https://asst.upgrade.torrid.s5stratos.com/' },
+  bd:   { qa: 'https://qa.boden.oci.s5stratos.com/#/', stage: 'https://upgrade.boden.s5stratos.com/' },
+  // … one entry per client
+}
+```
+
+**`scenarioEnvs`** — flat map auto-generated from `CLIENT_ENV_MAP`:
+```js
+{ 'trd-qa': { baseUrl: '...' }, 'trd-stage': { baseUrl: '...' }, 'bd-qa': { baseUrl: '...' }, … }
 ```
 
 ### 5.4 `package.json` Scripts
@@ -208,42 +249,52 @@ This approach:
 |--------|---------|-------------|
 | `npm test` | `cucumber-js && node generate-cucumber-report.js` | Full run + report |
 | `npm run test-only` | `cucumber-js` | Cucumber run only |
-| `npm run test:local` | `cucumber-js --profile local` | Run with environment tags |
+| `npm run test:local` | `cucumber-js --profile local` | Run with environment tag filter |
 | `npm run report` | `node generate-cucumber-report.js` | Generate HTML from JSON |
+| `npm run lint` | `eslint .` | Run ESLint |
 
 ---
 
 ## 6. Authentication Flow
 
-### Local Development
+### Token Acquisition (Local)
 
 ```
 npm test
   └── BeforeAll hook
         └── globalSetup()
-              ├── Wipes .auth/loggedIn.json
-              ├── If ACCESS_TOKEN in .env → use directly
-              └── If not → getTokenFromOci()
+              ├── Records TEST_START_TIME
+              └── Deletes .auth/loggedIn.json (fresh auth each run)
+
+      Before hook (first tagged scenario)
+        └── fetchToken(clientCode)
+              ├── If ACCESS_TOKEN in env → return (skip OCI)
+              └── Otherwise → getTokenFromOci(clientCode)
                     ├── Reads ~/.oci/config for auth
                     ├── Lists OCI Vault secrets in OCI_COMPARTMENT_ID
-                    ├── Fetches secret "{CLIENT_ENV}-fusionauth"
+                    ├── Fetches secret "{clientCode}-fusionauth"
+                    ├── Decodes Base64 → api_entity_id, client_entity_id, client_entity_secret
                     ├── Gets FusionAuth URL from BASE_URL/asst/api/config/frontend
                     └── POSTs client_credentials to FusionAuth /oauth2/token
-                          └── Sets ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE in env
+                          └── Sets ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE in process.env
+
+      world.init() (each scenario)
+        └── performAuthentication()
+              ├── If .auth/loggedIn.json exists → reuse (skip injection)
+              └── Otherwise → goto(BASE_URL?injectAccessToken=...&injectAccessTokenExpire=...)
+                    └── Saves context.storageState() to .auth/loggedIn.json
 ```
 
-### CI (Docker Cred-Helper)
-
-The CI workflow runs a Docker-based credential helper before the test step that sets `ACCESS_TOKEN` and `ACCESS_TOKEN_EXPIRE` in `$GITHUB_ENV`. By the time `globalSetup()` runs, the token is already present in the environment — OCI SDK is never called in CI.
+### Token Acquisition (CI — Docker Cred-Helper)
 
 ```
 Workflow steps:
   1. Write OCI config + private key to disk (from GitHub Secrets)
-  2. Authenticate to GCR (to pull private Docker image)
-  3. docker run assortment-e2e-cred-helper
+  2. docker run assortment-e2e-cred-helper
         → outputs ACCESS_TOKEN=... ACCESS_TOKEN_EXPIRE=... >> $GITHUB_ENV
-  4. npm run test-only
-        → globalSetup sees ACCESS_TOKEN already set → skips OCI discovery
+  3. npm run test-only
+        → fetchToken() sees ACCESS_TOKEN already set → skips OCI entirely
+        → world.init() → performAuthentication() injects token as above
 ```
 
 ---
@@ -257,25 +308,27 @@ Tests module navigation, scope form interaction (product, location, fiscal week 
 **Tags:** _(none — runs in all profiles)_
 
 **Scenarios:**
-- User opens Bottom Up module, selects product/location, selects fiscal week range (2024-W26 to 2024-W30), submits form, and verifies check icon + scope text in navbar.
+- User opens Bottom Up module, selects product/location, selects fiscal week range, submits form, and verifies check icon + scope text in navbar.
 
 ### 7.2 `features/style_review.feature`
 
 Tests Style Review module across multiple views and UI interaction types.
 
-**Tags:** `@smoke`, `@style-review`, `@data-refresh`, `@collection-view`, `@bdn-qa`, `@wip`
+**Tags:** `@style-review`, `@data-refresh`, `@collection-view`, `@wip`
 
 **Scenarios:**
 
 | Test ID | Scenario | View | Tags |
 |---------|----------|------|------|
-| 1.3.1 | Threshold warning (visible/not visible) | Collection | `@smoke @collection-view @bdn-qa` |
+| 1.3.1 | Threshold warning (visible/not visible) | Collection | `@style-review @collection-view` |
 | 1.3.3 | Data refresh via Group By dropdown | Collection | `@style-review @data-refresh` |
 | 1.3.5 | Data refresh via Group By dropdown | Canvas | `@style-review @data-refresh` |
 | 1.3.8 | Data refresh via Group By dropdown | Summary | `@style-review @data-refresh` |
 | 1.3.11 | Data refresh via Group By dropdown | Grid | `@style-review @data-refresh` |
-| 1.3.14 | Flow Status toggle data refresh | Flow Type | `@style-review @data-refresh @wip` |
-| 1.3.17 | Flow Status toggle data refresh | Top TY vs LY | `@style-review @data-refresh @wip` |
+| 1.3.14 | Flow Status toggle data refresh | Flow Type | `@style-review @data-refresh` |
+| 1.3.17 | Flow Status toggle data refresh | Top TY vs LY | `@style-review @data-refresh` |
+
+> Note: `@bdn-qa`, `@smoke`, and `@wip` tags have been removed from style_review scenarios. Environment selection is now handled by adding the appropriate `@{code}-{tier}` tag when running specific environments.
 
 ---
 
@@ -404,26 +457,32 @@ Extends Cucumber's `World` to provide a scoped browser session per scenario.
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `browser` | `Browser` | Chromium instance (non-headless by default) |
+| `browser` | `Browser` | Chromium instance |
 | `context` | `BrowserContext` | Context loaded with `.auth/loggedIn.json` storage state |
 | `page` | `Page` | Active Playwright page |
 | `scopePage` | `ScopePage` | Lazy-initialised by step definitions, cached here |
 | `styleReviewPage` | `StyleReviewPage` | Lazy-initialised by step definitions, cached here |
 
 **Lifecycle:**
-- `init()` — Called from `Before` hook. Calls `performAuthentication()` (no-op if session exists), then launches browser → creates context with stored auth → opens page.
-- `close()` — Called from `After` hook. Closes page, context, and browser.
+
+- `init()` — Called from `Before` hook. Calls `performAuthentication()` (no-op if session file exists), then launches Chromium → creates context with stored auth → opens page. Runs headless with `1920×1080` viewport on CI; windowed (maximised) locally.
+- `close()` — Called from `After` hook. Closes page, context, and browser; sets each to `null`.
 
 ### 10.2 `features/support/hooks.js` — Lifecycle Hooks
 
 | Hook | Timing | Actions |
 |------|--------|---------|
-| `BeforeAll` | Once, before any scenario | Calls `globalSetup()` — acquires token (from env or OCI Vault), wipes old session file |
-| `Before` | Before each scenario | Reads environment tag (`@trd-qa`, `@bdn-qa`) → sets `BASE_URL`, calls `world.init()` |
-| `AfterStep` | After each step | Captures full-page screenshot on step failure |
+| `BeforeAll` | Once, before any scenario | Calls `globalSetup()` — clears `.auth/loggedIn.json`, records `TEST_START_TIME` |
+| `Before` | Before each scenario | Extracts client code from tags → looks up URL in `CLIENT_ENV_MAP[code][tier]` → sets `BASE_URL` → calls `fetchToken(clientCode)` lazily → calls `world.init()` |
+| `AfterStep` | After each step | Captures full-page screenshot on step failure (embedded in report) |
 | `After` | After each scenario | Captures final full-page screenshot (always), calls `world.close()` |
 
-**Default Cucumber timeout:** 50,000ms (50 seconds)
+**Guard behaviours in `Before`:**
+- **No client tag found:** `BASE_URL` is left unchanged; logged to console.
+- **Client mismatch:** Throws an error if the current scenario's client tag differs from the client that was used to acquire the token. Prevents cross-client contamination in a single run.
+- **`ENV_TIER`:** Reads `process.env.ENV_TIER` (default: `'qa'`) to select the tier URL. Set automatically by the CI workflow from the `tier` input.
+
+**Default Cucumber timeout:** 50,000 ms (50 seconds)
 
 ---
 
@@ -436,7 +495,7 @@ Extends Cucumber's `World` to provide a scoped browser session per scenario.
 - `performAuthentication()` — Token injection function
 
 **Flow:**
-1. If `.auth/loggedIn.json` already exists → skip (reuse session)
+1. If `.auth/loggedIn.json` already exists → skip (reuse session across scenarios)
 2. Launch headless Chromium
 3. `page.goto(BASE_URL?injectAccessToken={TOKEN}&injectAccessTokenExpire={EXPIRY})`
 4. App reads URL params, stores token in `localStorage`
@@ -449,28 +508,26 @@ Extends Cucumber's `World` to provide a scoped browser session per scenario.
 - Accepts fiscal strings in `"YYYY-WNN"` or `"YYYY_WNN"` format
 - Navigates calendar prev/next buttons to reach the target year + week
 - Supports single week selection or week range selection; clicks a confirm checkmark if visible after selection
-- Waits 300ms between navigation clicks (calendar animation)
+- Waits 300 ms between navigation clicks (calendar animation)
 - Safety cap: 48 navigation clicks maximum
 
 ### 11.3 `tests/utils/globalSetup.js`
 
-**Export:** `globalSetup()`
+**Exports:** `globalSetup()` and `fetchToken(clientCode)`
 
-Runs once via `BeforeAll` hook:
+**`globalSetup()`** — called once via `BeforeAll`:
 1. Sets `TEST_START_TIME` env var
-2. Deletes `.auth/loggedIn.json` to force fresh auth each run
-3. Checks `process.env.ACCESS_TOKEN`:
-   - **Present** → logs and returns (token came from `.env` or CI cred-helper)
-   - **Absent** → calls `getTokenFromOci()` to auto-discover from OCI Vault
+2. Deletes `.auth/loggedIn.json` (force fresh auth each run)
+3. Logs tier and environment context
 
-**`getTokenFromOci()` flow (local dev without ACCESS_TOKEN):**
-1. Reads `OCI_COMPARTMENT_ID` and `CLIENT_ENV` from env
-2. Uses `~/.oci/config` via `ConfigFileAuthenticationDetailsProvider`
-3. Lists secrets in compartment, finds `{CLIENT_ENV}-fusionauth` (e.g. `trd-fusionauth`)
-4. Decodes Base64 secret → extracts `api_entity_id`, `client_entity_id`, `client_entity_secret`
+**`fetchToken(clientCode)`** — called lazily from `Before` hook (first tagged scenario only):
+1. If `ACCESS_TOKEN` is already set → return immediately (works for both CI and manual `.env` tokens)
+2. Requires `OCI_COMPARTMENT_ID` and `BASE_URL` to be set
+3. Uses `~/.oci/config` via `ConfigFileAuthenticationDetailsProvider`
+4. Lists secrets, finds `{clientCode}-fusionauth`, decodes Base64 content
 5. Fetches FusionAuth host from `BASE_URL/asst/api/config/frontend`
-6. POSTs `client_credentials` grant to FusionAuth `/oauth2/token`
-7. Sets `process.env.ACCESS_TOKEN` and `process.env.ACCESS_TOKEN_EXPIRE`
+6. POSTs `client_credentials` grant → sets `process.env.ACCESS_TOKEN` and `ACCESS_TOKEN_EXPIRE`
+7. On error, logs and calls `process.exit(1)`
 
 ---
 
@@ -478,50 +535,58 @@ Runs once via `BeforeAll` hook:
 
 ### 12.1 Report Generation (`generate-cucumber-report.js`)
 
-Converts the raw `reports/cucumber-report.json` into a human-readable HTML report using `cucumber-html-reporter`.
+Converts `reports/cucumber-report.json` into a human-readable HTML report using `cucumber-html-reporter`.
 
 **Output:** `reports/cucumber-report-YYYY-MM-DD_HHMMSSMMM.html`
 
 **Features:**
 - Bootstrap theme
-- Embedded screenshots from `reports/screenshots/`
+- Embedded screenshots
 - Metadata: browser, platform, execution timestamp
-- Auto-opens in browser on local runs
+- Auto-opens in browser on local runs; suppressed on CI
 
 ### 12.2 Screenshots
 
-| When | File location | Format |
+| When | Embedded via | Format |
 |------|--------------|--------|
-| Step fails (AfterStep hook) | `reports/screenshots/step-failure-{timestamp}.png` | Full-page PNG |
-| After each scenario (After hook) | `reports/screenshots/final-{scenario}-{timestamp}.png` | Full-page PNG |
+| Step fails (`AfterStep` hook) | `world.attach(screenshot, 'image/png')` | Full-page PNG |
+| After each scenario (`After` hook) | `world.attach(screenshot, 'image/png')` | Full-page PNG |
 
-Screenshots are embedded in the HTML report automatically.
+Screenshots are attached directly to the Cucumber report (not written to disk separately).
 
 ---
 
 ## 13. CI/CD Pipeline
 
-### 13.1 `.github/workflows/playwright-cucumber-ci.yml`
+### 13.1 `.github/workflows/playwright-cucumber-ci.yml` — Main CI
 
-**Trigger:** Manual (`workflow_dispatch`) with a `client` input:
-- `torrid` → `BASE_URL=https://qa.torrid.oci.s5stratos.com/`, `CLIENT_ENV=trd`
-- `boden` → `BASE_URL=https://qa.boden.oci.s5stratos.com/`, `CLIENT_ENV=bdn`
+**Trigger:** `workflow_dispatch` with three inputs:
+
+| Input | Type | Values | Description |
+|-------|------|--------|-------------|
+| `client` | choice | Torrid, Boden, Belk, … (13 options) | Client brand to test |
+| `tier` | choice | `qa`, `stage` | Deployment tier |
+| `tags` | string | e.g. `smoke`, `regression` | Optional additional tag filter (no `@`) |
 
 **Workflow Steps:**
 
 ```
-1. Checkout repository
-2. Set up Node.js v24.x
-3. npm ci                                        # Install dependencies
-4. npx playwright install --with-deps chromium   # Install Chromium + system deps
-5. Write OCI config file to disk                 # From hardcoded values in workflow
-6. Write OCI private key to disk                 # From secrets.OCI_AUTOMATION_USER_KEY
-7. Authenticate to Google Cloud (GCR)            # From secrets.GCR_SA_KEY
-8. Configure Docker for GCR
-9. docker run assortment-e2e-cred-helper         # Outputs ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE to $GITHUB_ENV
-10. npm run test-only                            # Run Cucumber tests
-11. npm run report                               # Generate HTML report (always)
-12. Upload artifacts: reports/                  # Always, even on failure
+1.  Checkout repository
+2.  Set up Node.js v24.x
+3.  npm install
+4.  npx playwright install --with-deps chromium
+5.  Resolve CLIENT_CODE + BASE_URL
+      node -e "require('./config/environments')..." → appends to $GITHUB_ENV
+6.  Write OCI config file (hardcoded user/fingerprint/tenancy/region)
+7.  Write OCI private key (from secrets.OCI_AUTOMATION_USER_KEY)
+8.  docker run assortment-e2e-cred-helper
+      → outputs ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE >> $GITHUB_ENV
+9.  npm run test-only [--tags "@{tags}"]
+      with ENV_TIER=${{ inputs.tier }}
+10. npm run report                           (always, even on failure)
+11. Write GitHub Step Summary                (passed/failed counts)
+12. Upload artifact: reports/cucumber-report-*.html
+      named: cucumber-report-{client}-{tier}-{run_number}
 ```
 
 **GitHub Secrets Required:**
@@ -532,6 +597,16 @@ Screenshots are embedded in the HTML report automatically.
 | `GCR_SA_KEY` | GCP service account JSON key for authenticating to GCR |
 | `OCI_COMPARTMENT_ID` | OCI compartment where Vault secrets live |
 
+**Runner:** `arc-runner-set` (self-hosted, with Docker available)
+
+### 13.2 `.github/workflows/pr-checks.yml` — PR Gate
+
+**Trigger:** Every pull request (opened, synchronised, or reopened) against any branch.
+
+**Steps:** checkout → Node 20 → `npm install` → `npm run lint`
+
+Ensures all code meets ESLint standards before merge.
+
 ---
 
 ## 14. Environment Variables
@@ -540,11 +615,11 @@ Screenshots are embedded in the HTML report automatically.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `BASE_URL` | Yes | App URL, e.g. `https://qa.torrid.oci.s5stratos.com/` |
-| `OCI_COMPARTMENT_ID` | Yes (if no token) | OCI compartment OCID containing the Vault secrets |
-| `CLIENT_ENV` | Yes (if no token) | Client short code e.g. `trd`, `bdn`, `aeo` |
-| `ACCESS_TOKEN` | Optional | Skip OCI discovery and use this token directly |
-| `ACCESS_TOKEN_EXPIRE` | Optional | Token expiry as Unix timestamp in **seconds** |
+| `OCI_COMPARTMENT_ID` | Yes (if no `ACCESS_TOKEN`) | OCI compartment OCID containing Vault secrets |
+| `ACCESS_TOKEN` | Optional | Skip OCI discovery entirely — use this token directly |
+| `ACCESS_TOKEN_EXPIRE` | Optional | Token expiry as Unix timestamp in seconds |
+
+> `BASE_URL` and `CLIENT_ENV` are **not** required in `.env`. They are resolved from the scenario's environment tag at runtime (`@{code}-{tier}`).
 
 Copy `.env.example` to `.env` and fill in values before running locally.
 
@@ -552,10 +627,11 @@ Copy `.env.example` to `.env` and fill in values before running locally.
 
 | Variable | Source |
 |----------|--------|
-| `BASE_URL` | Derived from `client` workflow input |
-| `CLIENT_ENV` | Derived from `client` workflow input |
-| `ACCESS_TOKEN` | Set by Docker cred-helper step |
-| `ACCESS_TOKEN_EXPIRE` | Set by Docker cred-helper step |
+| `BASE_URL` | Resolved from `client` + `tier` inputs via `environments.js` |
+| `CLIENT_CODE` | Resolved from `client` input via `CLIENT_NAME_MAP` |
+| `ENV_TIER` | Set from `tier` input in the test step |
+| `ACCESS_TOKEN` | Written to `$GITHUB_ENV` by Docker cred-helper step |
+| `ACCESS_TOKEN_EXPIRE` | Written to `$GITHUB_ENV` by Docker cred-helper step |
 
 ---
 
@@ -569,20 +645,16 @@ npm -v        # v10+
 ```
 
 ```bash
-# Install dependencies
-npm ci
-
-# Install Playwright browsers
+npm install
 npx playwright install chromium
 ```
 
 ### Local Setup
 
 ```bash
-# Copy and fill environment template
 cp .env.example .env
-# Edit .env: set BASE_URL, OCI_COMPARTMENT_ID, CLIENT_ENV
-# ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE are optional — omit to use OCI auto-discovery
+# Edit .env: set OCI_COMPARTMENT_ID
+# Optionally set ACCESS_TOKEN + ACCESS_TOKEN_EXPIRE to bypass OCI discovery
 ```
 
 ### Running
@@ -594,11 +666,14 @@ npm test
 # Tests only (no report)
 npm run test-only
 
-# Run with environment tag filter
+# Run with environment tag filter (only scenarios with @{code}-{tier} tags)
 npm run test:local
 
 # Generate report from existing JSON
 npm run report
+
+# Lint
+npm run lint
 ```
 
 ### Running Specific Tags
@@ -606,7 +681,8 @@ npm run report
 ```bash
 npx cucumber-js --tags "@smoke"
 npx cucumber-js --tags "@style-review and not @wip"
-npx cucumber-js --tags "@bdn-qa"
+npx cucumber-js --tags "@trd-qa"
+npx cucumber-js --tags "@bd-stage"
 ```
 
 ---
@@ -619,36 +695,34 @@ npx cucumber-js --tags "@bdn-qa"
 |----------|-------|
 | High | Positional selector (`button.nth(4)`) for confirm button is fragile — should use `data-qa` attribute |
 | High | `waitForTimeout(300)` in calendar helper — brittle, should use element-state waits |
-| High | Auth session not validated before reuse — expired session could cause silent failures |
-| High | OCI config in CI workflow contains hardcoded user/fingerprint/tenancy — should all come from Secrets |
+| High | OCI config in CI workflow contains hardcoded user/fingerprint/tenancy — should come from Secrets |
 | Medium | Assertions verify icons/spinners, not actual data values |
-| Medium | No ESLint or Prettier configured |
-| Low | `continue-on-error` not set; test failures will fail the build (intentional now) |
+| Medium | Auth session not validated before reuse — expired session could cause silent failures |
 
 ### Tag Strategy
 
 | Tag | Meaning |
 |-----|---------|
-| `@trd-qa` | Runs against Torrid QA environment |
-| `@bdn-qa` | Runs against Boden QA environment |
+| `@{code}-qa` | Run against the QA tier of the named client (e.g. `@trd-qa`, `@bd-qa`) |
+| `@{code}-stage` | Run against the Stage tier of the named client (e.g. `@trd-stage`, `@bd-stage`) |
 | `@smoke` | Critical path scenarios |
 | `@style-review` | Style Review module tests |
 | `@data-refresh` | Tests that verify UI data refresh behaviour |
 | `@collection-view` | Collection View-specific tests |
 | `@wip` | Work in progress — excluded from main CI runs |
 
-### Test Coverage Status
+<!-- ### Test Coverage Status
 
-| Module / View | Automated | Total Cases | Coverage |
-|---------------|-----------|-------------|---------|
-| Hindsighting (access + scope form) | 1 | 1 | 100% |
-| Style Review — Collection View (threshold) | 1 | ~5 | 20% |
-| Style Review — Collection View (data refresh) | 1 | ~5 | 20% |
-| Style Review — Canvas View | 1 | ~5 | 20% |
-| Style Review — Summary View | 1 | ~5 | 20% |
-| Style Review — Grid View | 1 | ~5 | 20% |
-| Style Review — Flow Type | 1 (WIP) | ~5 | WIP |
-| Style Review — Top TY vs LY | 1 (WIP) | ~5 | WIP |
+| Module / View | Automated | Coverage |
+|---------------|-----------|---------|
+| Hindsighting (access + scope form) | 1 scenario | Baseline |
+| Style Review — Collection View (threshold) | 1 scenario (2 examples) | Partial |
+| Style Review — Collection View (data refresh) | 1 scenario | Partial |
+| Style Review — Canvas View | 1 scenario | Partial |
+| Style Review — Summary View | 1 scenario | Partial |
+| Style Review — Grid View | 1 scenario | Partial |
+| Style Review — Flow Type | 1 scenario | Partial |
+| Style Review — Top TY vs LY | 1 scenario | Partial | -->
 
 ### Improvement Roadmap
 
@@ -658,14 +732,15 @@ npx cucumber-js --tags "@bdn-qa"
 - Move hardcoded OCI user/fingerprint/tenancy in CI workflow to GitHub Secrets
 
 **Phase 2 — Maintain**
-- Add ESLint + Prettier
 - Implement email report delivery post-CI run
-- Add tag-based scenario splitting for smoke vs. regression
+- Add assertions on actual data values, not just spinner/icon presence
+- Add tag-based scenario splitting for smoke vs. regression runs per client
 
 **Phase 3 — Expand Coverage**
-- Collection, Canvas, Summary, Grid View full-functionality scenarios
+- Full-functionality scenarios per Style Review view
 - Negative test cases (invalid inputs, boundary conditions)
 - Multi-browser testing (Firefox, WebKit)
+- Coverage for additional modules (Assortment Build, Top Down)
 
 **Phase 4 — Advanced**
 - Visual regression testing
