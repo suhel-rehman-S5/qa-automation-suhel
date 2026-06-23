@@ -218,7 +218,6 @@ class StyleReviewPage extends ScopePage {
       if (targetUrl) {
         console.log(`navigateToView(${viewName}): using page.goto fallback → ${targetUrl}`);
         await this.page.goto(targetUrl);
-        clicked = true;
       }
     }
 
@@ -260,7 +259,7 @@ class StyleReviewPage extends ScopePage {
     }
 
     if (slug) {
-      try { await this.page.waitForURL(`**/${slug}**`, { timeout: 5000 }); } catch {}
+      try { await this.page.waitForURL(`**/${slug}**`, { timeout: 5000 }); } catch { /* empty */ }
     }
     await this.waitForVisible(this.checkIcon);
   }
@@ -413,7 +412,7 @@ class StyleReviewPage extends ScopePage {
     try {
       await this.page.keyboard.press('Escape');
       await this.page.waitForTimeout(400);
-    } catch {}
+    } catch { /* empty */ }
     await this.waitForVisible(this.checkIcon);
   }
 
@@ -455,7 +454,7 @@ class StyleReviewPage extends ScopePage {
     try {
       await this.page.keyboard.press('Escape');
       await this.page.waitForTimeout(400);
-    } catch {}
+    } catch { /* empty */ }
     await this.waitForVisible(this.checkIcon);
   }
 
@@ -537,18 +536,18 @@ class StyleReviewPage extends ScopePage {
 
     let metricLocator = modal.getByText(metricName, { exact: true }).first();
     let found = false;
-    try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch {}
+    try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch { /* empty */ }
 
     if (!found) {
       const noSpaceName = metricName.replace(/\s+/g, '');
       metricLocator = modal.getByText(noSpaceName, { exact: true }).first();
-      try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch {}
+      try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch { /* empty */ }
     }
 
     if (!found) {
       const noSymbolName = metricName.replace(/[$]/g, '').replace(/\s+/g, ' ').trim();
       metricLocator = modal.getByText(noSymbolName, { exact: true }).first();
-      try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch {}
+      try { await metricLocator.waitFor({ state: 'visible', timeout: 2000 }); found = true; } catch { /* empty */ }
     }
 
     if (!found) {
@@ -593,7 +592,7 @@ class StyleReviewPage extends ScopePage {
       await newBtn.first().waitFor({ state: 'visible', timeout: 2000 });
       await newBtn.first().click();
       await this.page.waitForTimeout(500);
-    } catch {}
+    } catch { /* empty */ }
     await this.favoriteSaveInput.fill(name);
     await this.favoriteSaveButton.click();
     await this.waitForVisible(this.checkIcon);
@@ -604,7 +603,7 @@ class StyleReviewPage extends ScopePage {
     try {
       await this.page.getByText(name, { exact: false }).first().waitFor({ state: 'visible', timeout: 4000 });
       found = true;
-    } catch {}
+    } catch { /* empty */ }
 
     if (!found) {
       await this.favoriteHeartButton.click();

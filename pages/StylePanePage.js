@@ -1,3 +1,4 @@
+/* global document */
 const { StyleReviewPage } = require('./StyleReviewPage');
 
 // Maps feature-file section names to actual data-qa values in the Style Pane

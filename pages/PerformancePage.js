@@ -106,7 +106,7 @@ class PerformancePage extends StyleColorReviewPage {
       try {
         await this.page.waitForURL(`**/${slug}**`, { timeout: 5000 });
         break;
-      } catch {}
+      } catch { /* empty */ }
     }
     await this._waitForCheck(`navigateViaFastNav(${viewName})`);
   }

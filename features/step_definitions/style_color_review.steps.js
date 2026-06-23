@@ -160,7 +160,7 @@ Then('the Companion View should be minimized', async function () {
   await expect(getPage(this).minimizedCompanion).toBeVisible();
 });
 
-Then('the {string} export should be triggered', async function (format) {
+Then('the {string} export should be triggered', async function (_format) {
   // Export is a file download — verify no error dialog appeared
   await expect(getPage(this).gridContextMenu).toBeHidden();
 });

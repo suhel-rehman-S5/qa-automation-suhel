@@ -288,7 +288,7 @@ class StyleColorReviewPage extends StyleReviewPage {
       try {
         await this.page.locator(sel).first().waitFor({ state: 'visible', timeout: 5000 });
         break;
-      } catch {}
+      } catch { /* empty */ }
     }
   }
 
@@ -510,7 +510,7 @@ class StyleColorReviewPage extends StyleReviewPage {
         await loc.waitFor({ state: 'visible', timeout: 2000 });
         metricLocator = loc;
         break;
-      } catch {}
+      } catch { /* empty */ }
     }
 
     if (!metricLocator) {
@@ -646,7 +646,7 @@ class StyleColorReviewPage extends StyleReviewPage {
       try {
         await this.page.locator(sel).first().waitFor({ state: 'visible', timeout: 3000 });
         break;
-      } catch {}
+      } catch { /* empty */ }
     }
   }
 

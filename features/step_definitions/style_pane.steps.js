@@ -1,5 +1,4 @@
 const { When, Then } = require('@cucumber/cucumber');
-const { expect } = require('@playwright/test');
 const { StylePanePage } = require('../../pages/StylePanePage');
 
 /**

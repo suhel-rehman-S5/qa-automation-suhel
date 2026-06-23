@@ -6,7 +6,6 @@
 //           clientCode is derived from the scenario tag (@trd, @bd etc.) by the Before hook
 //   CI:     cred-helper Docker step sets ACCESS_TOKEN before tests run → fetchToken is a no-op
 
-const fs = require('fs');
 require('dotenv').config();
 
 const authStatePath = '.auth/loggedIn.json';
@@ -94,6 +93,7 @@ async function fetchToken(clientCode) {
 }
 
 async function globalSetup() {
+  const fs = require('fs');
   process.env.TEST_START_TIME = new Date().toISOString();
   console.log(`  [setup] Start time: ${process.env.TEST_START_TIME}`);
   console.log(`  [setup] ENV_TIER: ${process.env.ENV_TIER || 'qa (default)'}`);
