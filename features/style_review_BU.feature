@@ -10,7 +10,7 @@ Feature: Style Review
   # 1.3.1  Collection View - Threshold Warning  (TRD only — uses TRD-specific products)
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @style-review @collection-view @trd
+  @style-review @collection-view
   Scenario Outline: 1.3.1 - Collection View threshold warning for <product>
     Given I open the "Bottom Up" module
     And I select "Torrid" as Location
@@ -72,12 +72,12 @@ Feature: Style Review
     Then the Style Review view should display data accurately
     When I click the Style Review Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
@@ -99,7 +99,7 @@ Feature: Style Review
     And I select "<groupBy>" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
 
-    @trd
+    
     Examples:
       | id     | view            | env    | location | product     | startWeek | endWeek  | groupBy   |
       | 1.3.3  | Collection View | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
@@ -107,7 +107,7 @@ Feature: Style Review
       | 1.3.8  | Summary View    | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
       | 1.3.11 | Grid View       | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
-    @bd
+    
     Examples:
       | id     | view            | env    | location               | product | startWeek | endWeek  | groupBy   |
       | 1.3.3  | Collection View | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
@@ -160,12 +160,12 @@ Feature: Style Review
     Then the Style Review view should display data accurately
     When I click the Style Review Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
@@ -212,12 +212,12 @@ Feature: Style Review
     Then the Style Review view should display data accurately
     When I click the Style Review Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
@@ -245,14 +245,14 @@ Feature: Style Review
     And I reset Style Review Configure to default
     Then the Style Review view should display data accurately
 
-    @trd
+    
     Examples:
       | id     | view         | env    | location | product     | startWeek | endWeek  | metric |
       | 1.3.7  | Summary View | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
       | 1.3.13 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
       | 1.3.16 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
-    @bd
+    
     Examples:
       | id     | view         | env    | location               | product | startWeek | endWeek  | metric |
       | 1.3.7  | Summary View | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
@@ -311,12 +311,11 @@ Feature: Style Review
     And I export the Style Review Grid as "Excel"
     Then the Style Review "Excel" export should be triggered
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | 2024-W30 | 2024-W35 | New         | Back Type | Denim   | Red; Blue |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | 2024-W30 | 2024-W35 | Flow        | Back Type | Denim   | Red; Blue |
@@ -356,12 +355,12 @@ Feature: Style Review
     And I navigate to "Grid View" in Style Review
     Then the Style Review "<favoriteName>" favorite should still be selected
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
@@ -405,13 +404,13 @@ Feature: Style Review
     Then the Style Review view should display data accurately
     When I click the Style Review Print icon
 
-    @trd
+    
     Examples:
       | id     | view         | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
       | 1.3.12 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
       | 1.3.15 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
 
-    @bd
+    
     Examples:
       | id     | view         | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
       | 1.3.12 | Flow Type    | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        | Denim   | Red; Blue |
@@ -434,13 +433,13 @@ Feature: Style Review
     And I click the "<toggle>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    @trd
+    
     Examples:
       | id     | view         | env    | location | product     | startWeek | endWeek  | toggle |
       | 1.3.14 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
       | 1.3.17 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
 
-    @bd
+    
     Examples:
       | id     | view         | env    | location               | product | startWeek | endWeek  | toggle |
       | 1.3.14 | Flow Type    | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow   |

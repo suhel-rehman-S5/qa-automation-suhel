@@ -60,13 +60,13 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
   
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -94,13 +94,12 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
    
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -135,13 +134,13 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -170,13 +169,13 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -205,13 +204,11 @@ Feature: Style Pane
     When I close the Style Pane
 
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -240,12 +237,10 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -274,13 +269,11 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
   
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -309,13 +302,11 @@ Feature: Style Pane
     When I close the Style Pane
 
    
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -344,13 +335,11 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -378,13 +367,11 @@ Feature: Style Pane
     When I close the Style Pane
 
    
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
    
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -411,13 +398,11 @@ Feature: Style Pane
     Then the Style Pane should be closed
 
     
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |

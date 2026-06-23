@@ -26,13 +26,11 @@ Feature: Style Color Review
     And I navigate to "Collection View" in Style Color Review
     Then the data threshold warning should be "<expected>"
 
-    @trd
     Examples:
       | env    | location | product       | startWeek | endWeek  | expected    |
       | trd-qa | Torrid   | 048. Wovens   | 2024-W26  | 2024-W30 | visible     |
       | trd-qa | Torrid   | 123. Lovesick | 2024-W26  | 2024-W30 | not visible |
 
-    @bd
     Examples:
       | env    | location               | product                  | startWeek | endWeek  | expected    |
       | bdn-qa | Direct and Marketplace | Girls                    | 2024-W30  | 2024-W36 | visible     |
@@ -116,12 +114,11 @@ Feature: Style Color Review
     When I click the Print icon
     Then the print dialog should open
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
-    @bd
+    @
     Examples:
       | env    | location               | product | startWeek | endWeek  | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
@@ -145,7 +142,6 @@ Feature: Style Color Review
     And I select "<group_by>" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
 
-    @trd
     Examples:
       | env    | id     | view             | location | product     | startWeek | endWeek  | group_by  |
       | trd-qa | 1.2.3  | Collection View  | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
@@ -153,7 +149,6 @@ Feature: Style Color Review
       | trd-qa | 1.2.8  | Summary View     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
       | trd-qa | 1.2.11 | Grid View        | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
-    @bd
     Examples:
       | env    | id     | view             | location               | product | startWeek | endWeek  | group_by     |
       | bdn-qa | 1.2.3  | Collection View  | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status |
@@ -240,12 +235,10 @@ Feature: Style Color Review
     When I click the Print icon
     Then the print dialog should open
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | group_by  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
@@ -324,12 +317,10 @@ Feature: Style Color Review
     When I click the Print icon
     Then the print dialog should open
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | group_by  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
@@ -367,12 +358,11 @@ Feature: Style Color Review
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -436,12 +426,10 @@ Feature: Style Color Review
     And I navigate to "Grid View" in Style Color Review
     Then the "SCR Test Favorite" favorite should still be selected
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -513,12 +501,10 @@ Feature: Style Color Review
     When I click the Print icon
     Then the print dialog should open
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
@@ -556,12 +542,10 @@ Feature: Style Color Review
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
@@ -585,13 +569,11 @@ Feature: Style Color Review
     And I click the "<flow_toggle>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    @trd
     Examples:
       | env    | id     | view         | location | product     | flow_toggle |
       | trd-qa | 1.2.14 | Flow Type    | Torrid   | 048. Wovens | New         |
       | trd-qa | 1.2.17 | Top TY vs LY | Torrid   | 048. Wovens | New         |
 
-    @bd
     Examples:
       | env    | id     | view         | location               | product | flow_toggle |
       | bdn-qa | 1.2.14 | Flow Type    | Direct and Marketplace | Girls   | Flow        |
@@ -664,12 +646,10 @@ Feature: Style Color Review
     When I click the Print icon
     Then the print dialog should open
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
@@ -707,12 +687,10 @@ Feature: Style Color Review
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |

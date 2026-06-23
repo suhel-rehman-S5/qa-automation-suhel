@@ -80,12 +80,12 @@ Feature: Category Recap
     # 15 - Print
     When I click the Category Recap Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
@@ -120,13 +120,13 @@ Feature: Category Recap
     And I reset Category Recap Configure to default
     Then the Category Recap view should display data accurately
 
-    @trd
+    
     Examples:
       | id    | view             | env    | location | product     | startWeek | endWeek  | metric     |
       | 1.4.2 | Category Summary | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
       | 1.4.7 | Productivity     | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
 
-    @bd
+    
     Examples:
       | id    | view             | env    | location               | product | startWeek | endWeek  | metric     |
       | 1.4.2 | Category Summary | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | Unit Sales |
@@ -150,14 +150,14 @@ Feature: Category Recap
     And I select "Class" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
 
-    @trd
+    
     Examples:
       | id    | view             | env    | location | product     | startWeek | endWeek  |
       | 1.4.3 | Category Summary | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
       | 1.4.5 | Product Mix      | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
       | 1.4.8 | Productivity     | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
 
-    @bd
+    
     Examples:
       | id    | view             | env    | location               | product | startWeek | endWeek  |
       | 1.4.3 | Category Summary | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
@@ -210,12 +210,12 @@ Feature: Category Recap
     # 8 - Print
     When I click the Category Recap Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 |
@@ -303,12 +303,12 @@ Feature: Category Recap
     # 17 - Print
     When I click the Category Recap Print icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | # CCs       | Flow        | Denim   | Dresses; Skirts |

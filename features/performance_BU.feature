@@ -57,12 +57,11 @@ Feature: Performance
     # 9 - Print icon
     When I click the Performance Print icon
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
-    @bd
+    
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
@@ -85,12 +84,10 @@ Feature: Performance
     And I click the "<flow_toggle>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Flow        |
@@ -184,12 +181,10 @@ Feature: Performance
     # 19 - Print icon
     When I click the Performance Print icon
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
@@ -224,12 +219,10 @@ Feature: Performance
     And I reset Performance Configure to default
     Then the Performance view should display data accurately
 
-    @trd
     Examples:
       | env    | location | product     | startWeek | endWeek  | metric |
       | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | metric |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
@@ -252,12 +245,11 @@ Feature: Performance
     And I click the "<flow_toggle>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    @trd
+    
     Examples:
       | env    | location | product     | startWeek | endWeek  | flow_toggle |
       | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
 
-    @bd
     Examples:
       | env    | location               | product | startWeek | endWeek  | flow_toggle |
       | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Flow        |
