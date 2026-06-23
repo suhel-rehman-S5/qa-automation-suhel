@@ -1,6 +1,7 @@
 const { Before, BeforeAll, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const { CLIENT_ENV_MAP } = require('../../config/environments');
 const { globalSetup, fetchToken } = require('../../tests/utils/globalSetup');
+const { getAuthFile } = require('../../tests/utils/authHelper');
 
 setDefaultTimeout(50000); // 50 seconds
 
@@ -60,6 +61,7 @@ Before(async function (scenario) {
     if (!url) throw new Error(`Unknown tier "${tier}" for client "${clientCode}". Valid tiers: qa, stage`);
 
     process.env.BASE_URL = url;
+    process.env.CURRENT_CLIENT_CODE = clientCode;
     console.log(`  Client   : ${clientCode}  |  Tier: ${tier}  |  URL: ${url}`);
 
     await initToken(clientCode);

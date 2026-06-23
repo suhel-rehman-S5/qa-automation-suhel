@@ -1,64 +1,73 @@
 'use strict';
 
-// Handles browser session creation via access token injection.
+// Per-client auth session management.
 //
-// The app reads ?injectAccessToken and ?injectAccessTokenExpire from the URL
-// on load and stores the token in localStorage. We capture that browser state
-// (localStorage + cookies) and save it to .auth/loggedIn.json so all scenarios
-// can reuse the same authenticated session without re-injecting every time.
+// Sessions are saved to .auth/{clientCode}.json once and reused until
+// the token expires. Run `node save-sessions.js` to create/refresh them.
 
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const authFile = '.auth/loggedIn.json';
-exports.authFile = authFile;
+const AUTH_DIR = '.auth';
 
-async function performAuthentication() {
-  // Session already exists — reuse it (created once per run in BeforeAll)
-  if (fs.existsSync(authFile)) {
-    return;
+function getAuthFile(clientCode) {
+  return path.join(AUTH_DIR, `${clientCode || 'session'}.json`);
+}
+exports.getAuthFile = getAuthFile;
+
+function isSessionValid(clientCode) {
+  const filePath = getAuthFile(clientCode);
+  if (!fs.existsSync(filePath)) return false;
+
+  const expire = parseInt(process.env.ACCESS_TOKEN_EXPIRE || '0', 10);
+  if (!expire) return false;
+
+  const remainingSec = expire - Math.floor(Date.now() / 1000);
+  if (remainingSec <= 60) {
+    console.log(`  [auth] Session for "${clientCode}" expires in ${remainingSec}s — will refresh`);
+    return false;
   }
 
-  const baseUrl = process.env.BASE_URL;
-  const accessToken = process.env.ACCESS_TOKEN;
-  const accessTokenExpire = process.env.ACCESS_TOKEN_EXPIRE;
+  console.log(`  [auth] Reusing saved session for "${clientCode}" (${Math.round(remainingSec / 60)} min remaining)`);
+  return true;
+}
+exports.isSessionValid = isSessionValid;
 
-  if (!accessToken) {
-    throw new Error(
-      'ACCESS_TOKEN is not set.\n' +
-      '  Local dev: add ACCESS_TOKEN to your .env file\n' +
-      '  CI: ensure GCP discovery succeeded in globalSetup'
-    );
-  }
-
-  if (!accessTokenExpire) {
-    throw new Error(
-      'ACCESS_TOKEN_EXPIRE is not set.\n' +
-      '  Local dev: add ACCESS_TOKEN_EXPIRE (unix seconds timestamp) to your .env file\n' +
-      '  CI: ensure GCP discovery succeeded in globalSetup'
-    );
-  }
-
-  fs.mkdirSync(path.dirname(authFile), { recursive: true });
+async function saveSession(clientCode, baseUrl, accessToken, accessTokenExpire) {
+  fs.mkdirSync(AUTH_DIR, { recursive: true });
+  const authFile = getAuthFile(clientCode);
 
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
 
-  // App reads these query params on load and stores the token in localStorage
-  const injectUrl =
-    `${baseUrl}?injectAccessToken=${accessToken}` +
-    `&injectAccessTokenExpire=${accessTokenExpire}`;
+  // URL class ensures query params land before the # in hash-routed apps (e.g. Boden)
+  const urlObj = new URL(baseUrl);
+  urlObj.searchParams.set('injectAccessToken', accessToken);
+  urlObj.searchParams.set('injectAccessTokenExpire', accessTokenExpire);
 
-  console.log('Injecting access token via URL...');
-  await page.goto(injectUrl);
-  // await page.goto(injectUrl, { waitUntil: 'networkidle' });
+  console.log(`[${clientCode}] Injecting token and saving session...`);
+  await page.goto(urlObj.href);
+  await page.waitForTimeout(2000);
   await context.storageState({ path: authFile });
-  console.log('Auth session saved to', authFile);
+  console.log(`[${clientCode}] Session saved → ${authFile}`);
 
   await browser.close();
 }
+exports.saveSession = saveSession;
 
+async function performAuthentication(clientCode) {
+  if (isSessionValid(clientCode)) return;
+
+  const baseUrl = process.env.BASE_URL;
+  const accessToken = process.env.ACCESS_TOKEN;
+  const accessTokenExpire = process.env.ACCESS_TOKEN_EXPIRE;
+
+  if (!accessToken) throw new Error('ACCESS_TOKEN is not set in .env');
+  if (!accessTokenExpire) throw new Error('ACCESS_TOKEN_EXPIRE is not set in .env');
+
+  await saveSession(clientCode, baseUrl, accessToken, accessTokenExpire);
+}
 exports.performAuthentication = performAuthentication;
