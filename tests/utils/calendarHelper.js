@@ -97,10 +97,8 @@ async function navigateAndClick(scope, page, fiscalString) {
             console.log(`  → year ${currentYear} < ${targetYearInt}, clicking NEXT`);
             await nextButton.click();
         } else if (validWeeks.length > 0) {
-            // Same year. When wrapping with an overflow W53, low weeks (W01+) belong to
-            // currentYear — target beyond lastNum means go NEXT. For a normal year-end
-            // boundary (firstNum <= 52) the low weeks belong to currentYear+1, so any
-            // target that is currentYear must lie earlier in the year → always go PREV.
+            // Same year. Go NEXT when the target week is past the last visible week;
+            // go PREV when it is before the first visible week.
             const goNext = isWrapping
                 ? (isOverflowWeek && targetWeekNum > lastNum)
                 : targetWeekNum > lastNum;
