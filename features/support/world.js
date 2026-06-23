@@ -1,21 +1,16 @@
 const { World, setWorldConstructor } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
-const { performAuthentication, getAuthFile } = require('../../tests/utils/authHelper');
+const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
 
 class CustomWorld extends World {
   async init() {
-    const clientCode = process.env.CURRENT_CLIENT_CODE || 'session';
-    const authFile = getAuthFile(clientCode);
+    // Performs token injection login on first call; no-op on subsequent scenarios
+    await performAuthentication();
 
-    // Creates the per-client session on first use; reuses it on subsequent scenarios
-    await performAuthentication(clientCode);
 
     const isCI = !!process.env.CI;
     this.browser = await chromium.launch({ headless: isCI, args: isCI ? [] : ['--start-maximized'] });
-    this.context = await this.browser.newContext({
-      storageState: authFile,
-      viewport: isCI ? { width: 1920, height: 1080 } : null,
-    });
+    this.context = await this.browser.newContext({ storageState: authFile, viewport: isCI ? { width: 1920, height: 1080 } : null, });
     this.page = await this.context.newPage();
   }
 

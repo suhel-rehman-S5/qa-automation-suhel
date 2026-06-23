@@ -9,21 +9,11 @@
 const fs = require('fs');
 require('dotenv').config();
 
+const authStatePath = '.auth/loggedIn.json';
+exports.authStatePath = authStatePath;
 
 async function fetchToken(clientCode) {
   const source = process.env.CI ? '[CI]' : '[local]';
-  const clientKey = clientCode ? clientCode.toUpperCase() : '';
-
-  // Per-client token takes priority: TRD_ACCESS_TOKEN, BD_ACCESS_TOKEN, etc.
-  const clientToken = clientKey && process.env[`${clientKey}_ACCESS_TOKEN`];
-  const clientExpire = clientKey && process.env[`${clientKey}_ACCESS_TOKEN_EXPIRE`];
-
-  if (clientToken) {
-    process.env.ACCESS_TOKEN = clientToken;
-    if (clientExpire) process.env.ACCESS_TOKEN_EXPIRE = clientExpire;
-    console.log(`  [token] ${source} ${clientKey}_ACCESS_TOKEN loaded — skipping OCI fetch`);
-    return;
-  }
 
   if (process.env.ACCESS_TOKEN) {
     console.log(`  [token] ${source} ACCESS_TOKEN already set — skipping OCI fetch`);
@@ -108,6 +98,8 @@ async function globalSetup() {
   console.log(`  [setup] Start time: ${process.env.TEST_START_TIME}`);
   console.log(`  [setup] ENV_TIER: ${process.env.ENV_TIER || 'qa (default)'}`);
   console.log(`  [setup] Running in: ${process.env.CI ? 'CI' : 'local'}`);
+  fs.rmSync(authStatePath, { force: true });
+  console.log('  [setup] Auth state cleared');
 }
 
 module.exports = { globalSetup, fetchToken };
