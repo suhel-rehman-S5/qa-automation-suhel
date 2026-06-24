@@ -109,6 +109,6 @@ Then('the corresponding History Grid Companion View item should be highlighted',
   await expect(getPage(this).selectedCompanionItem).toBeVisible({ timeout: 5000 });
 });
 
-Then('the History Grid {string} export should be triggered', async function (_format) {
+Then('the History Grid {string} export should be triggered', async function () {
   await expect(getPage(this).gridContextMenu).toBeHidden({ timeout: 5000 });
 });

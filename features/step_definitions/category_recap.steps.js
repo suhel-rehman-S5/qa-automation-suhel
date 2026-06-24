@@ -115,6 +115,6 @@ When('I export the Category Recap Grid as {string}', async function (format) {
   await getPage(this).exportGridAs(format);
 });
 
-Then('the Category Recap {string} export should be triggered', async function (_format) {
+Then('the Category Recap {string} export should be triggered', async function () {
   await getPage(this).verifyViewDisplaysData();
 });

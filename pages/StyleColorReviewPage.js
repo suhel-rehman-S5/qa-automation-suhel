@@ -140,7 +140,7 @@ class StyleColorReviewPage extends StyleReviewPage {
 
   // ── Sort ──────────────────────────────────────────────────────────────────
 
-  async sortByMetric(_metric) {
+  async sortByMetric() {
     // Sort dropdown is typically the 2nd MUI form-control dropdown in the subheader.
     // Try nth(1) first; fall back to nth(0) if the view only renders one dropdown.
     const sortDropdownSelectors = [

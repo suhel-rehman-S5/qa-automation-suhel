@@ -281,7 +281,7 @@ class StyleReviewPage extends ScopePage {
 
   // ── Sort ────────────────────────────────────────────────────────────────────
 
-  async sortByMetric(_metric) {
+  async sortByMetric() {
     const dropdowns = this.page.locator('.s5-MuiFormControl-root.form-control-dropdown');
     const count = await dropdowns.count();
     if (count < 2) return;

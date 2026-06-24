@@ -75,6 +75,6 @@ Then('the grid column should be expanded', async function () {
   await expect(getPage(this).gridGroupExpanded).toBeVisible({ timeout: 5000 });
 });
 
-Then('the {string} export should download successfully', async function (_format) {
+Then('the {string} export should download successfully', async function () {
   await expect(getPage(this).gridContextMenu).toBeHidden({ timeout: 5000 });
 });
