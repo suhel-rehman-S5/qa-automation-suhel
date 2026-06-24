@@ -26,11 +26,13 @@ When('I navigate to {string} via Fast Nav in Category Recap', async function (vi
   await getCategoryRecapPage(this).navigateViaFastNav(viewName);
 });
 
+// ── Data Verification ─────────────────────────────────────────────────────────
 
 Then('the Category Recap view should display data accurately', async function () {
   await getCategoryRecapPage(this).verifyViewDisplaysData();
 });
 
+// ── Sort (Productivity) ─────────────────────────────────────────────────────────
 
 When('I use the Sort dropdown to sort by a metric in Category Recap', async function () {
   await getCategoryRecapPage(this).sortByMetric();
@@ -40,6 +42,7 @@ When('I click the Sort Direction arrow in Category Recap', async function () {
   await getCategoryRecapPage(this).clickSortDirectionArrow();
 });
 
+// ── Productivity Graph: Legend / Thumbnails ───────────────────────────────────
 
 When('I toggle the {string} legend item in the Productivity graph', async function (name) {
   await getCategoryRecapPage(this).toggleLegendItem(name);
@@ -76,11 +79,13 @@ When('I clear the Category Recap Local Search', async function () {
   await getCategoryRecapPage(this).clearLocalSearch();
 });
 
+// ── Print ─────────────────────────────────────────────────────────────────────
 
 When('I click the Category Recap Print icon', async function () {
   await getCategoryRecapPage(this).clickPrintIcon();
 });
 
+// ── Configure ─────────────────────────────────────────────────────────────────
 
 When('I open Category Recap Configure', async function () {
   await getCategoryRecapPage(this).openConfigure();
@@ -98,6 +103,7 @@ When('I reset Category Recap Configure to default', async function () {
   await getCategoryRecapPage(this).resetConfigureToDefault();
 });
 
+// ── Grid (Category Summary) ───────────────────────────────────────────────────
 
 When('I right-click the Category Recap Grid body', async function () {
   await getCategoryRecapPage(this).rightClickGridBody();

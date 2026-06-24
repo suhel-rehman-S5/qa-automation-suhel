@@ -117,6 +117,7 @@ Feature: Category Recap
       | 1.4.5 | Product Mix      | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
       | 1.4.8 | Productivity     | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
 
+
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.4.4  Product Mix - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────

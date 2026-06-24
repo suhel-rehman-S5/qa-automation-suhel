@@ -57,13 +57,13 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    Examples:
-      | location | product | searchTerm |
-      | Torrid   | 048. Wovens  | Denim      |
+    Examples: TRD
+    | location | product | searchTerm |
+    | Torrid   | 048. Wovens  | Denim      |
 
-    Examples:
-      | location               | product | searchTerm |
-      | Direct and Marketplace | Girls   | Denim      |
+    Examples: BDN
+    | location               | product | searchTerm |
+    | Direct and Marketplace | Girls   | Denim      |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.6.2  Nested Attribute View - Configure
@@ -109,11 +109,11 @@ Feature: Aggregate Views
     When I navigate to "Nested Attribute" via Fast Nav in Aggregate Views
     Then the "AV-Config-Test" favorite should still be selected
 
-    Examples:
+    Examples: TRD
       | location | product |
       | Torrid   | 048. Wovens |
 
-    Examples:
+    Examples: BDN
       | location               | product |
       | Direct and Marketplace | Girls   |
 
@@ -137,13 +137,13 @@ Feature: Aggregate Views
     And I apply Configure changes
     Then the data should refresh with a spinner and check icon
 
-    Examples:
-      | location | product     |
-      | Torrid   | 048. Wovens |
+    Examples: TRD
+    | location | product     |
+    | Torrid   | 048. Wovens |
 
-    Examples:
-      | location               | product |
-      | Direct and Marketplace | Girls   |
+    Examples: BDN
+    | location               | product |
+    | Direct and Marketplace | Girls   |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.6.4  Product Details - Basic Functionality
@@ -191,13 +191,13 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    Examples:
-      | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
-      | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Denim      |
+    Examples: TRD
+    | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
+    | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Denim      |
 
-    Examples:
-      | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       |
+    Examples: BDN
+    | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
+    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.6.5  Product Details View - Configure
@@ -223,13 +223,13 @@ Feature: Aggregate Views
     And I reset Configure to default
     Then the Aggregate Views view should display data accurately
 
-    Examples:
-      | location | product     | startWeek | endWeek  |
-      | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 |
+    Examples: TRD
+    | location | product     | startWeek | endWeek  |
+    | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 |
 
-    Examples:
-      | location               | product     | startWeek | endWeek  |
-      | Direct and Marketplace | Girls       | 2024-W30  | 2024-W36 |
+    Examples: BDN
+    | location               | product     | startWeek | endWeek  |
+    | Direct and Marketplace | Girls       | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.6.6  Product Details View - Data Refresh
@@ -250,12 +250,12 @@ Feature: Aggregate Views
     When I click the "Flow" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    Examples:
-      | location | product       | startWeek | endWeek  |
-      | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 |
+    Examples: TRD
+    |location | product       | startWeek | endWeek  |
+    | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 |
 
-    Examples:
-      | location               | product | startWeek | endWeek  |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+    Examples: BDN
+    | location               | product | startWeek | endWeek  |
+    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
