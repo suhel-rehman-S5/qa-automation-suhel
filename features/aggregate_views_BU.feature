@@ -57,12 +57,12 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    
+    @trd
     Examples: TRD
       | location | product | searchTerm |
       | Torrid   | 048. Wovens  | Denim      |
 
-    
+    @bd
     Examples: BDN
       | location               | product | searchTerm |
       | Direct and Marketplace | Girls   | Denim      |
@@ -113,12 +113,12 @@ Feature: Aggregate Views
     When I navigate to "Nested Attribute" via Fast Nav in Aggregate Views
     Then the "AV-Config-Test" favorite should still be selected
 
-    
+    @trd
     Examples: TRD
       | location | product |
       | Torrid   | 048. Wovens |
 
-    
+    @bd
     Examples: BDN
       | location               | product |
       | Direct and Marketplace | Girls   |
@@ -143,12 +143,12 @@ Feature: Aggregate Views
     And I apply Configure changes
     Then the data should refresh with a spinner and check icon
 
-    
+    @trd
     Examples: TRD
       | location | product     |
       | Torrid   | 048. Wovens |
 
-    
+    @bd
     Examples: BDN
       | location               | product |
       | Direct and Marketplace | Girls   |
@@ -199,12 +199,12 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    
+    @trd
     Examples: TRD
       | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
       | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Denim      |
 
-    
+    @bd
     Examples: BDN
       | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       |
@@ -234,12 +234,12 @@ Feature: Aggregate Views
     And I reset Configure to default
     Then the Aggregate Views view should display data accurately
 
-    
+    @trd
     Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 |
 
-    
+    @bd
     Examples: BDN
       | location               | product     | startWeek | endWeek  |
       | Direct and Marketplace | Girls       | 2024-W30  | 2024-W36 |
@@ -264,12 +264,12 @@ Feature: Aggregate Views
     When I click the "New" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    
+    @trd
     Examples: TRD
       | location | product       | startWeek | endWeek  |
       | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 |
 
-    
+    @bd
     Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
