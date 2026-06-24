@@ -1,12 +1,6 @@
 Feature: Style Review
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # Environment mapping:
-  #   trd-qa  →  location = "Torrid",                  product = "048. Wovens"
-  #   bdn-qa  →  location = "Direct and Marketplace",  product = "Girls"
-  # ──────────────────────────────────────────────────────────────────────────────
-
-  # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.1  Collection View - Threshold Warning  (TRD only — uses TRD-specific products)
   # ──────────────────────────────────────────────────────────────────────────────
 
@@ -32,7 +26,7 @@ Feature: Style Review
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @collection-view
-  Scenario Outline: 1.3.2 - Collection View - Basic Functionality (<env>)
+  Scenario Outline: 1.3.2 - Collection View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -74,20 +68,20 @@ Feature: Style Review
 
     
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
+      | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.3 / 1.3.5 / 1.3.8 / 1.3.11  Data Refresh (Group By)
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @data-refresh
-  Scenario Outline: <id> - <view> - Data Refresh (<env>)
+  Scenario Outline: <id> - <view> - Data Refresh
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -101,26 +95,32 @@ Feature: Style Review
 
     
     Examples:
-      | id     | view            | env    | location | product     | startWeek | endWeek  | groupBy   |
-      | 1.3.3  | Collection View | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | 1.3.5  | Canvas View     | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | 1.3.8  | Summary View    | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | 1.3.11 | Grid View       | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+      | id     | view            | location | product     | startWeek | endWeek  | groupBy   |
+      | 1.3.3  | Collection View | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+
+      | 1.3.5  | Canvas View     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+
+      | 1.3.8  | Summary View    | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+
+      | 1.3.11 | Grid View       | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
     
     Examples:
-      | id     | view            | env    | location               | product | startWeek | endWeek  | groupBy   |
-      | 1.3.3  | Collection View | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
-      | 1.3.5  | Canvas View     | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
-      | 1.3.8  | Summary View    | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
-      | 1.3.11 | Grid View       | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
+      | id     | view            | location               | product | startWeek | endWeek  | groupBy   |
+      | 1.3.3  | Collection View | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
+
+      | 1.3.5  | Canvas View     | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
+
+      | 1.3.8  | Summary View    | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
+
+      | 1.3.11 | Grid View       | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Back Type |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.4  Canvas View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @canvas-view
-  Scenario Outline: 1.3.4 - Canvas View - Basic Functionality (<env>)
+  Scenario Outline: 1.3.4 - Canvas View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -162,20 +162,20 @@ Feature: Style Review
 
     
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
+      | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.6  Summary View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @summary-view
-  Scenario Outline: 1.3.6 - Summary View - Basic Functionality (<env>)
+  Scenario Outline: 1.3.6 - Summary View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -214,20 +214,20 @@ Feature: Style Review
 
     
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
+      | location               | product | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Back Type | Flow        | Denim   | Red; Blue |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.7 / 1.3.13 / 1.3.16  Configure (Summary View / Flow Type / Top TY vs LY)
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @configure
-  Scenario Outline: <id> - <view> View - Configure (<env>)
+  Scenario Outline: <id> - <view> View - Configure
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -247,24 +247,28 @@ Feature: Style Review
 
     
     Examples:
-      | id     | view         | env    | location | product     | startWeek | endWeek  | metric |
-      | 1.3.7  | Summary View | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
-      | 1.3.13 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
-      | 1.3.16 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
+      | id     | view         | location | product     | startWeek | endWeek  | metric |
+      | 1.3.7  | Summary View | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
+
+      | 1.3.13 | Flow Type    | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
+
+      | 1.3.16 | Top TY vs LY | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
     
     Examples:
-      | id     | view         | env    | location               | product | startWeek | endWeek  | metric |
-      | 1.3.7  | Summary View | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
-      | 1.3.13 | Flow Type    | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
-      | 1.3.16 | Top TY vs LY | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
+      | id     | view         | location               | product | startWeek | endWeek  | metric |
+      | 1.3.7  | Summary View | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
+
+      | 1.3.13 | Flow Type    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
+
+      | 1.3.16 | Top TY vs LY | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.9  Grid View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @grid-view
-  Scenario Outline: 1.3.9 - Grid View - Basic Functionality (<env>)
+  Scenario Outline: 1.3.9 - Grid View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -312,20 +316,20 @@ Feature: Style Review
     Then the Style Review "Excel" export should be triggered
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | 2024-W30 | 2024-W35 | New         | Back Type | Denim   | Red; Blue |
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | 2024-W30 | 2024-W35 | New         | Back Type | Denim   | Red; Blue |
 
     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | 2024-W30 | 2024-W35 | Flow        | Back Type | Denim   | Red; Blue |
+      | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | 2024-W30 | 2024-W35 | Flow        | Back Type | Denim   | Red; Blue |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.10  Grid View - Configure (with Favorites)
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @grid-view
-  Scenario Outline: 1.3.10 - Grid View - Configure (<env>)
+  Scenario Outline: 1.3.10 - Grid View - Configure
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -357,20 +361,20 @@ Feature: Style Review
 
     
     Examples:
-      | env    | location | product     | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
+      | location | product     | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
 
     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
+      | location               | product | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.12 / 1.3.15  Flow Type / Top TY vs LY - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @basic-functionality
-  Scenario Outline: <id> - <view> - Basic Functionality (<env>)
+  Scenario Outline: <id> - <view> - Basic Functionality
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -406,22 +410,24 @@ Feature: Style Review
 
     
     Examples:
-      | id     | view         | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
-      | 1.3.12 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
-      | 1.3.15 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
+      | id     | view         | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
+      | 1.3.12 | Flow Type    | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
+
+       | 1.3.15 | Top TY vs LY | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
 
     
     Examples:
-      | id     | view         | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
-      | 1.3.12 | Flow Type    | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        | Denim   | Red; Blue |
-      | 1.3.15 | Top TY vs LY | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        | Denim   | Red; Blue |
+     | id     | view         | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
+     | 1.3.12 | Flow Type    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        | Denim   | Red; Blue |
+
+     | 1.3.15 | Top TY vs LY | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        | Denim   | Red; Blue |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.3.14 / 1.3.17  Flow Type / Top TY vs LY - Flow Status Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-review @data-refresh
-  Scenario Outline: <id> - <view> - Flow Status Data Refresh (<env>)
+  Scenario Outline: <id> - <view> - Flow Status Data Refresh
     Given I open the "Bottom Up" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -435,12 +441,15 @@ Feature: Style Review
 
     
     Examples:
-      | id     | view         | env    | location | product     | startWeek | endWeek  | toggle |
-      | 1.3.14 | Flow Type    | trd-qa | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
-      | 1.3.17 | Top TY vs LY | trd-qa | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
+      | id     | view         | location | product     | startWeek | endWeek  | toggle |
+      | 1.3.14 | Flow Type    | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
+
+      | 1.3.17 | Top TY vs LY | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
 
     
     Examples:
-      | id     | view         | env    | location               | product | startWeek | endWeek  | toggle |
-      | 1.3.14 | Flow Type    | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow   |
-      | 1.3.17 | Top TY vs LY | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow   |
+      | id     | view         | location               | product | startWeek | endWeek  | toggle |
+      | 1.3.14 | Flow Type    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow   |
+
+      | 1.3.17 | Top TY vs LY | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow   |
+

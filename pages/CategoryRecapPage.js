@@ -9,7 +9,6 @@ class CategoryRecapPage extends StyleColorReviewPage {
   constructor(page) {
     super(page);
 
-    // ── Productivity: Graph Legend / Thumbnails ───────────────────────────────
     this.legendItem = (name) =>
       page.locator('.highcharts-legend-item', { hasText: name }).first();
 
@@ -21,7 +20,6 @@ class CategoryRecapPage extends StyleColorReviewPage {
       .first();
   }
 
-  // ── Navigation: expand sidebar group ─────────────────────────────────────────
 
   async navigateToCategoryRecap() {
     // Check if any Category Recap sub-link is already visible
@@ -58,7 +56,6 @@ class CategoryRecapPage extends StyleColorReviewPage {
     await this.page.waitForTimeout(500);
   }
 
-  // ── Navigation: go to a Category Recap sub-view ───────────────────────────────
 
   async navigateToView(viewName) {
     await this.navigateToCategoryRecap();
@@ -100,7 +97,6 @@ class CategoryRecapPage extends StyleColorReviewPage {
     await this._waitForCheck(`navigateToView(${viewName})`);
   }
 
-  // ── Navigation: Fast Nav (top-ribbon sub-view links) ─────────────────────────
 
   async navigateViaFastNav(viewName) {
     const urlSlugs = {
@@ -136,7 +132,6 @@ class CategoryRecapPage extends StyleColorReviewPage {
     await this._waitForCheck(`navigateViaFastNav(${viewName})`);
   }
 
-  // ── Productivity: Legend / Thumbnails ─────────────────────────────────────────
 
   async toggleLegendItem(name) {
     const loc = this.legendItem(name);

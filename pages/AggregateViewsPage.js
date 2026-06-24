@@ -7,7 +7,6 @@ class AggregateViewsPage extends StyleReviewPage {
   constructor(page) {
     super(page);
 
-    // ── Navigation ─────────────────────────────────────────────────────────
     this.aggregateViewsLink  = page.getByText('AGGREGATE VIEWS');
     this.nestedAttributeLink = page.locator('a[href*="nested-attribute"]').first();
     // Product Details is reached by clicking a leaf row in the Details grid,
@@ -16,18 +15,15 @@ class AggregateViewsPage extends StyleReviewPage {
       .locator('.ag-row:not(.ag-row-group):not(.ag-header-row)')
       .first();
 
-    // ── Grid Collapse / Expand ─────────────────────────────────────────────
     // AG Grid group cell expand/contract icons
     this.gridGroupExpanded   = page.locator('.ag-group-expanded').first();
     this.gridGroupContracted = page.locator('.ag-group-contracted').first();
 
-    // ── Grid Column Sort ───────────────────────────────────────────────────
     // First sortable metric column header (skip the row-group/label columns)
     this.gridMetricHeader = page
       .locator('.ag-header-cell:not(.ag-header-group-cell)[col-id]')
       .nth(2);
 
-    // ── Context Menu / Export ──────────────────────────────────────────────
     // Override parent gridRow — use broadest AG Grid row selector for Nested Attribute
     this.gridRow = page.locator('.ag-row').first();
   }

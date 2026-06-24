@@ -8,21 +8,16 @@ class ScopePage extends BasePage {
   constructor(page) {
     super(page);
 
-    // ── Scope Form Fields ───────────────────────────────────────────────────
     this.productInput    = page.locator('.s5-MuiFormControl-root', { hasText: 'Product' }).locator('input');
     this.locationInput   = page.locator('.s5-MuiFormControl-root', { hasText: 'Location' }).locator('input');
 
-    // ── Date Picker ─────────────────────────────────────────────────────────
     this.datePicker      = page.locator('[data-qa="datepicker-hindsightingperiod"]');
     this.datePickerInput = this.datePicker.locator('[data-qa="DatePickerInput"]');
 
-    // ── Submit ──────────────────────────────────────────────────────────────
     this.confirmButton   = page.locator('[data-qa="button-scopeselectorsubmit"]');
 
-    // ── Module Navigation ───────────────────────────────────────────────────
     this.moduleNavLink = (dataId) => page.locator(`a[data-id='${dataId}'] label`);
 
-    // ── Assertions ──────────────────────────────────────────────────────────
     this.checkIcon       = page.locator('span.fas.fa-check').first();
     this.navbarScopeText = page.locator('span.nav.navbar-nav.navbar-left');
   }

@@ -1,4 +1,5 @@
 const { When, Then } = require('@cucumber/cucumber');
+const { expect } = require('@playwright/test');
 const { StyleReviewPage } = require('../../pages/StyleReviewPage');
 
 /**
@@ -12,7 +13,6 @@ function getStyleReviewPage(world) {
   return world.styleReviewPage;
 }
 
-// ── Navigation ────────────────────────────────────────────────────────────────
 
 When('I navigate to Style Review', async function () {
   await getStyleReviewPage(this).navigateToStyleReview();
@@ -30,7 +30,6 @@ When('I navigate to {string} via Fast Nav in Style Review', async function (view
   await getStyleReviewPage(this).navigateViaFastNav(viewName);
 });
 
-// ── Data Verification ─────────────────────────────────────────────────────────
 
 Then('the Style Review view should display data accurately', async function () {
   await getStyleReviewPage(this).verifyViewDisplaysData();
@@ -40,7 +39,6 @@ Then('the Style Review view shows Star Metric values', async function () {
   await getStyleReviewPage(this).verifyStarMetricValues();
 });
 
-// ── Sort ──────────────────────────────────────────────────────────────────────
 
 When('I use the Sort dropdown to sort by a metric in Style Review', async function () {
   await getStyleReviewPage(this).sortByMetric();
@@ -50,7 +48,6 @@ When('I click the Sort Direction arrow in Style Review', async function () {
   await getStyleReviewPage(this).clickSortDirectionArrow();
 });
 
-// ── Group By / Flow Status ────────────────────────────────────────────────────
 
 When('I select {string} from the Group By dropdown', async function (value) {
   await getStyleReviewPage(this).selectGroupByValue(value);
@@ -64,7 +61,6 @@ Then('the data should refresh with a spinner and check icon', async function () 
   await getStyleReviewPage(this).verifyDataRefresh();
 });
 
-// ── Session Filters ───────────────────────────────────────────────────────────
 
 When('I open Style Review Session Filters', async function () {
   await getStyleReviewPage(this).openSessionFilters();
@@ -83,7 +79,6 @@ When('I remove all Style Review Session Filters', async function () {
   await getStyleReviewPage(this).removeAllSessionFilters();
 });
 
-// ── Local Search ──────────────────────────────────────────────────────────────
 
 When('I search {string} in Style Review Local Search', async function (term) {
   await getStyleReviewPage(this).searchInLocalSearch(term);
@@ -93,13 +88,11 @@ When('I clear the Style Review Local Search', async function () {
   await getStyleReviewPage(this).clearLocalSearch();
 });
 
-// ── Print ─────────────────────────────────────────────────────────────────────
 
 When('I click the Style Review Print icon', async function () {
   await getStyleReviewPage(this).clickPrintIcon();
 });
 
-// ── Configure ─────────────────────────────────────────────────────────────────
 
 When('I open Style Review Configure', async function () {
   await getStyleReviewPage(this).openConfigure();
@@ -121,7 +114,6 @@ When('I search {string} in the Style Review Configure search box', async functio
   await getStyleReviewPage(this).searchInConfigureModal(keyword);
 });
 
-// ── Favorites ─────────────────────────────────────────────────────────────────
 
 When('I save a Style Review Configure Favorite named {string}', async function (name) {
   await getStyleReviewPage(this).saveFavorite(name);
@@ -131,7 +123,6 @@ Then('the Style Review {string} favorite should still be selected', async functi
   await getStyleReviewPage(this).verifyFavoriteSelected(name);
 });
 
-// ── Threshold ─────────────────────────────────────────────────────────────────
 
 Then('the data threshold warning should be {string}', async function (expected) {
   const page = getStyleReviewPage(this);
@@ -142,7 +133,6 @@ Then('the data threshold warning should be {string}', async function (expected) 
   }
 });
 
-// ── Grid View ─────────────────────────────────────────────────────────────────
 
 When('I click an item in the Style Review Companion View', async function () {
   await getStyleReviewPage(this).clickCompanionViewItem();
@@ -189,6 +179,7 @@ When('I export the Style Review Grid as {string}', async function (format) {
   await getStyleReviewPage(this).exportGridAs(format);
 });
 
-Then('the Style Review {string} export should be triggered', async function () {
-  await getStyleReviewPage(this).verifyViewDisplaysData();
+Then('the Style Review {string} export should be triggered', async function (format) {
+  await expect(getStyleReviewPage(this).gridContextMenu).toBeHidden({ timeout: 5000 });
+  this.attach(`${format} export triggered`);
 });
