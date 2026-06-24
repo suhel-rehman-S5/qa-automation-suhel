@@ -33,6 +33,10 @@ on:
         description: 'Additional tag filter (e.g. smoke, regression) — optional'
         required: false
         type: string
+      feature_file:
+        description: 'Feature file name to run (e.g. hindsighting_access or hindsighting_access.feature) — optional, runs all if omitted'
+        required: false
+        type: string
 
 jobs:
   test:
@@ -99,8 +103,21 @@ jobs:
 
       - name: Run Cucumber tests
         run: |
-          if [ -n "${{ inputs.tags }}" ]; then
-            npm run test-only -- --tags "@${{ inputs.tags }}"
+          FEATURE_INPUT="${{ inputs.feature_file }}"
+          TAGS_INPUT="${{ inputs.tags }}"
+
+          # Normalize feature file: strip .feature extension if present, then re-append
+          if [ -n "$FEATURE_INPUT" ]; then
+            FEATURE_NAME="${FEATURE_INPUT%.feature}"
+            FEATURE_PATH="features/${FEATURE_NAME}.feature"
+          fi
+
+          if [ -n "$FEATURE_INPUT" ] && [ -n "$TAGS_INPUT" ]; then
+            npm run test-only -- "$FEATURE_PATH" --tags "@${TAGS_INPUT}"
+          elif [ -n "$FEATURE_INPUT" ]; then
+            npm run test-only -- "$FEATURE_PATH"
+          elif [ -n "$TAGS_INPUT" ]; then
+            npm run test-only -- --tags "@${TAGS_INPUT}"
           else
             npm run test-only
           fi
@@ -123,8 +140,9 @@ jobs:
             const total = passed + failed;
             const status = failed === 0 ? '✅ All tests passed' : '❌ Some tests failed';
             const fs = require('fs');
+            const featureLabel = '${{ inputs.feature_file }}' ? ' | ${{ inputs.feature_file }}' : '';
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
-              '## 🧪 Test Report — ${{ inputs.client }} (${{ inputs.tier }}) | Run #${{ github.run_number }}',
+              '## 🧪 Test Report — ${{ inputs.client }} (${{ inputs.tier }})' + featureLabel + ' | Run #${{ github.run_number }}',
               '| Total | Passed | Failed |',
               '|-------|--------|--------|',
               '| ' + total + ' | ' + passed + ' | ' + failed + ' |',
