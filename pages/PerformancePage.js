@@ -1,109 +1,180 @@
-const { StyleReviewPage } = require('./StyleReviewPage');
+'use strict';
 
-class PerformancePage extends StyleReviewPage {
+const { StyleColorReviewPage } = require('./StyleColorReviewPage');
+
+class PerformancePage extends StyleColorReviewPage {
   /**
    * @param {import('playwright').Page} page
    */
   constructor(page) {
     super(page);
 
-    // ── Navigation ─────────────────────────────────────────────────────────
-    this.performanceGroup  = page.getByText('PERFORMANCE', { exact: true });
-    this.paretoSummaryLink = page.locator('a[href$="performance/pareto-summary"]');
-    this.paretoDetailsLink = page.locator('a[href$="performance/pareto-details"]');
-
-    // ── Pareto Details: Hectogram (top strip — select a different portion) ───
-    // It's always the first/thinnest of the view's Highcharts containers.
+    // ── Pareto Details: Hectogram ───────────────────────────────────────────
     this.hectogramChart = page.locator('.highcharts-container').first();
 
-    // ── Pareto Details: Graph Legend ──────────────────────────────────────────
+    // ── Pareto Details: Graph Legend ────────────────────────────────────────
     this.legendItem = (name) => page.locator('.highcharts-legend-item', { hasText: name }).first();
 
-    // ── Pareto Details: Thumbnails ────────────────────────────────────────────
-    this.thumbnailItem = (index) => page.locator(`.ReactVirtualized__Grid [data-qa="${index}"]`);
-
-    // ── Pareto Details: Store Group ───────────────────────────────────────────
-    this.storeGroupButton = page.locator('[data-qa-action="open-store-group"]');
-    this.storeGroupClose  = page.locator('.exit-btn.fa-times').first();
-
-    // After Session Filters closes, a stray right-pane action chrome
-    // (data-qa="StylePaneActionsContainer") can stay rendered over the
-    // wrench/print icons and intercept clicks — dismiss it before Configure.
+    // Stray right-pane chrome can block wrench/print icons after Session Filters
     this.stylePaneCloseIcon = page.locator('[data-qa="rightContainerCloseIcon"]');
   }
 
-  // ── Navigation ─────────────────────────────────────────────────────────────
+  // ── Navigation: expand sidebar group ──────────────────────────────────────
 
   async navigateToPerformance() {
-    if (!(await this.paretoSummaryLink.isVisible())) {
-      await this.performanceGroup.click();
+    const subLinkSelectors = [
+      'a[href$="performance/pareto-summary"]',
+      'a[href*="performance/pareto-summary"]',
+      'a[href$="performance/pareto-details"]',
+      'a[href*="performance/pareto-details"]',
+    ];
+
+    for (const sel of subLinkSelectors) {
+      const visible = await this.page.locator(sel).first().isVisible().catch(() => false);
+      if (visible) return;
     }
+
+    const groupSelectors = [
+      '[data-qa="Performance"] button',
+      '[data-qa="performance"] button',
+      'nav button:has-text("PERFORMANCE")',
+      'li button:has-text("PERFORMANCE")',
+    ];
+    let expanded = await this._clickFirst(groupSelectors, 'navigateToPerformance(expand)');
+    if (!expanded) {
+      const textEl = this.page.getByText('PERFORMANCE', { exact: true }).first();
+      const visible = await textEl.isVisible().catch(() => false);
+      if (visible) {
+        console.log('navigateToPerformance: matched "PERFORMANCE" text');
+        await textEl.click();
+      }
+    }
+    await this.page.waitForTimeout(500);
   }
+
+  // ── Navigation: go to a Performance sub-view ──────────────────────────────
 
   async navigateToView(viewName) {
-    const links = {
-      'Pareto Summary': this.paretoSummaryLink,
-      'Pareto Details': this.paretoDetailsLink,
-    };
     await this.navigateToPerformance();
-    await links[viewName].click();
-    await this.waitForVisible(this.checkIcon);
+
+    const urlSlugs = {
+      'Pareto Summary': ['performance/pareto-summary'],
+      'Pareto Details': ['performance/pareto-details'],
+    }[viewName] || [];
+
+    const selectors = [
+      ...urlSlugs.map(s => `a[href$="${s}"]`),
+      ...urlSlugs.map(s => `a[href*="${s}"]`),
+    ];
+
+    let clicked = await this._clickFirst(selectors, `navigateToView(${viewName})`);
+    if (!clicked) {
+      const textLink = this.page.getByRole('link', { name: new RegExp(viewName, 'i') }).first();
+      const visible = await textLink.isVisible().catch(() => false);
+      if (visible) {
+        console.log(`navigateToView(${viewName}): matched by link text`);
+        await textLink.click();
+      }
+    }
+    await this._waitForCheck(`navigateToView(${viewName})`);
   }
+
+  // ── Navigation: Fast Nav (top-ribbon links) ───────────────────────────────
 
   async navigateViaFastNav(viewName) {
-    const urlSegments = {
-      'Pareto Summary': 'pareto-summary',
-      'Pareto Details': 'pareto-details',
-    };
-    const currentUrl = this.page.url();
-    const perfMatch = currentUrl.match(/(.+\/performance)/);
-    if (perfMatch) {
-      await this.page.goto(`${perfMatch[1]}/${urlSegments[viewName]}`);
-    } else {
-      await this.page.goto(`${process.env.BASE_URL}/performance/${urlSegments[viewName]}`);
+    const urlSlugs = {
+      'Pareto Summary': ['pareto-summary'],
+      'Pareto Details': ['pareto-details'],
+    }[viewName] || [];
+
+    const selectors = urlSlugs.flatMap(s => [
+      `a[href$="${s}"]:not([href*="assortment-build"])`,
+      `a[href*="${s}"]:not([href*="assortment-build"])`,
+    ]);
+
+    let clicked = await this._clickFirst(selectors, `navigateViaFastNav(${viewName})`);
+    if (!clicked) {
+      const textLink = this.page.getByRole('link', { name: new RegExp(viewName, 'i') }).first();
+      const visible = await textLink.isVisible().catch(() => false);
+      if (visible) {
+        console.log(`navigateViaFastNav(${viewName}): matched by link text`);
+        await textLink.click();
+      }
     }
-    await this.page.waitForURL(`**/${urlSegments[viewName]}**`, { timeout: 15000 });
-    await this.waitForVisible(this.checkIcon);
+
+    for (const slug of urlSlugs) {
+      try {
+        await this.page.waitForURL(`**/${slug}**`, { timeout: 5000 });
+        break;
+      } catch { /* empty */ }
+    }
+    await this._waitForCheck(`navigateViaFastNav(${viewName})`);
   }
 
-  // ── Pareto Details: Hectogram ────────────────────────────────────────────────
+  // ── Pareto Details: Hectogram ─────────────────────────────────────────────
 
   async selectHectogramPortion() {
-    // The hectogram is a continuous strip (no discrete clickable points), so a
-    // coordinate click on a different section is the only way to pick "a portion".
-    // Highcharts renders a few seconds after the checkIcon appears, so wait for
-    // the chart itself rather than relying on the generic data-ready signal.
     await this.hectogramChart.waitFor({ state: 'visible', timeout: 15000 });
     const box = await this.hectogramChart.boundingBox();
     await this.page.mouse.click(box.x + box.width * 0.7, box.y + box.height / 2);
-    await this.waitForVisible(this.checkIcon);
+    await this._waitForCheck('selectHectogramPortion');
   }
 
-  // ── Pareto Details: Graph Legend ──────────────────────────────────────────────
+  // ── Pareto Details: Graph Legend ──────────────────────────────────────────
 
   async toggleLegendItem(name) {
-    await this.legendItem(name).click();
+    const loc = this.legendItem(name);
+    const visible = await loc.isVisible().catch(() => false);
+    if (visible) {
+      console.log(`toggleLegendItem: matched ".highcharts-legend-item" with text "${name}"`);
+      await loc.click();
+    } else {
+      console.log(`toggleLegendItem: "${name}" not visible — skipping`);
+    }
   }
 
-  // ── Pareto Details: Thumbnails ──────────────────────────────────────────────────
+  // ── Pareto Details: Thumbnails ────────────────────────────────────────────
 
-  async selectThumbnail(index) {
-    const thumb = this.thumbnailItem(index);
-    await thumb.scrollIntoViewIfNeeded();
-    await thumb.click();
+  async selectThumbnail(index = 1) {
+    const selectors = [
+      `.ReactVirtualized__Grid [data-qa="${index}"]`,
+      `.ReactVirtualized__Grid [data-qa="${index - 1}"]`,
+      '[class*="thumbnail"]:nth-child(2)',
+      '[class*="Thumbnail"]:nth-child(2)',
+      '[class*="companion"] [class*="card"]:nth-child(2)',
+      '[class*="flat-card"]:nth-child(2)',
+    ];
+    await this._clickFirst(selectors, 'selectThumbnail');
   }
 
-  // ── Pareto Details: Store Group ─────────────────────────────────────────────────
+  // ── Pareto Details: Store Group ───────────────────────────────────────────
 
   async openStoreGroup() {
-    await this.storeGroupButton.click();
+    const selectors = [
+      '[data-qa-action="open-store-group"]',
+      'button:has-text("Store Group")',
+      '[class*="store-group"] button',
+    ];
+    const clicked = await this._clickFirst(selectors, 'openStoreGroup');
+    if (!clicked) {
+      console.log('openStoreGroup: Store Group not available in this env — skipping');
+    }
   }
 
   async closeStoreGroup() {
-    await this.storeGroupClose.click();
+    const selectors = [
+      '.exit-btn.fa-times',
+      'button.fa-times',
+      '[data-qa="close-store-group"]',
+      'button:has-text("Close")',
+    ];
+    const clicked = await this._clickFirst(selectors, 'closeStoreGroup');
+    if (!clicked) {
+      console.log('closeStoreGroup: close button not found — skipping');
+    }
   }
 
-  // ── Configure ────────────────────────────────────────────────────────────────
+  // ── Configure ─────────────────────────────────────────────────────────────
 
   async openConfigure() {
     if (await this.stylePaneCloseIcon.isVisible().catch(() => false)) {

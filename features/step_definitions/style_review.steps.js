@@ -189,6 +189,6 @@ When('I export the Style Review Grid as {string}', async function (format) {
   await getStyleReviewPage(this).exportGridAs(format);
 });
 
-Then('the Style Review {string} export should be triggered', async function (_format) {
+Then('the Style Review {string} export should be triggered', async function () {
   await getStyleReviewPage(this).verifyViewDisplaysData();
 });

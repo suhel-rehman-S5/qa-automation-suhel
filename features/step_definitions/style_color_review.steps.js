@@ -51,6 +51,10 @@ When('I remove all Session Filters', async function () {
   await getPage(this).removeAllSessionFilters();
 });
 
+When(/^I choose the (.+) in Session Filters$/, async function (filterName) {
+  await getPage(this).chooseSessionFilter(filterName);
+});
+
 // ── Local Search ──────────────────────────────────────────────────────────────
 
 When('I search {string} in Local Search', async function (term) {
@@ -156,7 +160,7 @@ Then('the Companion View should be minimized', async function () {
   await expect(getPage(this).minimizedCompanion).toBeVisible();
 });
 
-Then('the {string} export should be triggered', async function (format) {
+Then('the {string} export should be triggered', async function () {
   // Export is a file download — verify no error dialog appeared
   await expect(getPage(this).gridContextMenu).toBeHidden();
 });
