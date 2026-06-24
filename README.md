@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This repository provides a robust, scalable, and maintainable end-to-end (E2E) automation framework for web applications, built on [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. The framework targets S5 Stratos modules (Torrid, Boden) and supports BDD-style test authoring, multi-environment execution, persistent authentication sessions, and rich HTML reporting.
+This repository provides a robust, scalable, and maintainable end-to-end (E2E) automation framework for web applications, built on [Playwright](https://playwright.dev/), [Cucumber.js](https://github.com/cucumber/cucumber-js), and the Page Object Model (POM) design pattern. The framework targets S5 Stratos modules across 13 client brands (Torrid, Boden, Belk, Evereve, Express, Loft, and more) with two deployment tiers (`qa` and `stage`). It supports BDD-style test authoring, multi-environment/multi-tier execution, token-injected authentication sessions, and rich HTML reporting.
 
 ---
 
@@ -14,6 +14,8 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 | `@cucumber/cucumber` | ^12.7.0 |
 | `cucumber-html-reporter` | ^7.2.0 |
 | `dotenv` | ^17.3.1 |
+| `axios` | ^1.9.0 |
+| `eslint` | ^10.5.0 |
 
 **Language:** JavaScript (Node.js, CommonJS)
 
@@ -23,43 +25,65 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 
 - **BDD with Cucumber.js** — Gherkin feature files and parameterised, reusable step definitions
 - **Page Object Model (POM)** — three-layer class hierarchy (`BasePage → ScopePage → ModulePage`) for maintainable selectors and actions
-- **Multi-environment support** — switch between Torrid QA and Boden QA via scenario tags; no code changes needed
-- **Persistent auth sessions** — 8-hour session caching with automatic re-authentication; password stored as Base64 in `.env`
+- **Multi-client, multi-tier support** — 13 clients × 2 tiers (`qa` / `stage`) resolved automatically from scenario tags; no `.env` changes needed between runs
+- **Tag-driven environment selection** — tag a scenario `@trd-qa` or `@bd-stage` and the `Before` hook sets `BASE_URL` automatically
+- **Token-injection authentication** — M2M bearer token injected via URL parameters; session saved to `.auth/loggedIn.json` and reused across the run
+- **Lazy OCI token fetch** — token is fetched from OCI Vault only once per run (on the first tagged scenario), skipped entirely when `ACCESS_TOKEN` is already in the environment
+- **Client mismatch guard** — the `Before` hook throws if a run tries to mix scenarios from different clients
 - **Lifecycle hooks:**
-  - `Before` — resolves environment tag, launches browser, authenticates
+  - `BeforeAll` — clears the auth session file, logs run start
+  - `Before` — resolves client/tier tag, sets `BASE_URL`, lazy-fetches token, launches browser and injects auth
   - `AfterStep` — captures a full-page screenshot on step failure
   - `After` — captures a final screenshot of every scenario; closes browser
 - **Timestamped HTML reports** — Bootstrap-themed Cucumber HTML reports with embedded screenshots, saved per run
-- **CI/CD ready** — retries, `forbidOnly`, and single-worker mode are configured for `CI=true` environments
+- **ESLint** — configured via `eslint.config.mjs`; enforced on every PR via `pr-checks.yml`
+- **CI/CD ready** — `workflow_dispatch` with `client`, `tier`, and `tags` inputs; job summary written to GitHub Step Summary; retries and headless mode enabled when `CI=true`
 
 ---
 
 ## Folder Structure
 
 ```
+├── .auth/
+│   ├── .gitkeep                        # Keeps directory in git
+│   └── loggedIn.json                   # (GENERATED) Saved browser session after auth injection
+├── .github/
+│   ├── agents/
+│   │   ├── playwright-test-generator.agent.md
+│   │   ├── playwright-test-healer.agent.md
+│   │   └── playwright-test-planner.agent.md
+│   └── workflows/
+│       ├── playwright-cucumber-ci.yml  # Main CI workflow (workflow_dispatch)
+│       └── pr-checks.yml               # PR gate: runs ESLint on every PR
 ├── config/
-│   └── environments.js          # Environment map (tag → baseUrl)
+│   ├── default.json                    # Default config values
+│   ├── custom-environment-variables.json
+│   └── environments.js                 # CLIENT_NAME_MAP, CLIENT_ENV_MAP, scenarioEnvs
+├── docs/
+│   ├── FRAMEWORK_OVERVIEW.md
+│   └── auth-setup.md
 ├── features/
-│   ├── *.feature                # Gherkin feature files (BDD scenarios)
-│   ├── step_definitions/        # Step definitions (glue code)
+│   ├── *.feature                       # Gherkin feature files
+│   ├── step_definitions/               # Step definitions (glue code)
 │   └── support/
-│       ├── world.js             # CustomWorld — browser launch & auth per scenario
-│       └── hooks.js             # Before / AfterStep / After lifecycle hooks
+│       ├── world.js                    # CustomWorld — browser launch & auth per scenario
+│       └── hooks.js                    # BeforeAll / Before / AfterStep / After hooks
 ├── pages/
-│   ├── BasePage.js              # Generic Playwright utilities
-│   ├── ScopePage.js             # Shared scope form interactions
-│   └── StyleReviewPage.js       # Style Review module locators & actions
+│   ├── BasePage.js                     # Generic Playwright utilities
+│   ├── ScopePage.js                    # Shared scope form interactions
+│   └── StyleReviewPage.js              # Style Review module locators & actions
 ├── tests/
-│   ├── utils/
-│   │   ├── authHelper.js        # Session management & login flow
-│   │   └── calendarHelper.js    # Fiscal week date-picker helper
-│   └── test1.spec.js            # (Legacy Playwright spec — reference only)
-├── reports/                     # Timestamped HTML & JSON reports (gitignored)
-├── playwright.config.js         # Playwright project configuration
-├── cucumber.js                  # Cucumber profiles (default / local)
-├── generate-cucumber-report.js  # HTML report generator
+│   └── utils/
+│       ├── globalSetup.js              # globalSetup() + fetchToken() — OCI Vault token acquisition
+│       ├── authHelper.js               # Token injection & session persistence
+│       └── calendarHelper.js           # Fiscal week date-picker helper
+├── reports/                            # Timestamped HTML & JSON reports (gitignored)
+├── eslint.config.mjs                   # ESLint configuration
+├── playwright.config.js                # Playwright project configuration
+├── cucumber.js                         # Cucumber profiles (default / local)
+├── generate-cucumber-report.js         # HTML report generator
 ├── package.json
-└── .env                         # (Not committed) Runtime environment variables
+└── .env                                # (Not committed) Local environment variables
 ```
 
 ---
@@ -72,7 +96,7 @@ This repository provides a robust, scalable, and maintainable end-to-end (E2E) a
 git clone <repo-url>
 cd Playwright_Automation
 npm install
-npx playwright install
+npx playwright install chromium
 ```
 
 ### 2. Configure Environment
@@ -80,16 +104,13 @@ npx playwright install
 Copy `.env.example` to `.env` and fill in the values:
 
 ```
-BASE_URL=https://qa.torrid.oci.s5stratos.com/
-EMAIL=your.email@s5stratos.com
-PASSWORD=<base64-encoded password>
+OCI_COMPARTMENT_ID=<ocid of the vault compartment>
+# Optional — skip OCI discovery by supplying a token directly:
+ACCESS_TOKEN=<bearer token>
+ACCESS_TOKEN_EXPIRE=<unix timestamp in seconds>
 ```
 
-> **Password encoding:** The framework decodes `PASSWORD` from Base64 at runtime.
-> Encode your password before storing it:
-> ```sh
-> node -e "console.log(Buffer.from('yourpassword').toString('base64'))"
-> ```
+> `BASE_URL` and `CLIENT_ENV` are **not** required in `.env`. They are resolved automatically from the scenario's environment tag (e.g. `@trd-qa`).
 
 ### 3. Run Tests
 
@@ -100,32 +121,50 @@ npm test
 # Run tests without generating a report
 npm run test-only
 
-# Run with the local profile (filters scenarios by @trd-qa or @bdn-qa environment tag)
+# Run local profile — restricts to scenarios that carry an environment tag
 npm run test:local
 
-# Run a specific feature file
-npx cucumber-js features/style_review.feature
-
 # Run by tag
-npx cucumber-js --tags "@smoke" features/style_review.feature
-npx cucumber-js --tags "@data-refresh" features/style_review.feature
+npx cucumber-js --tags "@smoke"
+npx cucumber-js --tags "@style-review and not @wip"
+npx cucumber-js --tags "@trd-qa"
 
 # Generate an HTML report from the last JSON output
 npm run report
+
+# Lint
+npm run lint
 ```
 
 ---
 
-## Multi-Environment Support
+## Multi-Client, Multi-Tier Support
 
-Supported environments are declared in `config/environments.js`:
+Environment resolution is defined in `config/environments.js` using two maps:
+
+**`CLIENT_NAME_MAP`** — display name → short client code (used by CI `client` input):
+
+| Display Name | Code |
+|---|---|
+| Torrid | `trd` |
+| Boden | `bd` |
+| Belk | `belk` |
+| Evereve | `eve` |
+| Express | `exp` |
+| Loft | `loft` |
+| AEO | `aeo` |
+| Aerie | `aer` |
+| _(and more…)_ | |
+
+**`CLIENT_ENV_MAP`** — client code → tier → base URL. Each scenario is tagged `@{code}-{tier}` (e.g. `@trd-qa`, `@bd-stage`). The `Before` hook reads this tag, looks up the URL, and sets `BASE_URL` before the browser launches.
 
 | Tag | Base URL |
 |---|---|
 | `@trd-qa` | `https://qa.torrid.oci.s5stratos.com/` |
-| `@bdn-qa` | `https://qa.boden.oci.s5stratos.com/` |
-
-Tag a scenario with `@trd-qa` or `@bdn-qa` and the `Before` hook will set `BASE_URL` automatically before the browser launches. Running `npm run test:local` (the `local` Cucumber profile) restricts execution to scenarios that carry one of these environment tags.
+| `@trd-stage` | `https://asst.upgrade.torrid.s5stratos.com/` |
+| `@bd-qa` | `https://qa.boden.oci.s5stratos.com/#/` |
+| `@bd-stage` | `https://upgrade.boden.s5stratos.com/` |
+| _(one tag per client × tier)_ | |
 
 ---
 
@@ -136,7 +175,9 @@ Tag a scenario with `@trd-qa` or `@bdn-qa` and the `Before` hook will set `BASE_
 | Profile | Command | Behaviour |
 |---|---|---|
 | `default` | `npm test` / `npm run test-only` | Runs all feature files |
-| `local` | `npm run test:local` | Runs only scenarios tagged `@trd-qa` or `@bdn-qa` |
+| `local` | `npm run test:local` | Runs only scenarios tagged with any recognised environment tag |
+
+The `local` profile's tag filter is generated dynamically from `environments.js` so it automatically includes every client/tier combination without manual updates.
 
 ---
 
@@ -152,7 +193,7 @@ Tag a scenario with `@trd-qa` or `@bdn-qa` and the `Before` hook will set `BASE_
 
 | Scenario | Tags |
 |---|---|
-| Collection View threshold warning (Outline × 2 products) | `@smoke @style-review @collection-view` |
+| Collection View threshold warning (Outline × 2 products) | `@style-review @collection-view` |
 | Data Refresh per view — Group By (Outline × 4 views) | `@style-review @data-refresh` |
 | Flow Status Data Refresh (Outline × 2 views) | `@style-review @data-refresh` |
 
@@ -166,8 +207,9 @@ Tag a scenario with `@trd-qa` or `@bdn-qa` and the `Before` hook will set `BASE_
 | `@style-review` | All Style Review scenarios |
 | `@collection-view` | Collection View scenarios |
 | `@data-refresh` | Data refresh / Group By / Flow Status scenarios |
-| `@trd-qa` | Torrid QA environment |
-| `@bdn-qa` | Boden QA environment |
+| `@wip` | Work in progress — excluded from main CI runs |
+| `@{code}-qa` | Run against the QA tier of `{code}` client |
+| `@{code}-stage` | Run against the Stage tier of `{code}` client |
 
 ---
 
@@ -189,20 +231,24 @@ StyleReviewPage.js — navigateToStyleReview(), navigateToView(),
 
 New modules (e.g. Assortment Build) should extend `ScopePage` — all scope form interactions are inherited automatically. Step definitions call page methods only — no raw selectors in steps.
 
-### Authentication (`authHelper.js`)
+### Authentication (`authHelper.js` + `globalSetup.js`)
 
-- Launches a short-lived browser context purely to perform login
-- Saves storage state (cookies + localStorage) to `playwright/.auth/user.json`
-- Skips login if the saved session is less than 8 hours old (mtime check)
-- Automatically re-authenticates when the session expires
-- Password is read from `process.env.PASSWORD` and decoded from Base64
+Token injection flow:
+
+1. `BeforeAll` calls `globalSetup()` — clears `.auth/loggedIn.json` and records run start time
+2. `Before` (first tagged scenario) calls `fetchToken(clientCode)`:
+   - If `ACCESS_TOKEN` is already in env (CI cred-helper or `.env`) → no-op
+   - Otherwise → auto-fetches from OCI Vault (`~/.oci/config`) for the given client
+3. `performAuthentication()` in `world.init()`:
+   - Skips if `.auth/loggedIn.json` already exists (reuse across scenarios)
+   - Otherwise injects `ACCESS_TOKEN` via URL params, saves storage state
 
 ### Calendar Helper (`calendarHelper.js`)
 
 - Accepts fiscal week strings in `YYYY-WNN` or `YYYY_WNN` format
 - Navigates a two-pane DayPicker calendar by comparing visible week numbers against the target
 - Handles year-boundary wrapping (e.g. W52 → W01)
-- Confirms the selection with the calendar's checkmark button
+- Safety cap: 48 navigation clicks maximum
 
 ### Reporting
 
@@ -220,8 +266,8 @@ New modules (e.g. Assortment Build) should extend `ScopePage` — all scope form
 | Test directory | `./tests` |
 | Default timeout | 50 seconds |
 | Browser | Chromium |
-| Headless (Playwright specs) | `true` |
-| Headless (Cucumber via world.js) | `false` (maximised window) |
+| Headless | `true` on CI, `false` locally (maximised window) |
+| Viewport (CI) | 1920 × 1080 |
 | Screenshot | On (all runs) |
 | Video | Retain on failure |
 | Trace | On (all runs) |
@@ -234,29 +280,50 @@ New modules (e.g. Assortment Build) should extend `ScopePage` — all scope form
 
 | Symptom | Fix |
 |---|---|
-| `Missing required env vars` error | Ensure `.env` exists and all three variables are set |
-| Auth fails / login loop | Check that `PASSWORD` is Base64-encoded; delete `playwright/.auth/user.json` to force a fresh login |
+| `OCI_COMPARTMENT_ID is not set` error | Add `OCI_COMPARTMENT_ID` to `.env` or set `ACCESS_TOKEN` directly |
+| `Client mismatch` error | A run can only cover one client. Run separate executions per client. |
+| Auth fails / login loop | Delete `.auth/loggedIn.json` to force a fresh token injection |
 | Screenshots not embedded in report | Verify `AfterStep`/`After` hooks are running; check `reports/screenshots/` |
 | Step timeouts | Increase `setDefaultTimeout` in `hooks.js` or the per-step `{ timeout }` option |
 | Undefined step error | Run `npx cucumber-js --dry-run` to catch missing step definitions |
+| ESLint failures on PR | Run `npm run lint` locally and fix reported issues before pushing |
 
 ---
 
 ## CI/CD Integration
 
-The framework is designed for GitHub Actions:
+### Main Workflow (`playwright-cucumber-ci.yml`) — `workflow_dispatch`
 
-- Set `BASE_URL`, `EMAIL`, and `PASSWORD` (Base64-encoded) as GitHub Secrets
-- `CI=true` is set automatically by GitHub Actions runners, enabling retries and disabling report auto-open
-- HTML reports can be uploaded as workflow artifacts or emailed to stakeholders post-run
+Inputs:
+
+| Input | Values | Description |
+|---|---|---|
+| `client` | Torrid, Boden, Belk, … | Client brand to test |
+| `tier` | `qa` (default), `stage` | Deployment tier |
+| `tags` | e.g. `smoke`, `regression` | Optional additional tag filter |
+
+Steps: checkout → Node 24 → `npm install` → `playwright install` → resolve `CLIENT_CODE` + `BASE_URL` → write OCI config + key → run cred-helper Docker image → run Cucumber → generate HTML report → write GitHub Step Summary → upload report artifact.
+
+**GitHub Secrets Required:**
+
+| Secret | Purpose |
+|---|---|
+| `OCI_AUTOMATION_USER_KEY` | OCI API signing private key (PEM) |
+| `GCR_SA_KEY` | GCP service account JSON for GCR authentication |
+| `OCI_COMPARTMENT_ID` | OCI compartment containing Vault secrets |
+
+### PR Gate (`pr-checks.yml`)
+
+Runs ESLint on every PR (opened, synchronised, or reopened) against all branches.
 
 ---
 
 ## Future Enhancements
 
-- Complete CI/CD pipeline with GitHub Actions workflow file
-- Automated stakeholder report delivery
 - Expand coverage to additional S5 Stratos modules (Assortment Build, Top Down)
 - Multi-browser testing (Firefox, WebKit/Safari, Edge)
 - Visual regression testing
 - Parallel scenario execution
+- Move hardcoded OCI user/fingerprint/tenancy in CI workflow to GitHub Secrets
+- Replace positional `button.nth(4)` with `data-qa` attribute selectors
+- Add assertions on actual data values, not just spinner/icon presence
