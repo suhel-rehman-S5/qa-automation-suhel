@@ -3,8 +3,8 @@ Feature: History Grid
   @history-grid @grid-view
   Scenario Outline: 1.17.1 - Nested View - Basic Functionality (<env>)
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -67,18 +67,18 @@ Feature: History Grid
     Then the History Grid "Excel" export should be triggered
 
     Examples:
-      | env    | location     | product   | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Womenswear | 2024-W30 | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow      |
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
+      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow      |
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
 
   @history-grid @grid-view @configure
   Scenario Outline: 1.17.2 - Nested View - Configure (<env>)
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -94,9 +94,9 @@ Feature: History Grid
     Then the History Grid view should display data accurately
 
     Examples:
-      | env    | location     | product   | startWeek | endWeek  | mainView    |
-      | bdn-qa | Direct and Marketplace | Womenswear | 2024-W30 | 2024-W36 | Nested View |
+      | env    | startWeek | endWeek  | mainView    |
+      | bdn-qa | 2024-W30 | 2024-W36 | Nested View |
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | mainView     |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | History Grid |
+      | env    | startWeek | endWeek  | mainView     |
+      | trd-qa | 2024-W26  | 2024-W30 | History Grid |

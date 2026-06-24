@@ -13,8 +13,8 @@ Feature: Style Pane
   @style-pane @master-data
   Scenario Outline: 1.8.1 - Style Pane - Style Master Data Section (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -59,17 +59,16 @@ Feature: Style Pane
     Then the Style Pane fields should be read only
     When I close the Style Pane
 
-    
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-  
-    
+
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.2  Style Pane - Style Section
@@ -78,8 +77,8 @@ Feature: Style Pane
   @style-pane @style-section
   Scenario Outline: 1.8.2 - Style Pane - Style Section (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -93,16 +92,15 @@ Feature: Style Pane
     Then the Style Pane Style section should be visible
     When I close the Style Pane
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-   
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.3  Style Pane - Style Color Section
@@ -111,8 +109,8 @@ Feature: Style Pane
   @style-pane @style-color-section
   Scenario Outline: 1.8.3 - Style Pane - Style Color Section (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -133,17 +131,17 @@ Feature: Style Pane
     Then the Style Pane image field should be read only
     When I close the Style Pane
 
-    
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-    
-    
+
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.4  Style Pane - Price and Cost
@@ -152,8 +150,8 @@ Feature: Style Pane
   @style-pane @price-cost
   Scenario Outline: 1.8.4 - Style Pane - Price and Cost (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -168,17 +166,17 @@ Feature: Style Pane
     Then the Style Pane Price and Cost fields should be correct
     When I close the Style Pane
 
-    
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-    
-    
+
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.5  Style Pane - Lifecycle Parameters
@@ -187,8 +185,8 @@ Feature: Style Pane
   @style-pane @lifecycle
   Scenario Outline: 1.8.5 - Style Pane - Lifecycle Parameters (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -205,13 +203,13 @@ Feature: Style Pane
 
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
 
-    
+
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.6  Style Pane - Store Ranging Parameters
@@ -220,8 +218,8 @@ Feature: Style Pane
   @style-pane @store-ranging
   Scenario Outline: 1.8.6 - Style Pane - Store Ranging Parameters (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -236,14 +234,14 @@ Feature: Style Pane
     Then the Style Pane Store Ranging Parameters fields should be correct
     When I close the Style Pane
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.7  Style Pane - Planning Parameters
@@ -252,8 +250,8 @@ Feature: Style Pane
   @style-pane @planning
   Scenario Outline: 1.8.7 - Style Pane - Planning Parameters (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -268,15 +266,15 @@ Feature: Style Pane
     Then the Style Pane Planning Parameters fields should be correct
     When I close the Style Pane
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-  
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.8  Style Pane - Style Color Summary
@@ -285,8 +283,8 @@ Feature: Style Pane
   @style-pane @color-summary
   Scenario Outline: 1.8.8 - Style Pane - Style Color Summary (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -301,15 +299,15 @@ Feature: Style Pane
     Then the Style Pane Style Color Summary metrics should be correct
     When I close the Style Pane
 
-   
+
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
 
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.9  Style Pane - Style Summary
@@ -318,8 +316,8 @@ Feature: Style Pane
   @style-pane @style-summary
   Scenario Outline: 1.8.9 - Style Pane - Style Summary (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -334,15 +332,15 @@ Feature: Style Pane
     Then the Style Pane Style Summary metrics should be correct
     When I close the Style Pane
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.10  Style Pane - Other Attributes
@@ -351,8 +349,8 @@ Feature: Style Pane
   @style-pane @other-attributes
   Scenario Outline: 1.8.10 - Style Pane - Other Attributes (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -366,15 +364,15 @@ Feature: Style Pane
     Then the Style Pane Other Attributes section should be visible
     When I close the Style Pane
 
-   
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-   
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.8.11  Style Pane - Close Panel
@@ -383,8 +381,8 @@ Feature: Style Pane
   @style-pane @close-pane
   Scenario Outline: 1.8.11 - Style Pane - Close Panel (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -397,12 +395,12 @@ Feature: Style Pane
     When I close the Style Pane
     Then the Style Pane should be closed
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W30 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |

@@ -27,8 +27,8 @@ Feature: Category Recap
   @category-recap @category-summary
   Scenario Outline: 1.4.1 - Category Summary - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -80,15 +80,15 @@ Feature: Category Recap
     # 15 - Print
     When I click the Category Recap Print icon
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
+      | env    | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
+      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.4.2 / 1.4.7  Category Summary / Productivity - Configure
@@ -101,8 +101,8 @@ Feature: Category Recap
   @category-recap @configure
   Scenario Outline: <id> - <view> - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -120,17 +120,17 @@ Feature: Category Recap
     And I reset Category Recap Configure to default
     Then the Category Recap view should display data accurately
 
-    
-    Examples:
-      | id    | view             | env    | location | product     | startWeek | endWeek  | metric     |
-      | 1.4.2 | Category Summary | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
-      | 1.4.7 | Productivity     | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
 
-    
     Examples:
-      | id    | view             | env    | location               | product | startWeek | endWeek  | metric     |
-      | 1.4.2 | Category Summary | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | Unit Sales |
-      | 1.4.7 | Productivity     | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | Unit Sales |
+      | id    | view             | env    | startWeek | endWeek  | metric     |
+      | 1.4.2 | Category Summary | trd-qa | 2024-W26  | 2024-W26 | Unit Sales |
+      | 1.4.7 | Productivity     | trd-qa | 2024-W26  | 2024-W26 | Unit Sales |
+
+
+    Examples:
+      | id    | view             | env    | startWeek | endWeek  | metric     |
+      | 1.4.2 | Category Summary | bdn-qa | 2024-W30  | 2024-W30 | Unit Sales |
+      | 1.4.7 | Productivity     | bdn-qa | 2024-W30  | 2024-W30 | Unit Sales |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.4.3 / 1.4.5 / 1.4.8  Category Summary / Product Mix / Productivity - Data Refresh
@@ -140,8 +140,8 @@ Feature: Category Recap
   @category-recap @data-refresh
   Scenario Outline: <id> - <view> - Data Refresh (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -150,19 +150,19 @@ Feature: Category Recap
     And I select "Class" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
 
-    
-    Examples:
-      | id    | view             | env    | location | product     | startWeek | endWeek  |
-      | 1.4.3 | Category Summary | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
-      | 1.4.5 | Product Mix      | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
-      | 1.4.8 | Productivity     | trd-qa | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
 
-    
     Examples:
-      | id    | view             | env    | location               | product | startWeek | endWeek  |
-      | 1.4.3 | Category Summary | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
-      | 1.4.5 | Product Mix      | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
-      | 1.4.8 | Productivity     | bdn-qa | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
+      | id    | view             | env    | startWeek | endWeek  |
+      | 1.4.3 | Category Summary | trd-qa | 2024-W01  | 2024-W10 |
+      | 1.4.5 | Product Mix      | trd-qa | 2024-W01  | 2024-W10 |
+      | 1.4.8 | Productivity     | trd-qa | 2024-W01  | 2024-W10 |
+
+
+    Examples:
+      | id    | view             | env    | startWeek | endWeek  |
+      | 1.4.3 | Category Summary | bdn-qa | 2024-W26  | 2024-W30 |
+      | 1.4.5 | Product Mix      | bdn-qa | 2024-W26  | 2024-W30 |
+      | 1.4.8 | Productivity     | bdn-qa | 2024-W26  | 2024-W30 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.4.4  Product Mix - Basic Functionality
@@ -179,8 +179,8 @@ Feature: Category Recap
   @category-recap @product-mix
   Scenario Outline: 1.4.4 - Product Mix - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -210,15 +210,15 @@ Feature: Category Recap
     # 8 - Print
     When I click the Category Recap Print icon
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 |
+      | env    | startWeek | endWeek  | midStart | midEnd   |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | midStart | midEnd   |
+      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.4.6  Productivity - Basic Functionality
@@ -244,8 +244,8 @@ Feature: Category Recap
   @category-recap @productivity
   Scenario Outline: 1.4.6 - Productivity - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -303,12 +303,12 @@ Feature: Category Recap
     # 17 - Print
     When I click the Category Recap Print icon
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | # CCs       | Flow        | Denim   | Dresses; Skirts |
+      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
+      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | # CCs       | Flow        | Denim   | Dresses; Skirts |

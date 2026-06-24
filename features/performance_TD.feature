@@ -3,8 +3,8 @@ Feature: Performance
   @performance @pareto-summary
   Scenario Outline: 1.15.1 - Pareto Summary - Basic Functionality (<env>)
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -31,18 +31,18 @@ Feature: Performance
     When I click the Performance Print icon
 
     Examples:
-      | env    | location     | product   | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Menswear | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
+      | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
+      | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
   @performance @pareto-details
   Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality (<env>)
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -90,18 +90,18 @@ Feature: Performance
     When I click the Performance Print icon
 
     Examples:
-      | env    | location     | product   | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-      | bdn-qa | Direct and Marketplace | Menswear | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
+      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
+      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
 
   @performance @pareto-details @configure
   Scenario Outline: 1.15.3 - Pareto Details View - Configure (<env>)
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -117,9 +117,9 @@ Feature: Performance
     Then the Performance view should display data accurately
 
     Examples:
-      | env    | location     | product   | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Menswear | 2024-W30 | 2024-W30 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30 | 2024-W30 |
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W26 |

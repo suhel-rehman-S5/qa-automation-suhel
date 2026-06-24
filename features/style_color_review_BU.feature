@@ -17,8 +17,8 @@ Feature: Style Color Review
   @style-color-review @threshold
   Scenario Outline: 1.2.1 - Test for # of Items Threshold (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -27,13 +27,13 @@ Feature: Style Color Review
     Then the data threshold warning should be "<expected>"
 
     Examples:
-      | env    | location | product       | startWeek | endWeek  | expected    |
-      | trd-qa | Torrid   | 048. Wovens   | 2024-W26  | 2024-W30 | visible     |
-      | trd-qa | Torrid   | 123. Lovesick | 2024-W26  | 2024-W30 | not visible |
+      | env    | startWeek | endWeek  | expected    |
+      | trd-qa | 2024-W26  | 2024-W30 | visible     |
+      | trd-qa | 2024-W26  | 2024-W30 | not visible |
 
     Examples:
-      | env    | location               | product                  | startWeek | endWeek  | expected    |
-      | bdn-qa | Direct and Marketplace | Girls                    | 2024-W30  | 2024-W36 | visible     |
+      | env    | startWeek | endWeek  | expected    |
+      | bdn-qa | 2024-W30  | 2024-W36 | visible     |
   # ──────────────────────────────────────────────────────────────────────────────
   # 2.  Collection View - Basic Functionality
   #   2.1   Access the view. Review metrics for the selected Scope and Filters. Confirm information shown is accurate.
@@ -56,8 +56,8 @@ Feature: Style Color Review
   @style-color-review @collection-view
   Scenario Outline: 1.2.2 - Collection View - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -115,13 +115,13 @@ Feature: Style Color Review
     Then the print dialog should open
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W26 | New         |
 
     @
     Examples:
-      | env    | location               | product | startWeek | endWeek  | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | bdn-qa | 2024-W30  | 2024-W36 | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 3.  Data Refresh (Collection / Canvas / Summary / Grid View)
@@ -131,8 +131,8 @@ Feature: Style Color Review
   @style-color-review @data-refresh
   Scenario Outline: <id> - <view> - Data Refresh (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -143,18 +143,18 @@ Feature: Style Color Review
     Then the data should refresh with a spinner and check icon
 
     Examples:
-      | env    | id     | view             | location | product     | startWeek | endWeek  | group_by  |
-      | trd-qa | 1.2.3  | Collection View  | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | trd-qa | 1.2.5  | Canvas View      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | trd-qa | 1.2.8  | Summary View     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
-      | trd-qa | 1.2.11 | Grid View        | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+      | env    | id     | view             | startWeek | endWeek  | group_by  |
+      | trd-qa | 1.2.3  | Collection View  | 2024-W01  | 2024-W10 | Back Type |
+      | trd-qa | 1.2.5  | Canvas View      | 2024-W01  | 2024-W10 | Back Type |
+      | trd-qa | 1.2.8  | Summary View     | 2024-W01  | 2024-W10 | Back Type |
+      | trd-qa | 1.2.11 | Grid View        | 2024-W01  | 2024-W10 | Back Type |
 
     Examples:
-      | env    | id     | view             | location               | product | startWeek | endWeek  | group_by     |
-      | bdn-qa | 1.2.3  | Collection View  | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status |
-      | bdn-qa | 1.2.5  | Canvas View      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status |
-      | bdn-qa | 1.2.8  | Summary View     | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status |
-      | bdn-qa | 1.2.11 | Grid View        | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status |
+      | env    | id     | view             | startWeek | endWeek  | group_by     |
+      | bdn-qa | 1.2.3  | Collection View  | 2024-W30  | 2024-W36 | Price Status |
+      | bdn-qa | 1.2.5  | Canvas View      | 2024-W30  | 2024-W36 | Price Status |
+      | bdn-qa | 1.2.8  | Summary View     | 2024-W30  | 2024-W36 | Price Status |
+      | bdn-qa | 1.2.11 | Grid View        | 2024-W30  | 2024-W36 | Price Status |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 4.  Canvas View - Basic Functionality
@@ -178,8 +178,8 @@ Feature: Style Color Review
   @style-color-review @canvas-view
   Scenario Outline: 1.2.4 - Canvas View - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -236,12 +236,12 @@ Feature: Style Color Review
     Then the print dialog should open
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | group_by  | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
+      | env    | startWeek | endWeek  | group_by  | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W26 | Back Type | New         |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
+      | env    | startWeek | endWeek  | group_by     | flow_toggle |
+      | bdn-qa | 2024-W30  | 2024-W36 | Price Status | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 6.  Summary View - Basic Functionality
@@ -264,8 +264,8 @@ Feature: Style Color Review
   @style-color-review @summary-view
   Scenario Outline: 1.2.6 - Summary View - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -318,12 +318,12 @@ Feature: Style Color Review
     Then the print dialog should open
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | group_by  | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
+      | env    | startWeek | endWeek  | group_by  | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W26 | Back Type | New         |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
+      | env    | startWeek | endWeek  | group_by     | flow_toggle |
+      | bdn-qa | 2024-W30  | 2024-W36 | Price Status | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 7.  Summary View - Configure
@@ -337,8 +337,8 @@ Feature: Style Color Review
   @style-color-review @configure @summary-view
   Scenario Outline: 1.2.7 - Summary View - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -358,14 +358,14 @@ Feature: Style Color Review
     And I reset Configure to default
     Then the Style Color Review view should display data accurately
 
-    
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W26 |
+
+    Examples:
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 9.  Grid View - Basic Functionality (disabled — see comment below)
@@ -390,8 +390,8 @@ Feature: Style Color Review
   @style-color-review @configure @grid-view
   Scenario Outline: 1.2.10 - Grid View - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -427,12 +427,12 @@ Feature: Style Color Review
     Then the "SCR Test Favorite" favorite should still be selected
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W26 |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 12.  Flow Type - Basic Functionality
@@ -453,8 +453,8 @@ Feature: Style Color Review
   @style-color-review @flow-type
   Scenario Outline: 1.2.12 - Flow Type - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -502,12 +502,12 @@ Feature: Style Color Review
     Then the print dialog should open
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W26 | New         |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | bdn-qa | 2024-W30  | 2024-W36 | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 13.  Flow Type View - Configure
@@ -521,8 +521,8 @@ Feature: Style Color Review
   @style-color-review @configure @flow-type
   Scenario Outline: 1.2.13 - Flow Type - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -543,12 +543,12 @@ Feature: Style Color Review
     Then the Style Color Review view should display data accurately
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W26 |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 14.  Data Refresh (Flow Type / Top TY vs LY) - Flow Status Toggle
@@ -558,8 +558,8 @@ Feature: Style Color Review
   @style-color-review @data-refresh
   Scenario Outline: <id> - <view> - Flow Status Data Refresh (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "2025-W05" to "2025-W10"
     And I submit the form
@@ -570,14 +570,14 @@ Feature: Style Color Review
     Then the data should refresh with a spinner and check icon
 
     Examples:
-      | env    | id     | view         | location | product     | flow_toggle |
-      | trd-qa | 1.2.14 | Flow Type    | Torrid   | 048. Wovens | New         |
-      | trd-qa | 1.2.17 | Top TY vs LY | Torrid   | 048. Wovens | New         |
+      | env    | id     | view         | flow_toggle |
+      | trd-qa | 1.2.14 | Flow Type    | New         |
+      | trd-qa | 1.2.17 | Top TY vs LY | New         |
 
     Examples:
-      | env    | id     | view         | location               | product | flow_toggle |
-      | bdn-qa | 1.2.14 | Flow Type    | Direct and Marketplace | Girls   | Flow        |
-      | bdn-qa | 1.2.17 | Top TY vs LY | Direct and Marketplace | Girls   | Flow        |
+      | env    | id     | view         | flow_toggle |
+      | bdn-qa | 1.2.14 | Flow Type    | Flow        |
+      | bdn-qa | 1.2.17 | Top TY vs LY | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 15.  Top TY vs LY - Basic Functionality
@@ -598,8 +598,8 @@ Feature: Style Color Review
   @style-color-review @top-ty-vs-ly
   Scenario Outline: 1.2.15 - Top TY vs LY - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -647,12 +647,12 @@ Feature: Style Color Review
     Then the print dialog should open
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W26 | New         |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
+      | env    | startWeek | endWeek  | flow_toggle |
+      | bdn-qa | 2024-W30  | 2024-W36 | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 16.  Top TY vs LY View - Configure
@@ -666,8 +666,8 @@ Feature: Style Color Review
   @style-color-review @configure @top-ty-vs-ly
   Scenario Outline: 1.2.16 - Top TY vs LY - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -688,9 +688,9 @@ Feature: Style Color Review
     Then the Style Color Review view should display data accurately
 
     Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
+      | env    | startWeek | endWeek  |
+      | trd-qa | 2024-W26  | 2024-W26 |
 
     Examples:
-      | env    | location               | product | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
+      | env    | startWeek | endWeek  |
+      | bdn-qa | 2024-W30  | 2024-W36 |

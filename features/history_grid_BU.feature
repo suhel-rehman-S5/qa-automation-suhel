@@ -11,8 +11,8 @@ Feature: History Grid
   @history-grid @grid-view
   Scenario Outline: 1.7.1 - History Grid - Grid View - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -89,15 +89,15 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid | History Grid RP |
 
-     
     Examples:
-      | env    | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested View | List View |
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         |
+      | trd-qa | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid | History Grid RP |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   |
+      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested View | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.2  Grid View - Configure
@@ -106,8 +106,8 @@ Feature: History Grid
   @history-grid @grid-view @configure
   Scenario Outline: 1.7.2 - History Grid - Grid View - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -150,15 +150,15 @@ Feature: History Grid
     And I navigate to "<mainView>" in History Grid
     Then the "HG-Config-Test" favorite should still be selected
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | mainView     | altView         | configMetric |
-      | trd-qa | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid | History Grid RP | Sales        |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | mainView    | altView   | configMetric |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View | List View | Colour Group |
+      | env    | startWeek | endWeek  | mainView     | altView         | configMetric |
+      | trd-qa | 2024-W30  | 2024-W36 | History Grid | History Grid RP | Sales        |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | mainView    | altView   | configMetric |
+      | bdn-qa | 2024-W30  | 2024-W36 | Nested View | List View | Colour Group |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.3  Grid View - Data Refresh
@@ -167,8 +167,8 @@ Feature: History Grid
   @history-grid @grid-view @data-refresh
   Scenario Outline: 1.7.3 - History Grid - Grid View - Data Refresh (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -181,15 +181,15 @@ Feature: History Grid
     And I apply Configure changes
     Then the data should refresh with a spinner and check icon
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | mainView     |
-      | trd-qa | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | mainView    |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View |
+      | env    | startWeek | endWeek  | mainView     |
+      | trd-qa | 2024-W30  | 2024-W36 | History Grid |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | mainView    |
+      | bdn-qa | 2024-W30  | 2024-W36 | Nested View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.4  SKU View - Basic Functionality
@@ -202,8 +202,8 @@ Feature: History Grid
   @history-grid @sku-view
   Scenario Outline: 1.7.4 - History Grid - SKU View - Basic Functionality (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -259,15 +259,15 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView        |
-      | trd-qa | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid RP |
 
-   
     Examples:
-      | env    | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | List View |
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView        |
+      | trd-qa | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid RP |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView  |
+      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.5  SKU View - Configure
@@ -276,8 +276,8 @@ Feature: History Grid
   @history-grid @sku-view @configure
   Scenario Outline: 1.7.5 - History Grid - SKU View - Configure (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -295,15 +295,15 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | mainView        |
-      | trd-qa | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | mainView  |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View |
+      | env    | startWeek | endWeek  | mainView        |
+      | trd-qa | 2024-W30  | 2024-W36 | History Grid RP |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | mainView  |
+      | bdn-qa | 2024-W30  | 2024-W36 | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.6  SKU View - Data Refresh
@@ -312,8 +312,8 @@ Feature: History Grid
   @history-grid @sku-view @data-refresh
   Scenario Outline: 1.7.6 - History Grid - SKU View - Data Refresh (<env>)
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -324,14 +324,14 @@ Feature: History Grid
     When I click the "Launch" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    
-    Examples:
-      | env    | location | product       | startWeek | endWeek  | mainView        | flowStatus |
-      | trd-qa | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP | New        |
 
-    
     Examples:
-      | env    | location               | product | startWeek | endWeek  | mainView  | flowStatus |
-      | bdn-qa | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View | Launch     |
+      | env    | startWeek | endWeek  | mainView        | flowStatus |
+      | trd-qa | 2024-W30  | 2024-W36 | History Grid RP | New        |
+
+
+    Examples:
+      | env    | startWeek | endWeek  | mainView  | flowStatus |
+      | bdn-qa | 2024-W30  | 2024-W36 | List View | Launch     |
 
   # ──────────────────────────────────────────────────────────────────────────────

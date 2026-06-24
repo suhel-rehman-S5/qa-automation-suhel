@@ -19,12 +19,12 @@ When('I navigate to History Grid', async function () {
   await getPage(this).navigateToHistoryGrid();
 });
 
-When('I navigate to {string} in History Grid', async function (viewName) {
-  await getPage(this).navigateToView(viewName);
+When(/^I navigate to(?: "([^"]+)")? in History Grid$/, async function (viewName) {
+  await getPage(this).navigateToView(viewName ?? this.testData.historyGridMainView);
 });
 
-When('I navigate to {string} via Fast Nav in History Grid', async function (viewName) {
-  await getPage(this).navigateViaFastNav(viewName);
+When(/^I navigate to(?: "([^"]+)")? via Fast Nav in History Grid$/, async function (viewName) {
+  await getPage(this).navigateViaFastNav(viewName ?? this.testData.historyGridAltView);
 });
 
 // ── Grid ──────────────────────────────────────────────────────────────────────
@@ -45,8 +45,8 @@ When('I sort the History Grid metric column descending', async function () {
   await getPage(this).sortGridColumnDescending();
 });
 
-When('I right-click the History Grid and export as {string}', async function (format) {
-  await getPage(this).rightClickGridAndExport(format);
+When(/^I right-click the History Grid and export as(?: "([^"]+)")?$/, async function (format) {
+  await getPage(this).rightClickGridAndExport(format ?? this.testData.exportFormat);
 });
 
 When('I click a row in the History Grid', async function () {
