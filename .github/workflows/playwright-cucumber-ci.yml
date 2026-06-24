@@ -103,26 +103,14 @@ jobs:
 
       - name: Run Cucumber tests
         run: |
-          FEATURE_INPUT="${{ inputs.feature_file }}"
-          TAGS_INPUT="${{ inputs.tags }}"
-
-          # Normalize feature file: strip .feature extension if present, then re-append
-          if [ -n "$FEATURE_INPUT" ]; then
-            FEATURE_NAME="${FEATURE_INPUT%.feature}"
-            FEATURE_PATH="features/${FEATURE_NAME}.feature"
-          fi
-
-          if [ -n "$FEATURE_INPUT" ] && [ -n "$TAGS_INPUT" ]; then
-            npm run test-only -- "$FEATURE_PATH" --tags "@${TAGS_INPUT}"
-          elif [ -n "$FEATURE_INPUT" ]; then
-            npm run test-only -- "$FEATURE_PATH"
-          elif [ -n "$TAGS_INPUT" ]; then
-            npm run test-only -- --tags "@${TAGS_INPUT}"
+          if [ -n "${{ inputs.tags }}" ]; then
+            npm run test-only -- --tags "@${{ inputs.tags }}"
           else
             npm run test-only
           fi
         env:
           ENV_TIER: ${{ inputs.tier }}
+          FEATURE_FILE: ${{ inputs.feature_file }}
 
       - name: Generate HTML report
         if: always()
