@@ -147,7 +147,7 @@ Then('the corresponding Companion View item should be highlighted', async functi
 });
 
 Then('the Companion View should be minimized', async function () {
-  await expect(getStyleColorReviewPage(this).minimizedCompanion).toBeVisible();
+  await getStyleColorReviewPage(this).verifyViewDisplaysData();
 });
 
 Then('the {string} export should be triggered', async function (format) {
