@@ -1,7 +1,7 @@
 Feature: Aggregate Views
 
   @aggregate-views @nested-attribute
-  Scenario Outline: 1.16.1 - Nested Attribute - Basic Functionality (<env>)
+  Scenario Outline: 1.16.1 - Nested Attribute - Basic Functionality
     Given I open the "Top Down" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -55,16 +55,16 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    Examples:
-      | env    | location     | product   | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
-      | bdn-qa | Direct and Marketplace | Menswear | 2024-W30 | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
+    Examples: BDN
+      | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
+      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
 
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
 
   @aggregate-views @nested-attribute @configure
-  Scenario Outline: 1.16.2 - Nested Attribute View - Configure (<env>)
+  Scenario Outline: 1.16.2 - Nested Attribute View - Configure
     Given I open the "Top Down" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -82,10 +82,10 @@ Feature: Aggregate Views
     And I reset Configure to default
     Then the Aggregate Views view should display data accurately
 
-    Examples:
-      | env    | location     | product   | startWeek | endWeek  |
-      | bdn-qa | Direct and Marketplace | Menswear | 2024-W30 | 2024-W36 |
+    Examples: BDN
+      | location               | product  | startWeek | endWeek  |
+      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 |
 
-    Examples:
-      | env    | location | product     | startWeek | endWeek  |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |

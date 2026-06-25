@@ -48,7 +48,7 @@ Feature: Category Recap
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
@@ -79,8 +79,8 @@ Feature: Category Recap
 
     Examples: TRD
       | id    | view             | location | product     | startWeek | endWeek  | metric     |
-      | 1.4.2 | Category Summary | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Unit Sales |
-      | 1.4.7 | Productivity     | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Unit Sales |
+      | 1.4.2 | Category Summary | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
+      | 1.4.7 | Productivity     | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
 
     Examples: BDN
       | id    | view             | location               | product | startWeek | endWeek  | metric     |
@@ -107,9 +107,9 @@ Feature: Category Recap
     
     Examples: TRD
       | id    | view             | location | product     | startWeek | endWeek  |
-      | 1.4.3 | Category Summary | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
-      | 1.4.5 | Product Mix      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
-      | 1.4.8 | Productivity     | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
+      | 1.4.3 | Category Summary | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
+      | 1.4.5 | Product Mix      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
+      | 1.4.8 | Productivity     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
 
     Examples: BDN
       | id    | view             | location               | product | startWeek | endWeek  |
@@ -150,7 +150,7 @@ Feature: Category Recap
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   |
@@ -207,7 +207,7 @@ Feature: Category Recap
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |

@@ -58,7 +58,7 @@ Feature: Aggregate Views
     Then the print dialog should open
     Examples: TRD
     | location | product | searchTerm | nestedView |
-    | Torrid   | 01. Total Brand  | Denim      | Nested Attribute |
+    | Torrid   | 048. Wovens  | Denim      | Nested Attribute |
     Examples: BDN
     | location               | product | searchTerm | nestedView |
     | Direct and Marketplace | Girls   | Denim      | Nested Attribute |
@@ -117,7 +117,7 @@ Feature: Aggregate Views
     Then the "AV-Config-Test" favorite should still be selected
     Examples: TRD
       | location | product | nestedView |
-      | Torrid   | 01. Total Brand | Nested Attribute |
+      | Torrid   | 048. Wovens | Nested Attribute |
     Examples: BDN
       | location               | product | nestedView |
       | Direct and Marketplace | Girls   | Nested Attribute |
@@ -154,7 +154,7 @@ Feature: Aggregate Views
     Then the data should refresh with a spinner and check icon
     Examples: TRD
     | location | product     | nestedView |
-    | Torrid   | 01. Total Brand | Nested Attribute |
+    | Torrid   | 048. Wovens | Nested Attribute |
     Examples: BDN
     | location               | product | nestedView |
     | Direct and Marketplace | Girls   | Nested Attribute |
@@ -215,7 +215,7 @@ Feature: Aggregate Views
     Then the print dialog should open
     Examples: TRD
     | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | nestedView |
-    | Torrid   | 01. Total Brand   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Denim      | Nested Attribute |
+    | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Denim      | Nested Attribute |
     Examples: BDN
     | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | nestedView |
     | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested Attribute |
@@ -254,7 +254,7 @@ Feature: Aggregate Views
     Then the Aggregate Views view should display data accurately
     Examples: TRD
     | location | product     | startWeek | endWeek  | nestedView |
-    | Torrid   | 01. Total Brand | 2024-W30  | 2024-W36 | Nested Attribute |
+    | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | Nested Attribute |
     Examples: BDN
     | location               | product     | startWeek | endWeek  | nestedView |
     | Direct and Marketplace | Girls       | 2024-W30  | 2024-W36 | Nested Attribute |
@@ -288,7 +288,7 @@ Feature: Aggregate Views
     Then the data should refresh with a spinner and check icon
     Examples: TRD
     |location | product       | startWeek | endWeek  | nestedView |
-    | Torrid   | 01. Total Brand   | 2024-W30  | 2024-W36 | Nested Attribute |
+    | Torrid   | 048. Wovens   | 2024-W30  | 2024-W36 | Nested Attribute |
     Examples: BDN
     | location               | product | startWeek | endWeek  | nestedView |
     | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested Attribute |

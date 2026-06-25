@@ -18,7 +18,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product           | startWeek | endWeek  | expected    |
-      | Torrid   | 01. Total Brand   | 2024-W26  | 2024-W30 | visible     |
+      | Torrid   | 048. Wovens   | 2024-W26  | 2024-W30 | visible     |
       | Torrid   | 123. Lovesick     | 2024-W26  | 2024-W30 | not visible |
 
     Examples: BDN
@@ -77,9 +77,8 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
-    @
     Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Flow        |
@@ -103,10 +102,10 @@ Feature: Style Color Review
 
     Examples: TRD
       | id     | view             | location | product         | startWeek | endWeek  | group_by  |
-      | 1.2.3  | Collection View  | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
-      | 1.2.5  | Canvas View      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
-      | 1.2.8  | Summary View     | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
-      | 1.2.11 | Grid View        | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
+      | 1.2.3  | Collection View  | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+      | 1.2.5  | Canvas View      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+      | 1.2.8  | Summary View     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
+      | 1.2.11 | Grid View        | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
     Examples: BDN
       | id     | view             | location               | product | startWeek | endWeek  | group_by     |
@@ -166,7 +165,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  | group_by  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Back Type | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
@@ -220,7 +219,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  | group_by  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Back Type | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
@@ -251,19 +250,82 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # 9.  Grid View - Basic Functionality (disabled — see comment below)
+  # 9.  Grid View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
-  # DISABLED: fails at "When I select Back Type from the Group By dropdown" (9.16) —
-  # a stray overlay (data-qa-component="Overlay") intercepts the click. Root cause not
-  # yet isolated to a specific prior step. Revisit later.
+  @style-color-review @grid-view
+  Scenario Outline: 1.2.9 - Grid View - Basic Functionality
+    Given I open the "Bottom Up" module
+    And I select "<location>" as Location
+    And I select "<product>" as Product
+    And I open the Hindsighting period date picker
+    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I submit the form
+    When I navigate to Style Color Review
+    And I navigate to "Grid View" in Style Color Review
+    Then the Style Color Review view should display data accurately
+    When I click an item in the Companion View
+    Then the corresponding Grid row should be highlighted
+    When I click a row in the Grid
+    Then the corresponding Companion View item should be highlighted
+    When I use the Sort dropdown to sort by "Net Sales R"
+    Then the view should update successfully
+    When I click the Sort direction arrow
+    Then the view should update successfully
+    When I select "<group_by>" from the Group By dropdown
+    Then the data should refresh with a spinner and check icon
+    When I open the Hindsighting period date picker
+    And I select fiscal week "2024-W30" to "2024-W35"
+    And I submit the form
+    And I click the "<flow_toggle>" Flow Status Toggle
+    Then the data should refresh with a spinner and check icon
+    When I open Session Filters
+    Then the Session Filters popover should appear
+    When I submit the Session Filters
+    Then the data should refresh with a spinner and check icon
+    When I navigate to "Canvas View" via Fast Nav
+    Then the Style Color Review view should display data accurately
+    When I navigate to "Grid View" via Fast Nav
+    Then the Style Color Review view should display data accurately
+    When I remove all Session Filters
+    Then the data should refresh with a spinner and check icon
+    When I open the Hindsighting period date picker
+    And I select fiscal week "2024-W30" to "2024-W35"
+    And I submit the form
+    Then the Style Color Review view should display data accurately
+    When I search "Denim" in Local Search
+    Then the Style Color Review view should display data accurately
+    When I clear the Local Search
+    Then the Style Color Review view should display data accurately
+    When I search "Red; Blue" in Local Search
+    Then the Style Color Review view should display data accurately
+    When I minimize the Companion View
+    Then the Companion View should be minimized
+    When I expand the Companion View
+    Then the Style Color Review view should display data accurately
+    When I right-click the Grid body
+    And I export the Grid as "CSV"
+    Then the "CSV" export should be triggered
+    When I right-click the Grid body
+    And I export the Grid as "Excel"
+    Then the "Excel" export should be triggered
+    When I click the Print icon
+    Then the print dialog should open
+    
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | group_by  | flow_toggle |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
+
+    Examples: BDN
+      | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 10.  Grid View - Configure
@@ -302,7 +364,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -353,7 +415,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
@@ -384,7 +446,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -409,8 +471,8 @@ Feature: Style Color Review
 
     Examples: TRD
       | id     | view         | location | product         | flow_toggle |
-      | 1.2.14 | Flow Type    | Torrid   | 01. Total Brand | New         |
-      | 1.2.17 | Top TY vs LY | Torrid   | 01. Total Brand | New         |
+      | 1.2.14 | Flow Type    | Torrid   | 048. Wovens | New         |
+      | 1.2.17 | Top TY vs LY | Torrid   | 048. Wovens | New         |
 
     Examples: BDN
       | id     | view         | location               | product | flow_toggle |
@@ -462,7 +524,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
@@ -493,7 +555,7 @@ Feature: Style Color Review
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |

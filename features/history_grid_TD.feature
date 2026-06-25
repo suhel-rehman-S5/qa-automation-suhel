@@ -1,7 +1,7 @@
 Feature: History Grid
 
   @history-grid @grid-view
-  Scenario Outline: 1.17.1 - Nested View - Basic Functionality (<env>)
+  Scenario Outline: 1.17.1 - Nested View - Basic Functionality
     Given I open the "Top Down" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -66,16 +66,16 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    Examples:
-      | env    | location     | product   | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
-      | bdn-qa | Direct and Marketplace | Womenswear | 2024-W30 | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow      |
+    Examples: BDN
+      | location               | product    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
+      | Direct and Marketplace | Womenswear | 2024-W30  | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow        |
 
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
 
   @history-grid @grid-view @configure
-  Scenario Outline: 1.17.2 - Nested View - Configure (<env>)
+  Scenario Outline: 1.17.2 - Nested View - Configure
     Given I open the "Top Down" module
     And I select "<location>" as Location
     And I select "<product>" as Product
@@ -93,10 +93,10 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
 
-    Examples:
-      | env    | location     | product   | startWeek | endWeek  | mainView    |
-      | bdn-qa | Direct and Marketplace | Womenswear | 2024-W30 | 2024-W36 | Nested View |
+    Examples: BDN
+      | location               | product    | startWeek | endWeek  | mainView    |
+      | Direct and Marketplace | Womenswear | 2024-W30  | 2024-W36 | Nested View |
 
-    Examples:
-      | env    | location | product     | startWeek | endWeek  | mainView     |
-      | trd-qa | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | History Grid |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | mainView     |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | History Grid |

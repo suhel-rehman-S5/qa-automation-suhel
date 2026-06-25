@@ -51,7 +51,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
   
     
@@ -83,7 +83,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
    
     
@@ -120,7 +120,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
     
@@ -154,7 +154,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
     
@@ -186,7 +186,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
     Examples: BDN
@@ -218,7 +218,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -249,7 +249,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
   
     Examples: BDN
@@ -281,7 +281,7 @@ Feature: Style Pane
    
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -312,7 +312,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
     Examples: BDN
@@ -343,7 +343,7 @@ Feature: Style Pane
    
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
    
     Examples: BDN
@@ -373,7 +373,7 @@ Feature: Style Pane
     
     Examples: TRD
       | location | product     | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     
     Examples: BDN
@@ -438,7 +438,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -475,7 +475,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -516,7 +516,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -554,7 +554,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -592,7 +592,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -630,7 +630,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -668,7 +668,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -706,7 +706,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -744,7 +744,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -781,7 +781,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |
@@ -817,7 +817,7 @@ Feature: Style Pane
 
     Examples: TRD
       | location | product         | startWeek | endWeek  |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  |

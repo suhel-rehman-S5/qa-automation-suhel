@@ -35,7 +35,7 @@ Feature: Performance
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
     
     Examples: BDN
@@ -61,7 +61,7 @@ Feature: Performance
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | New         |
+      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
@@ -121,7 +121,7 @@ Feature: Performance
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
@@ -152,7 +152,7 @@ Feature: Performance
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | metric |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | metric |
@@ -178,7 +178,7 @@ Feature: Performance
     
     Examples: TRD
       | location | product     | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | New         |
+      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
 
     Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |

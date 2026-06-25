@@ -18,7 +18,7 @@ Feature: Style Review
 
     Examples: TRD
       | product        | expected    |
-      | 01. Total Brand    | visible     |
+      | 048. Wovens    | visible     |
       | 123. Lovesick  | not visible |
 
   # ──────────────────────────────────────────────────────────────────────────────
@@ -69,7 +69,7 @@ Feature: Style Review
     
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples: BDN
@@ -96,13 +96,13 @@ Feature: Style Review
     
     Examples: TRD
       | id     | view            | location | product     | startWeek | endWeek  | groupBy   |
-      | 1.3.3  | Collection View | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
+      | 1.3.3  | Collection View | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
-      | 1.3.5  | Canvas View     | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
+      | 1.3.5  | Canvas View     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
-      | 1.3.8  | Summary View    | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
+      | 1.3.8  | Summary View    | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
-      | 1.3.11 | Grid View       | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | Back Type |
+      | 1.3.11 | Grid View       | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | Back Type |
 
     
     Examples: BDN
@@ -163,7 +163,7 @@ Feature: Style Review
     
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples: BDN
@@ -215,7 +215,7 @@ Feature: Style Review
     
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | groupBy   | flow_toggle | search1 | search2   |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Back Type | New         | Denim   | Red; Blue |
 
     
     Examples: BDN
@@ -248,11 +248,11 @@ Feature: Style Review
     
     Examples: TRD
       | id     | view         | location | product     | startWeek | endWeek  | metric |
-      | 1.3.7  | Summary View | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  |
+      | 1.3.7  | Summary View | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
-      | 1.3.13 | Flow Type    | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  |
+      | 1.3.13 | Flow Type    | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
-      | 1.3.16 | Top TY vs LY | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  |
+      | 1.3.16 | Top TY vs LY | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
 
     
     Examples: BDN
@@ -317,7 +317,7 @@ Feature: Style Review
 
     Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | groupBy   | search1 | search2   |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | 2024-W30 | 2024-W35 | New         | Back Type | Denim   | Red; Blue |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | 2024-W30 | 2024-W35 | New         | Back Type | Denim   | Red; Blue |
 
     
     Examples: BDN
@@ -362,7 +362,7 @@ Feature: Style Review
     
     Examples: TRD
       | location | product     | startWeek | endWeek  | metric | configSearch | metric2   | favoriteName     |
-      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  | Sales        | R$ Sales  | SR Test Favorite |
 
     
     Examples: BDN
@@ -411,9 +411,9 @@ Feature: Style Review
     
     Examples: TRD
       | id     | view         | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle | search1 | search2   |
-      | 1.3.12 | Flow Type    | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
+      | 1.3.12 | Flow Type    | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
 
-       | 1.3.15 | Top TY vs LY | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
+       | 1.3.15 | Top TY vs LY | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Denim   | Red; Blue |
 
     
     Examples: BDN
@@ -442,9 +442,9 @@ Feature: Style Review
     
     Examples: TRD
       | id     | view         | location | product     | startWeek | endWeek  | toggle |
-      | 1.3.14 | Flow Type    | Torrid   | 01. Total Brand | 2025-W05  | 2025-W10 | New    |
+      | 1.3.14 | Flow Type    | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
 
-      | 1.3.17 | Top TY vs LY | Torrid   | 01. Total Brand | 2025-W05  | 2025-W10 | New    |
+      | 1.3.17 | Top TY vs LY | Torrid   | 048. Wovens | 2025-W05  | 2025-W10 | New    |
 
     
     Examples: BDN
