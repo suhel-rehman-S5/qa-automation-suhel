@@ -3,6 +3,11 @@ const { chromium } = require('playwright');
 const { performAuthentication, authFile } = require('../../tests/utils/authHelper');
 
 class CustomWorld extends World {
+  constructor(options) {
+    super(options);
+    this.testData = {};
+  }
+
   async init() {
     // Performs token injection login on first call; no-op on subsequent scenarios
     await performAuthentication();

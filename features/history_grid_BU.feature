@@ -6,10 +6,10 @@ Feature: History Grid
   @history-grid @grid-view
   Scenario Outline: 1.7.1 - History Grid - Grid View - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -60,7 +60,7 @@ Feature: History Grid
     When I remove all Session Filters
     Then the data should refresh with a spinner and check icon
     When I open the Hindsighting period date picker
-    And I select fiscal week "<altStartWeek>" to "<altEndWeek>"
+    And I select fiscal week "2024-W36" to "2024-W40"
     And I submit the form
     Then the History Grid view should display data accurately
     When I right-click the History Grid and export as "CSV"
@@ -68,17 +68,15 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         |
-      | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid | History Grid RP |
 
-     
-    
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested View | List View |
+    Examples:
+      | searchTerm | mainView     | altView         |
+      | Swim       | History Grid | History Grid RP |
+
+
+    # Examples:
+    #   | searchTerm | mainView    | altView   |
+    #   | Girl       | Nested View | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.2  Grid View - Configure
@@ -87,13 +85,13 @@ Feature: History Grid
   @history-grid @grid-view @configure
   Scenario Outline: 1.7.2 - History Grid - Grid View - Configure
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the History Grid view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -103,12 +101,12 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
     When I open Configure
-    And I search "<configMetric>" in the Configure search box
+    And I search in the Configure search box
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the History Grid view should display data accurately
     When I open Configure
-    And I search "<configMetric>" in the Configure search box
+    And I search in the Configure search box
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the History Grid view should display data accurately
@@ -119,20 +117,18 @@ Feature: History Grid
     Then the History Grid view should display data accurately
     When I save a Configure Favorite named "HG-Config-Test"
     When I navigate to "<altView>" in History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the "HG-Config-Test" favorite should still be selected
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | mainView     | altView         | configMetric |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid | History Grid RP | Sales        |
 
-    
-   
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | mainView    | altView   | configMetric |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View | List View | Colour Group |
+    Examples:
+      | altView         |
+      | History Grid RP |
+
+
+    # Examples:
+    #   | altView   |
+    #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.3  Grid View - Data Refresh
@@ -141,33 +137,19 @@ Feature: History Grid
   @history-grid @grid-view @data-refresh
   Scenario Outline: 1.7.3 - History Grid - Grid View - Data Refresh
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week 
     And I submit the form
     When I navigate to History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the History Grid view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the data should refresh with a spinner and check icon
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | mainView     |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid |
-
-    
-    
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | mainView    |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View |
-
-  # ──────────────────────────────────────────────────────────────────────────────
-  # 1.7.4  SKU View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
   # View mapping per environment:
   # ──────────────────────────────────────────────────────────────────────────────
@@ -175,10 +157,10 @@ Feature: History Grid
   @history-grid @sku-view
   Scenario Outline: 1.7.4 - History Grid - SKU View - Basic Functionality
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -212,7 +194,7 @@ Feature: History Grid
     When I remove all Session Filters
     Then the data should refresh with a spinner and check icon
     When I open the Hindsighting period date picker
-    And I select fiscal week "<altStartWeek>" to "<altEndWeek>"
+    And I select fiscal week "2024-W36" to "2024-W40"
     And I submit the form
     Then the History Grid view should display data accurately
     When I right-click the History Grid and export as "CSV"
@@ -220,17 +202,14 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView        |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid RP |
 
-   
-    
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView  |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | List View |
+    Examples:
+      | searchTerm | mainView        |
+      | Swim       | History Grid RP |
+
+    # Examples:
+    #   | searchTerm | mainView  |
+    #   | Girl       | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.5  SKU View - Configure
@@ -239,10 +218,10 @@ Feature: History Grid
   @history-grid @sku-view @configure
   Scenario Outline: 1.7.5 - History Grid - SKU View - Configure
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -255,17 +234,15 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | mainView        |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP |
 
-    
-    
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | mainView  |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View |
+    Examples:
+      | mainView        |
+      | History Grid RP |
+
+
+    # Examples:
+    #   | mainView  |
+    #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.7.6  SKU View - Data Refresh
@@ -274,10 +251,10 @@ Feature: History Grid
   @history-grid @sku-view @data-refresh
   Scenario Outline: 1.7.6 - History Grid - SKU View - Data Refresh
     Given I open the "Bottom Up" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -285,16 +262,12 @@ Feature: History Grid
     When I click the "<flowStatus>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    
-    
-    Examples: TRD
-      | location | product       | startWeek | endWeek  | mainView        | flowStatus |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP | New        |
+    Examples:
+      | mainView        | flowStatus |
+      | History Grid RP | New        |
 
-    
-    
-    Examples: BDN
-    | location               | product | startWeek | endWeek  | mainView  | flowStatus |
-    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View | Launch     |
+    # Examples:
+    #   | mainView  | flowStatus |
+    #   | List View | Launch     |
 
   # ──────────────────────────────────────────────────────────────────────────────

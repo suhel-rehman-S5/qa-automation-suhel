@@ -1,6 +1,7 @@
 const { Before, BeforeAll, After, AfterStep, setDefaultTimeout } = require('@cucumber/cucumber');
 const { CLIENT_ENV_MAP } = require('../../config/environments');
 const { globalSetup, fetchToken } = require('../../tests/utils/globalSetup');
+const { loadEnvData } = require('../../config/data/index');
 
 setDefaultTimeout(50000); // 50 seconds
 
@@ -72,6 +73,7 @@ Before(async function (scenario) {
   }
 
   console.log('----------------------------------------');
+  this.testData = { ...loadEnvData(clientCode || null) };
   await this.init();
 });
 

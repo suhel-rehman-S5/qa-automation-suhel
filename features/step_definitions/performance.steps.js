@@ -17,12 +17,12 @@ When('I navigate to Performance', async function () {
   await getPerformancePage(this).navigateToPerformance();
 });
 
-When('I navigate to {string} in Performance', async function (viewName) {
-  await getPerformancePage(this).navigateToView(viewName);
+When(/^I navigate to(?: "([^"]+)")? in Performance$/, async function (viewName) {
+  await getPerformancePage(this).navigateToView(viewName ?? this.testData.performanceView);
 });
 
-When('I navigate to {string} via Fast Nav in Performance', async function (viewName) {
-  await getPerformancePage(this).navigateViaFastNav(viewName);
+When(/^I navigate to(?: "([^"]+)")? via Fast Nav in Performance$/, async function (viewName) {
+  await getPerformancePage(this).navigateViaFastNav(viewName ?? this.testData.performanceView);
 });
 
 
@@ -36,8 +36,8 @@ When('I select a different portion of the hectogram', async function () {
 });
 
 
-When('I toggle the {string} legend item in the Pareto Details graph', async function (name) {
-  await getPerformancePage(this).toggleLegendItem(name);
+When(/^I toggle the(?: "([^"]+)")? legend item in the Pareto Details graph$/, async function (name) {
+  await getPerformancePage(this).toggleLegendItem(name ?? this.testData.legendItem);
 });
 
 When('I select a different thumbnail in Pareto Details', async function () {
@@ -72,8 +72,8 @@ When('I remove all Performance Session Filters', async function () {
 });
 
 
-When('I search {string} in Performance Local Search', async function (term) {
-  await getPerformancePage(this).searchInLocalSearch(term);
+When(/^I search(?: "([^"]+)")? in Performance Local Search$/, async function (term) {
+  await getPerformancePage(this).searchInLocalSearch(term ?? this.testData.searchTerm);
 });
 
 When('I clear the Performance Local Search', async function () {
@@ -90,8 +90,8 @@ When('I open Performance Configure', async function () {
   await getPerformancePage(this).openConfigure();
 });
 
-When('I toggle the visibility of {string} in Performance Configure', async function (metricName) {
-  await getPerformancePage(this).toggleMetricInConfigure(metricName);
+When(/^I toggle the visibility of(?: "([^"]+)")? in Performance Configure$/, async function (metricName) {
+  await getPerformancePage(this).toggleMetricInConfigure(metricName ?? this.testData.metric);
 });
 
 When('I apply Performance Configure changes', async function () {

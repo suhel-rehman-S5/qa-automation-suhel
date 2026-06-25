@@ -18,17 +18,17 @@ When('I navigate to Style Color Review', async function () {
   await getStyleColorReviewPage(this).navigateToStyleColorReview();
 });
 
-When('I navigate to {string} in Style Color Review', async function (viewName) {
-  await getStyleColorReviewPage(this).navigateToViewInStyleColorReview(viewName);
+When(/^I navigate to(?: "([^"]+)")? in Style Color Review$/, async function (viewName) {
+  await getStyleColorReviewPage(this).navigateToViewInStyleColorReview(viewName ?? this.testData.styleColorReviewView);
 });
 
-When('I navigate to {string} via Fast Nav', async function (viewName) {
-  await getStyleColorReviewPage(this).navigateViaFastNav(viewName);
+When(/^I navigate to(?: "([^"]+)")? via Fast Nav$/, async function (viewName) {
+  await getStyleColorReviewPage(this).navigateViaFastNav(viewName ?? this.testData.styleColorReviewView);
 });
 
 
-When('I use the Sort dropdown to sort by {string}', async function (metric) {
-  await getStyleColorReviewPage(this).sortByMetric(metric);
+When(/^I use the Sort dropdown to sort by(?: "([^"]+)")?$/, async function (metric) {
+  await getStyleColorReviewPage(this).sortByMetric(metric ?? this.testData.metric);
 });
 
 When('I click the Sort direction arrow', async function () {
@@ -53,8 +53,8 @@ When(/^I choose the (.+) in Session Filters$/, async function (filterName) {
 });
 
 
-When('I search {string} in Local Search', async function (term) {
-  await getStyleColorReviewPage(this).searchInLocalSearch(term);
+When(/^I search(?: "([^"]+)")? in Local Search$/, async function (term) {
+  await getStyleColorReviewPage(this).searchInLocalSearch(term ?? this.testData.searchTerm);
 });
 
 When('I clear the Local Search', async function () {
@@ -71,12 +71,12 @@ When('I open Configure', async function () {
   await getStyleColorReviewPage(this).openConfigure();
 });
 
-When('I toggle the visibility of {string} in Configure', async function (metricName) {
-  await getStyleColorReviewPage(this).toggleMetricInConfigure(metricName);
+When(/^I toggle the visibility of(?: "([^"]+)")? in Configure$/, async function (metricName) {
+  await getStyleColorReviewPage(this).toggleMetricInConfigure(metricName ?? this.testData.metric);
 });
 
-When('I search {string} in the Configure search box', async function (keyword) {
-  await getStyleColorReviewPage(this).searchInConfigureModal(keyword);
+When(/^I search(?: "([^"]+)")? in the Configure search box$/, async function (keyword) {
+  await getStyleColorReviewPage(this).searchInConfigureModal(keyword ?? this.testData.configSearch);
 });
 
 When('I apply Configure changes', async function () {
@@ -88,8 +88,8 @@ When('I reset Configure to default', async function () {
 });
 
 
-When('I save a Configure Favorite named {string}', async function (name) {
-  await getStyleColorReviewPage(this).saveFavorite(name);
+When(/^I save a Configure Favorite named(?: "([^"]+)")?$/, async function (name) {
+  await getStyleColorReviewPage(this).saveFavorite(name ?? this.testData.favoriteName);
 });
 
 
@@ -113,8 +113,8 @@ When('I right-click the Grid body', async function () {
   await getStyleColorReviewPage(this).rightClickGridBody();
 });
 
-When('I export the Grid as {string}', async function (format) {
-  await getStyleColorReviewPage(this).exportGridAs(format);
+When(/^I export the Grid as(?: "([^"]+)")?$/, async function (format) {
+  await getStyleColorReviewPage(this).exportGridAs(format ?? this.testData.exportFormat);
 });
 
 

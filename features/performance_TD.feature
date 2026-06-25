@@ -3,8 +3,8 @@ Feature: Performance
   @performance @pareto-summary
   Scenario Outline: 1.15.1 - Pareto Summary - Basic Functionality
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -30,10 +30,16 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
+    Examples:
+      | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
     Examples: BDN
       | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
+    Examples:
+      | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
     Examples: TRD
       | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
@@ -41,8 +47,8 @@ Feature: Performance
   @performance @pareto-details
   Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form
@@ -100,8 +106,8 @@ Feature: Performance
   @performance @pareto-details @configure
   Scenario Outline: 1.15.3 - Pareto Details View - Configure
     Given I open the "Top Down" module
-    And I select "<location>" as Location
-    And I select "<product>" as Product
+    And I select as Location
+    And I select as Product
     And I open the Hindsighting period date picker
     And I select fiscal week "<startWeek>" to "<endWeek>"
     And I submit the form

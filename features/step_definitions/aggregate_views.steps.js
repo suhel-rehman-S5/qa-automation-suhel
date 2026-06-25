@@ -18,12 +18,12 @@ When('I navigate to Aggregate Views', async function () {
   await getAggregateViewPage(this).navigateToAggregateViews();
 });
 
-When('I navigate to {string} in Aggregate Views', async function (viewName) {
-  await getAggregateViewPage(this).navigateToView(viewName);
+When(/^I navigate to(?: "([^"]+)")? in Aggregate Views$/, async function (viewName) {
+  await getAggregateViewPage(this).navigateToView(viewName ?? this.testData.aggregateView);
 });
 
-When('I navigate to {string} via Fast Nav in Aggregate Views', async function (viewName) {
-  await getAggregateViewPage(this).navigateViaFastNav(viewName);
+When(/^I navigate to(?: "([^"]+)")? via Fast Nav in Aggregate Views$/, async function (viewName) {
+  await getAggregateViewPage(this).navigateViaFastNav(viewName ?? this.testData.aggregateView);
 });
 
 When('I toggle the first available metric in Configure', async function () {
@@ -49,8 +49,8 @@ When('I click the metric column header again to reverse sort', async function ()
 });
 
 
-When('I right-click the grid and export as {string}', async function (format) {
-  await getAggregateViewPage(this).rightClickGridAndExport(format);
+When(/^I right-click the grid and export as(?: "([^"]+)")?$/, async function (format) {
+  await getAggregateViewPage(this).rightClickGridAndExport(format ?? this.testData.exportFormat);
 });
 
 

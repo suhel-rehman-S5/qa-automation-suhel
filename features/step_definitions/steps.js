@@ -13,19 +13,19 @@ function getScopePage(world) {
   return world.scopePage;
 }
 
-When('I open the {string} module', async function (moduleName) {
+When(/^I open the(?: "([^"]+)")? module$/, async function (moduleName) {
   const page = getScopePage(this);
-  await page.openModule(moduleName);
+  await page.openModule(moduleName ?? this.testData.module);
 });
 
-When('I select {string} as Product', async function (product) {
+When(/^I select(?: "([^"]+)")? as Product$/, async function (product) {
   const page = getScopePage(this);
-  await page.selectProduct(product);
+  await page.selectProduct(product ?? this.testData.product);
 });
 
-When('I select {string} as Location', async function (location) {
+When(/^I select(?: "([^"]+)")? as Location$/, async function (location) {
   const page = getScopePage(this);
-  await page.selectLocation(location);
+  await page.selectLocation(location ?? this.testData.location);
 });
 
 When('I open the Hindsighting period date picker', async function () {
@@ -33,9 +33,12 @@ When('I open the Hindsighting period date picker', async function () {
   await page.openDatePicker();
 });
 
-When('I select fiscal week {string} to {string}', async function (startweek, endweek) {
+When(/^I select fiscal week(?: "([^"]+)" to "([^"]+)")?$/, async function (start, end) {
   const page = getScopePage(this);
-  await page.selectFiscalWeek(startweek, endweek);
+  await page.selectFiscalWeek(
+    start ?? this.testData.fiscalWeekStart,
+    end   ?? this.testData.fiscalWeekEnd
+  );
 });
 
 When('I submit the form', async function () {

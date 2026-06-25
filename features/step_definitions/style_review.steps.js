@@ -22,12 +22,12 @@ When('I navigate to Collection View', async function () {
   await getStyleReviewPage(this).navigateToCollectionView();
 });
 
-When('I navigate to {string} in Style Review', async function (viewName) {
-  await getStyleReviewPage(this).navigateToView(viewName);
+When(/^I navigate to(?: "([^"]+)")? in Style Review$/, async function (viewName) {
+  await getStyleReviewPage(this).navigateToView(viewName ?? this.testData.styleReviewView);
 });
 
-When('I navigate to {string} via Fast Nav in Style Review', async function (viewName) {
-  await getStyleReviewPage(this).navigateViaFastNav(viewName);
+When(/^I navigate to(?: "([^"]+)")? via Fast Nav in Style Review$/, async function (viewName) {
+  await getStyleReviewPage(this).navigateViaFastNav(viewName ?? this.testData.styleReviewView);
 });
 
 
@@ -49,12 +49,12 @@ When('I click the Sort Direction arrow in Style Review', async function () {
 });
 
 
-When('I select {string} from the Group By dropdown', async function (value) {
-  await getStyleReviewPage(this).selectGroupByValue(value);
+When(/^I select(?: "([^"]+)")? from the Group By dropdown$/, async function (value) {
+  await getStyleReviewPage(this).selectGroupByValue(value ?? this.testData.groupBy);
 });
 
-When('I click the {string} Flow Status Toggle', async function (name) {
-  await getStyleReviewPage(this).clickFlowStatusToggle(name);
+When(/^I click the(?: "([^"]+)")? Flow Status Toggle$/, async function (name) {
+  await getStyleReviewPage(this).clickFlowStatusToggle(name ?? this.testData.flow_toggle);
 });
 
 Then('the data should refresh with a spinner and check icon', async function () {
@@ -80,8 +80,8 @@ When('I remove all Style Review Session Filters', async function () {
 });
 
 
-When('I search {string} in Style Review Local Search', async function (term) {
-  await getStyleReviewPage(this).searchInLocalSearch(term);
+When(/^I search(?: "([^"]+)")? in Style Review Local Search$/, async function (term) {
+  await getStyleReviewPage(this).searchInLocalSearch(term ?? this.testData.searchTerm);
 });
 
 When('I clear the Style Review Local Search', async function () {
@@ -98,8 +98,8 @@ When('I open Style Review Configure', async function () {
   await getStyleReviewPage(this).openConfigure();
 });
 
-When('I toggle the visibility of {string} in Style Review Configure', async function (metricName) {
-  await getStyleReviewPage(this).toggleMetricInConfigure(metricName);
+When(/^I toggle the visibility of(?: "([^"]+)")? in Style Review Configure$/, async function (metricName) {
+  await getStyleReviewPage(this).toggleMetricInConfigure(metricName ?? this.testData.metric);
 });
 
 When('I apply Style Review Configure changes', async function () {
@@ -110,13 +110,13 @@ When('I reset Style Review Configure to default', async function () {
   await getStyleReviewPage(this).resetConfigureToDefault();
 });
 
-When('I search {string} in the Style Review Configure search box', async function (keyword) {
-  await getStyleReviewPage(this).searchInConfigureModal(keyword);
+When(/^I search(?: "([^"]+)")? in the Style Review Configure search box$/, async function (keyword) {
+  await getStyleReviewPage(this).searchInConfigureModal(keyword ?? this.testData.configSearch);
 });
 
 
-When('I save a Style Review Configure Favorite named {string}', async function (name) {
-  await getStyleReviewPage(this).saveFavorite(name);
+When(/^I save a Style Review Configure Favorite named(?: "([^"]+)")?$/, async function (name) {
+  await getStyleReviewPage(this).saveFavorite(name ?? this.testData.favoriteName);
 });
 
 Then('the Style Review {string} favorite should still be selected', async function (name) {
@@ -175,8 +175,8 @@ When('I right-click the Style Review Grid body', async function () {
   await getStyleReviewPage(this).rightClickGridBody();
 });
 
-When('I export the Style Review Grid as {string}', async function (format) {
-  await getStyleReviewPage(this).exportGridAs(format);
+When(/^I export the Style Review Grid as(?: "([^"]+)")?$/, async function (format) {
+  await getStyleReviewPage(this).exportGridAs(format ?? this.testData.exportFormat);
 });
 
 Then('the Style Review {string} export should be triggered', async function (format) {
