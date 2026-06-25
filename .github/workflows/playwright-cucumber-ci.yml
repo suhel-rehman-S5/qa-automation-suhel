@@ -123,6 +123,7 @@ jobs:
           fi
         env:
           ENV_TIER: ${{ inputs.tier }}
+          FEATURE_FILE: ${{ inputs.feature_file }}
 
       - name: Generate HTML report
         if: always()

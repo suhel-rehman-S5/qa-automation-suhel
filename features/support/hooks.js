@@ -64,7 +64,11 @@ Before(async function (scenario) {
 
     await initToken(clientCode);
   } else {
-    console.log('  [env] No client tag found — BASE_URL unchanged');
+    if (!process.env.BASE_URL) {
+      console.log('  [env] No client tag found — BASE_URL unchanged');
+    }else {
+      console.log(`Using existing BASE_URL: ${process.env.BASE_URL}`);
+    }
   }
 
   console.log('----------------------------------------');
