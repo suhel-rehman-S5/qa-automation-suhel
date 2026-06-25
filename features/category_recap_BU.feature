@@ -84,7 +84,7 @@ Feature: Category Recap
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to Category Recap
     And I navigate to "<view>" in Category Recap
@@ -138,7 +138,7 @@ Feature: Category Recap
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to Category Recap
     And I navigate to "Productivity" in Category Recap
