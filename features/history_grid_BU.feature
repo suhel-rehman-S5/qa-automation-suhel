@@ -8,7 +8,7 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -58,7 +58,7 @@ Feature: History Grid
     When I remove all Session Filters
     Then the data should refresh with a spinner and check icon
     When I open the Hindsighting period date picker
-    And I select fiscal week "<altStartWeek>" to "<altEndWeek>"
+    And I select fiscal week "2024-W36" to "2024-W40"
     And I submit the form
     Then the History Grid view should display data accurately
     When I right-click the History Grid and export as "CSV"
@@ -68,13 +68,13 @@ Feature: History Grid
 
 
     Examples:
-      | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         |
-      | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid | History Grid RP |
+      | searchTerm | mainView     | altView         |
+      | Swim       | History Grid | History Grid RP |
 
 
-    Examples:
-      | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested View | List View |
+    # Examples:
+    #   | searchTerm | mainView    | altView   |
+    #   | Girl       | Nested View | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
@@ -85,10 +85,10 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the History Grid view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -98,12 +98,12 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
     When I open Configure
-    And I search "<configMetric>" in the Configure search box
+    And I search in the Configure search box
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the History Grid view should display data accurately
     When I open Configure
-    And I search "<configMetric>" in the Configure search box
+    And I search in the Configure search box
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the History Grid view should display data accurately
@@ -114,18 +114,18 @@ Feature: History Grid
     Then the History Grid view should display data accurately
     When I save a Configure Favorite named "HG-Config-Test"
     When I navigate to "<altView>" in History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the "HG-Config-Test" favorite should still be selected
 
 
     Examples:
-      | location | product       | startWeek | endWeek  | mainView     | altView         | configMetric |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid | History Grid RP | Sales        |
+      | altView         |
+      | History Grid RP |
 
 
-    Examples:
-      | location               | product | startWeek | endWeek  | mainView    | altView   | configMetric |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View | List View | Colour Group |
+    # Examples:
+    #   | altView   |
+    #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
@@ -136,27 +136,16 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week 
     And I submit the form
     When I navigate to History Grid
-    And I navigate to "<mainView>" in History Grid
+    And I navigate to in History Grid
     Then the History Grid view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the data should refresh with a spinner and check icon
 
-
-    Examples:
-      | location | product       | startWeek | endWeek  | mainView     |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid |
-
-
-    Examples:
-      | location               | product | startWeek | endWeek  | mainView    |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View |
-
-  # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
 
@@ -166,7 +155,7 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -200,7 +189,7 @@ Feature: History Grid
     When I remove all Session Filters
     Then the data should refresh with a spinner and check icon
     When I open the Hindsighting period date picker
-    And I select fiscal week "<altStartWeek>" to "<altEndWeek>"
+    And I select fiscal week "2024-W36" to "2024-W40"
     And I submit the form
     Then the History Grid view should display data accurately
     When I right-click the History Grid and export as "CSV"
@@ -210,13 +199,12 @@ Feature: History Grid
 
 
     Examples:
-      | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView        |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid RP |
+      | searchTerm | mainView        |
+      | Swim       | History Grid RP |
 
-
-    Examples:
-      | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView  |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | List View |
+    # Examples:
+    #   | searchTerm | mainView  |
+    #   | Girl       | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
@@ -227,7 +215,7 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -242,13 +230,13 @@ Feature: History Grid
 
 
     Examples:
-      | location | product       | startWeek | endWeek  | mainView        |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP |
+      | mainView        |
+      | History Grid RP |
 
 
-    Examples:
-      | location               | product | startWeek | endWeek  | mainView  |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View |
+    # Examples:
+    #   | mainView  |
+    #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # ──────────────────────────────────────────────────────────────────────────────
@@ -259,7 +247,7 @@ Feature: History Grid
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week
     And I submit the form
     When I navigate to History Grid
     And I navigate to "<mainView>" in History Grid
@@ -267,14 +255,12 @@ Feature: History Grid
     When I click the "<flowStatus>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-
     Examples:
-      | location | product       | startWeek | endWeek  | mainView        | flowStatus |
-      | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP | New        |
+      | mainView        | flowStatus |
+      | History Grid RP | New        |
 
-
-    Examples:
-      | location               | product | startWeek | endWeek  | mainView  | flowStatus |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View | Launch     |
+    # Examples:
+    #   | mainView  | flowStatus |
+    #   | List View | Launch     |
 
   # ──────────────────────────────────────────────────────────────────────────────

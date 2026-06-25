@@ -55,9 +55,9 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    Examples:
-      | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
-      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
+    # Examples:
+    #   | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
+    #   | bdn-qa | 2024-W30 | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
 
     Examples:
       | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |

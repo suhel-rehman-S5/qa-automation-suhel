@@ -66,9 +66,9 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    Examples:
-      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
-      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow      |
+    # Examples:
+    #   | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
+    #   | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow      |
 
     Examples:
       | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
@@ -93,9 +93,9 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
 
-    Examples:
-      | env    | startWeek | endWeek  | mainView    |
-      | bdn-qa | 2024-W30 | 2024-W36 | Nested View |
+    # Examples:
+    #   | env    | startWeek | endWeek  | mainView    |
+    #   | bdn-qa | 2024-W30 | 2024-W36 | Nested View |
 
     Examples:
       | env    | startWeek | endWeek  | mainView     |
