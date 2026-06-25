@@ -1,7 +1,7 @@
 Feature: Aggregate Views
 
   @aggregate-views @nested-attribute
-  Scenario Outline: 1.16.1 - Nested Attribute - Basic Functionality (<env>)
+  Scenario Outline: 1.16.1 - Nested Attribute - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product
@@ -64,7 +64,7 @@ Feature: Aggregate Views
       | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
 
   @aggregate-views @nested-attribute @configure
-  Scenario Outline: 1.16.2 - Nested Attribute View - Configure (<env>)
+  Scenario Outline: 1.16.2 - Nested Attribute View - Configure
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product

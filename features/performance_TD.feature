@@ -1,7 +1,7 @@
 Feature: Performance
 
   @performance @pareto-summary
-  Scenario Outline: 1.15.1 - Pareto Summary - Basic Functionality (<env>)
+  Scenario Outline: 1.15.1 - Pareto Summary - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product
@@ -33,13 +33,19 @@ Feature: Performance
     Examples:
       | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
+    Examples: BDN
+      | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
     Examples:
       | env    | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
   @performance @pareto-details
-  Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality (<env>)
+  Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product
@@ -89,16 +95,16 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
-    Examples:
-      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-      | bdn-qa | 2024-W30 | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
+    Examples: BDN
+      | location               | product  | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
 
-    Examples:
-      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
 
   @performance @pareto-details @configure
-  Scenario Outline: 1.15.3 - Pareto Details View - Configure (<env>)
+  Scenario Outline: 1.15.3 - Pareto Details View - Configure
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product
@@ -116,10 +122,10 @@ Feature: Performance
     And I reset Performance Configure to default
     Then the Performance view should display data accurately
 
-    Examples:
-      | env    | startWeek | endWeek  |
-      | bdn-qa | 2024-W30 | 2024-W30 |
+    Examples: BDN
+      | location               | product  | startWeek | endWeek  |
+      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
 
-    Examples:
-      | env    | startWeek | endWeek  |
-      | trd-qa | 2024-W26  | 2024-W26 |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |

@@ -1,7 +1,7 @@
 Feature: History Grid
 
   @history-grid @grid-view
-  Scenario Outline: 1.17.1 - Nested View - Basic Functionality (<env>)
+  Scenario Outline: 1.17.1 - Nested View - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product
@@ -75,7 +75,7 @@ Feature: History Grid
       | trd-qa | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
 
   @history-grid @grid-view @configure
-  Scenario Outline: 1.17.2 - Nested View - Configure (<env>)
+  Scenario Outline: 1.17.2 - Nested View - Configure
     Given I open the "Top Down" module
     And I select as Location
     And I select as Product

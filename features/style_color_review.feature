@@ -6,6 +6,7 @@ Feature: Style Color Review
 
   @style-color-review @threshold
   Scenario Outline: 1.2.1 - Test for # of Items Threshold
+  Scenario Outline: 1.2.1 - Test for # of Items Threshold
     Given I open the "Bottom Up" module
     And I select as Location
     And I select as Product
@@ -75,6 +76,7 @@ Feature: Style Color Review
 
   @style-color-review @data-refresh
   Scenario Outline: <id> - <view> - Data Refresh
+  Scenario Outline: <id> - <view> - Data Refresh
     Given I open the "Bottom Up" module
     And I select as Location
     And I select as Product
@@ -98,6 +100,7 @@ Feature: Style Color Review
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-color-review @canvas-view
+  Scenario Outline: 1.2.4 - Canvas View - Basic Functionality
   Scenario Outline: 1.2.4 - Canvas View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select as Location
@@ -212,12 +215,75 @@ Feature: Style Color Review
     Then the Style Color Review view should display data accurately
 
   # ──────────────────────────────────────────────────────────────────────────────
-  # 9.  Grid View - Basic Functionality (disabled — see comment below)
+  # 9.  Grid View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
-  # DISABLED: fails at "When I select Back Type from the Group By dropdown" (9.16) —
-  # a stray overlay (data-qa-component="Overlay") intercepts the click. Root cause not
-  # yet isolated to a specific prior step. Revisit later.
+  @style-color-review @grid-view
+  Scenario Outline: 1.2.9 - Grid View - Basic Functionality
+    Given I open the "Bottom Up" module
+    And I select "<location>" as Location
+    And I select "<product>" as Product
+    And I open the Hindsighting period date picker
+    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I submit the form
+    When I navigate to Style Color Review
+    And I navigate to "Grid View" in Style Color Review
+    Then the Style Color Review view should display data accurately
+    When I click an item in the Companion View
+    Then the corresponding Grid row should be highlighted
+    When I click a row in the Grid
+    Then the corresponding Companion View item should be highlighted
+    When I use the Sort dropdown to sort by "Net Sales R"
+    Then the view should update successfully
+    When I click the Sort direction arrow
+    Then the view should update successfully
+    When I select "<group_by>" from the Group By dropdown
+    Then the data should refresh with a spinner and check icon
+    When I open the Hindsighting period date picker
+    And I select fiscal week "2024-W30" to "2024-W35"
+    And I submit the form
+    And I click the "<flow_toggle>" Flow Status Toggle
+    Then the data should refresh with a spinner and check icon
+    When I open Session Filters
+    Then the Session Filters popover should appear
+    When I submit the Session Filters
+    Then the data should refresh with a spinner and check icon
+    When I navigate to "Canvas View" via Fast Nav
+    Then the Style Color Review view should display data accurately
+    When I navigate to "Grid View" via Fast Nav
+    Then the Style Color Review view should display data accurately
+    When I remove all Session Filters
+    Then the data should refresh with a spinner and check icon
+    When I open the Hindsighting period date picker
+    And I select fiscal week "2024-W30" to "2024-W35"
+    And I submit the form
+    Then the Style Color Review view should display data accurately
+    When I search "Denim" in Local Search
+    Then the Style Color Review view should display data accurately
+    When I clear the Local Search
+    Then the Style Color Review view should display data accurately
+    When I search "Red; Blue" in Local Search
+    Then the Style Color Review view should display data accurately
+    When I minimize the Companion View
+    Then the Companion View should be minimized
+    When I expand the Companion View
+    Then the Style Color Review view should display data accurately
+    When I right-click the Grid body
+    And I export the Grid as "CSV"
+    Then the "CSV" export should be triggered
+    When I right-click the Grid body
+    And I export the Grid as "Excel"
+    Then the "Excel" export should be triggered
+    When I click the Print icon
+    Then the print dialog should open
+    
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | group_by  | flow_toggle |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Back Type | New         |
+
+    Examples: BDN
+      | location               | product | startWeek | endWeek  | group_by     | flow_toggle |
+      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Price Status | Flow        |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 10.  Grid View - Configure
@@ -327,6 +393,7 @@ Feature: Style Color Review
 
   @style-color-review @data-refresh
   Scenario Outline: <id> - <view> - Flow Status Data Refresh
+  Scenario Outline: <id> - <view> - Flow Status Data Refresh
     Given I open the "Bottom Up" module
     And I select as Location
     And I select as Product
@@ -391,6 +458,7 @@ Feature: Style Color Review
   # ──────────────────────────────────────────────────────────────────────────────
 
   @style-color-review @configure @top-ty-vs-ly
+  Scenario Outline: 1.2.16 - Top TY vs LY - Configure
   Scenario Outline: 1.2.16 - Top TY vs LY - Configure
     Given I open the "Bottom Up" module
     And I select as Location

@@ -1,6 +1,7 @@
 Feature: History Grid
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.1  Grid View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
   @history-grid @grid-view
   Scenario Outline: 1.7.1 - History Grid - Grid View - Basic Functionality
@@ -50,6 +51,7 @@ Feature: History Grid
     Then the History Grid view should display data accurately
     When I clear the Local Search
     Then the History Grid view should display data accurately
+    # 16-18 - Session Filters: open, choose a filter, submit and remove
     When I open Session Filters
     Then the Session Filters popover should appear
     When I choose the Price Status in Session Filters
@@ -77,6 +79,7 @@ Feature: History Grid
     #   | Girl       | Nested View | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.2  Grid View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @grid-view @configure
@@ -128,6 +131,7 @@ Feature: History Grid
     #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.3  Grid View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @grid-view @data-refresh
@@ -147,6 +151,7 @@ Feature: History Grid
     Then the data should refresh with a spinner and check icon
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # View mapping per environment:
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view
@@ -207,6 +212,7 @@ Feature: History Grid
     #   | Girl       | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.5  SKU View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view @configure
@@ -239,6 +245,7 @@ Feature: History Grid
     #   | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.6  SKU View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view @data-refresh

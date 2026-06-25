@@ -10,10 +10,10 @@ Feature: Aggregate Views
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "2024-W30" to "2024-W36"
+    And I select fiscal week "2025-W20" to "2025-W23"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     Then the Details Grid should display data
     When I right-click the grid and export as "CSV"
@@ -70,7 +70,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -114,7 +114,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W26" to "2024-W30"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -134,7 +134,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     Then the Details Grid should display data
@@ -180,7 +180,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     When I open Configure
@@ -204,7 +204,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "Nested Attribute" in Aggregate Views
+    And I navigate to "<nestedView>" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     When I click the Flow Status Toggle

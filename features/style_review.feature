@@ -16,7 +16,7 @@ Feature: Style Review
     And I navigate to Collection View
     Then the data threshold warning should be "<expected>"
 
-    Examples:
+    Examples: TRD
       | product        | expected    |
       | 048. Wovens    | visible     |
       | 123. Lovesick  | not visible |
