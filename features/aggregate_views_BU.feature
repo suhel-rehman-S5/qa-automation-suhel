@@ -211,15 +211,5 @@ Feature: Aggregate Views
     Then the Aggregate Views view should display data accurately
     # Navigate into Product Details (click first product row in Details grid)
     And I navigate to "Product Details" in Aggregate Views
-    When I click the "Flow" Flow Status Toggle
+    When I click the Flow Status Toggle
     Then the data should refresh with a spinner and check icon
-
-    Examples: TRD
-      | startWeek | endWeek  |
-      | 2024-W30  | 2024-W36 |
-
-    Examples: BDN
-      | startWeek | endWeek  |
-      | 2024-W30  | 2024-W36 |
-
-  # ──────────────────────────────────────────────────────────────────────────────

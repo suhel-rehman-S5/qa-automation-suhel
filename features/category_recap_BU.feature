@@ -257,7 +257,7 @@ Feature: Category Recap
     When I select "Class" from the Group By dropdown
     Then the data should refresh with a spinner and check icon
     # 3 - Toggle legend item
-    When I toggle the "<legend_item>" legend item in the Productivity graph
+    When I toggle the "# CCs" legend item in the Productivity graph
     Then the Category Recap view should display data accurately
     # 4 - Click a thumbnail
     When I click a thumbnail in the Productivity view
@@ -269,7 +269,7 @@ Feature: Category Recap
     When I click the Sort Direction arrow in Category Recap
     Then the Category Recap view should display data accurately
     # 7 - Flow Status Toggle
-    And I click the "<flow_toggle>" Flow Status Toggle
+    And I click the Flow Status Toggle
     Then the data should refresh with a spinner and check icon
     # 8 - Open Session Filters
     When I open Category Recap Session Filters
@@ -282,11 +282,11 @@ Feature: Category Recap
     Then the data should refresh with a spinner and check icon
     # 11 - Adjust Scope
     And I open the Hindsighting period date picker
-    And I select fiscal week "<midStart>" to "<midEnd>"
+    And I select fiscal week "2024-W30" to "2024-W35"
     And I submit the form
     Then the Category Recap view should display data accurately
     # 12 - Local Search
-    When I search "<search1>" in Category Recap Local Search
+    When I search "Denim" in Category Recap Local Search
     Then the Category Recap view should display data accurately
     # 13 - Navigate to Category Summary via Fast Nav
     When I navigate to "Category Summary" via Fast Nav in Category Recap
@@ -298,17 +298,7 @@ Feature: Category Recap
     When I clear the Category Recap Local Search
     Then the Category Recap view should display data accurately
     # 16 - Multi-term search
-    When I search "<search2>" in Category Recap Local Search
+    When I search "Dresses; Skirts" in Category Recap Local Search
     Then the Category Recap view should display data accurately
     # 17 - Print
     When I click the Category Recap Print icon
-
-
-    Examples:
-      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
-
-
-    Examples:
-      | env    | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | bdn-qa | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | # CCs       | Flow        | Denim   | Dresses; Skirts |

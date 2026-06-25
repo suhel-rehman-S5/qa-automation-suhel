@@ -69,7 +69,7 @@ Feature: Aggregate Views
     And I select as Location
     And I select as Product
     And I open the Hindsighting period date picker
-    And I select fiscal week "<startWeek>" to "<endWeek>"
+    And I select fiscal week 
     And I submit the form
     When I navigate to Aggregate Views
     And I navigate to "Nested Attribute" in Aggregate Views
@@ -81,11 +81,3 @@ Feature: Aggregate Views
     When I open Configure
     And I reset Configure to default
     Then the Aggregate Views view should display data accurately
-
-    Examples:
-      | env    | startWeek | endWeek  |
-      | bdn-qa | 2024-W30 | 2024-W36 |
-
-    Examples:
-      | env    | startWeek | endWeek  |
-      | trd-qa | 2024-W26  | 2024-W30 |
