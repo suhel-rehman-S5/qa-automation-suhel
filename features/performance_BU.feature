@@ -33,12 +33,12 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
@@ -59,11 +59,11 @@ Feature: Performance
     And I click the "<flow_toggle>" Flow Status Toggle
     Then the data should refresh with a spinner and check icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
+      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | New         |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
       | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Flow        |
 
@@ -119,11 +119,11 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | search1 | search2         |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Denim   | Dresses; Skirts |
 
@@ -150,11 +150,11 @@ Feature: Performance
     And I reset Performance Configure to default
     Then the Performance view should display data accurately
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | metric |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | FGM %  |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | FGM %  |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | metric |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | FGM %  |
 
@@ -176,10 +176,10 @@ Feature: Performance
     Then the data should refresh with a spinner and check icon
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | flow_toggle |
-      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 | New         |
+      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 | New         |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | flow_toggle |
       | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 | Flow        |

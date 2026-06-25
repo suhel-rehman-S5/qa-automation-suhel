@@ -49,13 +49,13 @@ Feature: Style Pane
 
     
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
   
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -81,13 +81,13 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
    
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -118,13 +118,13 @@ Feature: Style Pane
 
     
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
     
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -152,13 +152,13 @@ Feature: Style Pane
 
     
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
     
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -184,12 +184,12 @@ Feature: Style Pane
     Then the Style Pane Lifecycle Parameters fields should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -216,11 +216,11 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -247,12 +247,12 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
   
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -279,11 +279,11 @@ Feature: Style Pane
     When I close the Style Pane
 
    
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -310,12 +310,12 @@ Feature: Style Pane
     When I close the Style Pane
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -341,12 +341,12 @@ Feature: Style Pane
     When I close the Style Pane
 
    
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
    
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -371,12 +371,12 @@ Feature: Style Pane
     Then the Style Pane should be closed
 
     
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
     
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 |
 
@@ -432,19 +432,19 @@ Feature: Style Pane
     Then the Style Pane fields should be read only
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -469,19 +469,19 @@ Feature: Style Pane
     Then the Style Pane Style section should be visible
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -510,19 +510,19 @@ Feature: Style Pane
     Then the Style Pane image field should be read only
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -548,19 +548,19 @@ Feature: Style Pane
     Then the Style Pane Price and Cost fields should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -586,19 +586,19 @@ Feature: Style Pane
     Then the Style Pane Lifecycle Parameters fields should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -624,19 +624,19 @@ Feature: Style Pane
     Then the Style Pane Store Ranging Parameters fields should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -662,19 +662,19 @@ Feature: Style Pane
     Then the Style Pane Planning Parameters fields should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -700,19 +700,19 @@ Feature: Style Pane
     Then the Style Pane Style Color Summary metrics should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -738,19 +738,19 @@ Feature: Style Pane
     Then the Style Pane Style Summary metrics should be correct
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -775,19 +775,19 @@ Feature: Style Pane
     Then the Style Pane Other Attributes section should be visible
     When I close the Style Pane
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |
 
@@ -811,18 +811,18 @@ Feature: Style Pane
     When I close the Style Pane
     Then the Style Pane should be closed
 
-    Examples:
+    Examples: Belk
       | location | product     | startWeek | endWeek  |
       | Belk     | GP-10 ALL COATS | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: TRD
       | location | product         | startWeek | endWeek  |
       | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  |
       | Direct and Marketplace | Childrenswear | 2024-W30  | 2024-W36 |
 
-    Examples:
+    Examples: LOFT
       | location | product     | startWeek | endWeek  |
       | LOFT     | 22 Sweaters | 2025-W19  | 2025-W24 |

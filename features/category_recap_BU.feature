@@ -46,11 +46,11 @@ Feature: Category Recap
     Then the Category Recap view should display data accurately
     When I click the Category Recap Print icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | search1 | search2         |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Denim   | Dresses; Skirts |
 
@@ -77,12 +77,12 @@ Feature: Category Recap
     And I reset Category Recap Configure to default
     Then the Category Recap view should display data accurately
 
-    Examples:
+    Examples: TRD
       | id    | view             | location | product     | startWeek | endWeek  | metric     |
-      | 1.4.2 | Category Summary | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
-      | 1.4.7 | Productivity     | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 | Unit Sales |
+      | 1.4.2 | Category Summary | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Unit Sales |
+      | 1.4.7 | Productivity     | Torrid   | 01. Total Brand | 2024-W26  | 2024-W26 | Unit Sales |
 
-    Examples:
+    Examples: BDN
       | id    | view             | location               | product | startWeek | endWeek  | metric     |
       | 1.4.2 | Category Summary | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | Unit Sales |
       | 1.4.7 | Productivity     | Direct and Marketplace | Girls   | 2024-W30  | 2024-W30 | Unit Sales |
@@ -105,13 +105,13 @@ Feature: Category Recap
     Then the data should refresh with a spinner and check icon
 
     
-    Examples:
+    Examples: TRD
       | id    | view             | location | product     | startWeek | endWeek  |
-      | 1.4.3 | Category Summary | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
-      | 1.4.5 | Product Mix      | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
-      | 1.4.8 | Productivity     | Torrid   | 048. Wovens | 2024-W01  | 2024-W10 |
+      | 1.4.3 | Category Summary | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
+      | 1.4.5 | Product Mix      | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
+      | 1.4.8 | Productivity     | Torrid   | 01. Total Brand | 2024-W01  | 2024-W10 |
 
-    Examples:
+    Examples: BDN
       | id    | view             | location               | product | startWeek | endWeek  |
       | 1.4.3 | Category Summary | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
       | 1.4.5 | Product Mix      | Direct and Marketplace | Girls   | 2024-W26  | 2024-W30 |
@@ -148,11 +148,11 @@ Feature: Category Recap
     Then the Category Recap view should display data accurately
     When I click the Category Recap Print icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 |
 
@@ -205,10 +205,10 @@ Feature: Category Recap
     Then the Category Recap view should display data accurately
     When I click the Category Recap Print icon
 
-    Examples:
+    Examples: TRD
       | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
-      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
+      | Torrid   | 01. Total Brand | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | # CCs       | New         | Denim   | Dresses; Skirts |
 
-    Examples:
+    Examples: BDN
       | location               | product | startWeek | endWeek  | midStart | midEnd   | legend_item | flow_toggle | search1 | search2         |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | # CCs       | Flow        | Denim   | Dresses; Skirts |

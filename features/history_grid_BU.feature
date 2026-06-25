@@ -1,6 +1,7 @@
 Feature: History Grid
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.1  Grid View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
   @history-grid @grid-view
   Scenario Outline: 1.7.1 - History Grid - Grid View - Basic Functionality
@@ -50,6 +51,7 @@ Feature: History Grid
     Then the History Grid view should display data accurately
     When I clear the Local Search
     Then the History Grid view should display data accurately
+    # 16-18 - Session Filters: open, choose a filter, submit and remove
     When I open Session Filters
     Then the Session Filters popover should appear
     When I choose the Price Status in Session Filters
@@ -67,16 +69,19 @@ Feature: History Grid
     Then the History Grid "Excel" export should be triggered
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         |
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid | History Grid RP |
 
      
-    Examples:
+    
+    Examples: BDN
       | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | Nested View | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.2  Grid View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @grid-view @configure
@@ -118,16 +123,19 @@ Feature: History Grid
     Then the "HG-Config-Test" favorite should still be selected
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | mainView     | altView         | configMetric |
       | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid | History Grid RP | Sales        |
 
     
-    Examples:
+   
+    Examples: BDN
       | location               | product | startWeek | endWeek  | mainView    | altView   | configMetric |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View | List View | Colour Group |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.3  Grid View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @grid-view @data-refresh
@@ -147,17 +155,21 @@ Feature: History Grid
     Then the data should refresh with a spinner and check icon
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | mainView     |
       | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid |
 
     
-    Examples:
+    
+    Examples: BDN
       | location               | product | startWeek | endWeek  | mainView    |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Nested View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.4  SKU View - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
+  # View mapping per environment:
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view
@@ -209,16 +221,19 @@ Feature: History Grid
     Then the History Grid "Excel" export should be triggered
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView        |
       | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Swim       | History Grid RP |
 
    
-    Examples:
+    
+    Examples: BDN
       | location               | product | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | 2024-W36     | 2024-W40   | Girl       | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.5  SKU View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view @configure
@@ -241,16 +256,19 @@ Feature: History Grid
     Then the History Grid view should display data accurately
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | mainView        |
       | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP |
 
     
-    Examples:
+    
+    Examples: BDN
       | location               | product | startWeek | endWeek  | mainView  |
       | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View |
 
   # ──────────────────────────────────────────────────────────────────────────────
+  # 1.7.6  SKU View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
   @history-grid @sku-view @data-refresh
@@ -268,13 +286,15 @@ Feature: History Grid
     Then the data should refresh with a spinner and check icon
 
     
-    Examples:
+    
+    Examples: TRD
       | location | product       | startWeek | endWeek  | mainView        | flowStatus |
       | Torrid   | 055. Swimwear | 2024-W30  | 2024-W36 | History Grid RP | New        |
 
     
-    Examples:
-      | location               | product | startWeek | endWeek  | mainView  | flowStatus |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View | Launch     |
+    
+    Examples: BDN
+    | location               | product | startWeek | endWeek  | mainView  | flowStatus |
+    | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | List View | Launch     |
 
   # ──────────────────────────────────────────────────────────────────────────────
