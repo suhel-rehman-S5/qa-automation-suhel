@@ -19,7 +19,7 @@ const CLIENT_NAME_MAP = {
 // Used by Before hook (local) and CI resolve step
 const CLIENT_ENV_MAP = {
   trd:  { qa: 'https://qa.torrid.oci.s5stratos.com/',         stage: 'https://asst.upgrade.torrid.s5stratos.com/' },
-  bd:   { qa: 'https://qa.boden.oci.s5stratos.com/#/',        stage: 'https://upgrade.boden.s5stratos.com/' },
+  bd:   { qa: 'https://qa.boden.oci.s5stratos.com/',          stage: 'https://upgrade.boden.s5stratos.com/' },
   belk: { qa: 'https://qa.belk.oci.s5stratos.com/',           stage: 'https://belk.staging.s5stratos.com/' },
   eve:  { qa: 'https://qa.evereve.oci.s5stratos.com/',        stage: 'https://asst.upgrade.evereve.s5stratos.com/' },
   exp:  { qa: 'https://qa.express.oci.s5stratos.com/',        stage: 'https://upgrade.express.s5stratos.com/' },
