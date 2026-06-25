@@ -22,7 +22,6 @@ class StylePanePage extends StyleReviewPage {
   constructor(page) {
     super(page);
 
-    // ── Style Pane container ───────────────────────────────────────────────
     this.stylePane = page.locator('[data-qa="StylePaneContainer"]');
 
     this.stylePaneCloseBtn = page
@@ -35,7 +34,6 @@ class StylePanePage extends StyleReviewPage {
       ].join(', '))
       .first();
 
-    // ── Product image / grid row triggers ─────────────────────────────────
     // Product images: Torrid uses _hi filenames; Boden uses data-qa="fitViewItemImage"
     this.productImage = page
       .locator('[data-qa="product-image"], [data-qa="fitViewItemImage"], img[src*="_hi"], img[src*="product"]')
@@ -57,7 +55,6 @@ class StylePanePage extends StyleReviewPage {
       .first();
   }
 
-  // ── Section helper ────────────────────────────────────────────────────────
 
   _sectionLocator(name) {
     const dataQa = SECTION_DATA_QA[name] || name;
@@ -69,7 +66,6 @@ class StylePanePage extends StyleReviewPage {
     return this.page.locator(`[data-qa="${dataQa}-subcontent"]`).first();
   }
 
-  // ── Trigger: click product image ──────────────────────────────────────────
 
   async clickProductImage() {
     const selectors = [
@@ -129,7 +125,6 @@ class StylePanePage extends StyleReviewPage {
     throw new Error('No product image found in current view. Check console for available img elements.');
   }
 
-  // ── Trigger: click highlighted grid row ───────────────────────────────────
 
   async clickHighlightedGridRow() {
     const rowSelectors = [
@@ -201,7 +196,6 @@ class StylePanePage extends StyleReviewPage {
     await this.page.waitForTimeout(500);
   }
 
-  // ── Pane open / close ─────────────────────────────────────────────────────
 
   async isStylePaneOpen() {
     return this.stylePane.isVisible().catch(() => false);
@@ -247,7 +241,6 @@ class StylePanePage extends StyleReviewPage {
     }
   }
 
-  // ── Section navigation ────────────────────────────────────────────────────
 
   async navigateToSection(sectionName) {
     const section = this._sectionLocator(sectionName);
@@ -269,7 +262,6 @@ class StylePanePage extends StyleReviewPage {
     }
   }
 
-  // ── Section-specific verifications (soft — log & continue) ───────────────
 
   async verifyStyleInfo() {
     await this.waitForVisible(this.stylePane);

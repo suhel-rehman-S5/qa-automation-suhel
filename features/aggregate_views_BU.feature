@@ -89,7 +89,6 @@ Feature: Aggregate Views
     Then the Aggregate Views view should display data accurately
     When I open Configure
     And I search "Gross" in the Configure search box
-    #Note: Change the GROSS to SALES BASED ON WHAT AVAILABLE IN THE env
     And I toggle the first available metric in Configure
     And I apply Configure changes
     Then the Aggregate Views view should display data accurately
@@ -99,7 +98,6 @@ Feature: Aggregate Views
     And I apply Configure changes
     Then the Aggregate Views view should display data accurately
     When I save a Configure Favorite named "AV-Config-Test"
-    # (Product Details not available on TRD/BDN — re-navigate to Nested Attribute to verify favorite persists)
     When I navigate to "Nested Attribute" via Fast Nav in Aggregate Views
     Then the "AV-Config-Test" favorite should still be selected
 
@@ -184,7 +182,6 @@ Feature: Aggregate Views
     When I navigate to Aggregate Views
     And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
-    # Navigate into Product Details (click first product row in Details grid)
     And I navigate to "Product Details" in Aggregate Views
     When I open Configure
     And I toggle the first available metric in Configure
@@ -209,7 +206,6 @@ Feature: Aggregate Views
     When I navigate to Aggregate Views
     And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
-    # Navigate into Product Details (click first product row in Details grid)
     And I navigate to "Product Details" in Aggregate Views
     When I click the Flow Status Toggle
     Then the data should refresh with a spinner and check icon

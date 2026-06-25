@@ -7,16 +7,13 @@ class StyleColorReviewPage extends StyleReviewPage {
   constructor(page) {
     super(page);
 
-    // ── Threshold Warning ──────────────────────────────────────────────────
     this.thresholdWarning = page
       .locator('[data-qa="threshold-warning"], [class*="threshold-warning"], [class*="data-limit"]')
       .or(page.getByText(/too large to display/i))
       .first();
 
-    // ── Star Metric ────────────────────────────────────────────────────────
     this.starMetricValues = page.locator('.star-ratings, [data-qa="star-ratings"], [class*="starRating"]').first();
 
-    // ── Session Filters popover ────────────────────────────────────────────
     // Visible once the filter panel opens — the Submit button is the most
     // reliable indicator that the popover is actually rendered.
     this.filtersPopover = page.locator(
@@ -25,15 +22,12 @@ class StyleColorReviewPage extends StyleReviewPage {
       page.locator('button:has-text("Submit"), [data-qa="submit-button"], button[type="submit"]')
     ).first();
 
-    // ── Grid View ──────────────────────────────────────────────────────────
     this.gridRow         = page.locator('.ag-row-level-0, [data-qa="grid-row"]').first();
     this.gridContextMenu = page.locator('.ag-menu, [data-qa="grid-context-menu"]').first();
 
-    // ── Favorites ─────────────────────────────────────────────────────────
     // favoriteHeartButton / favoriteSaveInput / favoriteSaveButton inherited from StyleReviewPage
   }
 
-  // ── Sequential fallback helpers ───────────────────────────────────────────
 
   async _clickFirst(selectors, label) {
     for (const sel of selectors) {
@@ -72,7 +66,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     }
   }
 
-  // ── Navigation ─────────────────────────────────────────────────────────────
 
   async navigateToStyleColorReview() {
     const selectors = [
@@ -138,7 +131,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     }
   }
 
-  // ── Sort ──────────────────────────────────────────────────────────────────
 
   async sortByMetric() {
     // Sort dropdown is typically the 2nd MUI form-control dropdown in the subheader.
@@ -214,7 +206,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     console.log('clickSortDirectionArrow: no sort arrow found — skipping');
   }
 
-  // ── Fast Nav ──────────────────────────────────────────────────────────────
 
   async navigateViaFastNav(viewName) {
     const urlSlug = {
@@ -251,7 +242,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     await this._waitForCheck(`navigateViaFastNav(${viewName})`);
   }
 
-  // ── Session Filters ───────────────────────────────────────────────────────
 
   async openSessionFilters() {
     const selectors = [
@@ -381,7 +371,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     }
   }
 
-  // ── Local Search ──────────────────────────────────────────────────────────
 
   async searchInLocalSearch(term) {
     const selectors = [
@@ -417,7 +406,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     await this._waitForCheck('clearLocalSearch');
   }
 
-  // ── Print ─────────────────────────────────────────────────────────────────
 
   async clickPrintIcon() {
     const selectors = [
@@ -451,7 +439,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     console.log('clickPrintIcon: no print button found — skipping');
   }
 
-  // ── Configure (Wrench) ────────────────────────────────────────────────────
 
   async openConfigure() {
     const selectors = [
@@ -599,7 +586,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     await this._waitForCheck('resetConfigureToDefault');
   }
 
-  // ── Grid View ─────────────────────────────────────────────────────────────
 
   async clickGridRow() {
     const selectors = [
@@ -662,7 +648,6 @@ class StyleColorReviewPage extends StyleReviewPage {
     if (!exported) await this.page.getByText(label).first().click();
   }
 
-  // ── Threshold ─────────────────────────────────────────────────────────────
 
   async verifyThresholdWarning(expected) {
     const { expect } = require('@playwright/test');

@@ -9,17 +9,14 @@ class PerformancePage extends StyleColorReviewPage {
   constructor(page) {
     super(page);
 
-    // ── Pareto Details: Hectogram ───────────────────────────────────────────
     this.hectogramChart = page.locator('.highcharts-container').first();
 
-    // ── Pareto Details: Graph Legend ────────────────────────────────────────
     this.legendItem = (name) => page.locator('.highcharts-legend-item', { hasText: name }).first();
 
     // Stray right-pane chrome can block wrench/print icons after Session Filters
     this.stylePaneCloseIcon = page.locator('[data-qa="rightContainerCloseIcon"]');
   }
 
-  // ── Navigation: expand sidebar group ──────────────────────────────────────
 
   async navigateToPerformance() {
     const subLinkSelectors = [
@@ -52,7 +49,6 @@ class PerformancePage extends StyleColorReviewPage {
     await this.page.waitForTimeout(500);
   }
 
-  // ── Navigation: go to a Performance sub-view ──────────────────────────────
 
   async navigateToView(viewName) {
     await this.navigateToPerformance();
@@ -79,7 +75,6 @@ class PerformancePage extends StyleColorReviewPage {
     await this._waitForCheck(`navigateToView(${viewName})`);
   }
 
-  // ── Navigation: Fast Nav (top-ribbon links) ───────────────────────────────
 
   async navigateViaFastNav(viewName) {
     const urlSlugs = {
@@ -111,7 +106,6 @@ class PerformancePage extends StyleColorReviewPage {
     await this._waitForCheck(`navigateViaFastNav(${viewName})`);
   }
 
-  // ── Pareto Details: Hectogram ─────────────────────────────────────────────
 
   async selectHectogramPortion() {
     await this.hectogramChart.waitFor({ state: 'visible', timeout: 15000 });
@@ -120,7 +114,6 @@ class PerformancePage extends StyleColorReviewPage {
     await this._waitForCheck('selectHectogramPortion');
   }
 
-  // ── Pareto Details: Graph Legend ──────────────────────────────────────────
 
   async toggleLegendItem(name) {
     const loc = this.legendItem(name);
@@ -133,7 +126,6 @@ class PerformancePage extends StyleColorReviewPage {
     }
   }
 
-  // ── Pareto Details: Thumbnails ────────────────────────────────────────────
 
   async selectThumbnail(index = 1) {
     const selectors = [
@@ -147,7 +139,6 @@ class PerformancePage extends StyleColorReviewPage {
     await this._clickFirst(selectors, 'selectThumbnail');
   }
 
-  // ── Pareto Details: Store Group ───────────────────────────────────────────
 
   async openStoreGroup() {
     const selectors = [
@@ -174,7 +165,6 @@ class PerformancePage extends StyleColorReviewPage {
     }
   }
 
-  // ── Configure ─────────────────────────────────────────────────────────────
 
   async openConfigure() {
     if (await this.stylePaneCloseIcon.isVisible().catch(() => false)) {

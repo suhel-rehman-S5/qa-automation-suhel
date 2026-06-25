@@ -7,19 +7,24 @@ class StyleReviewPage extends ScopePage {
   constructor(page) {
     super(page);
 
-    // ── Sort Controls ──────────────────────────────────────────────────────
+    this.styleReviewLink    = page.getByText('STYLE REVIEW');
+    this.collectionViewLink = page.getByRole('link', { name: ' Collection View' });
+    this.canvasViewLink     = page.getByRole('link', { name: ' Canvas View' });
+    this.summaryViewLink    = page.getByRole('link', { name: ' Summary View' });
+    this.gridViewLink       = page.locator('a[href$="style-review/grid-view"]');
+    this.flowTypeViewLink   = page.getByRole('link', { name: ' Flow Type' });
+    this.topTYvsLYViewLink  = page.getByRole('link', { name: ' Top TY vs LY' });
+
     this.sortDropdown        = page.locator('.s5-MuiFormControl-root.form-control-dropdown').nth(1);
     this.sortDirectionButton = page
       .locator('.fa-arrow-up, .fa-arrow-down, .fa-sort-asc, .fa-sort-desc')
       .first()
       .locator('xpath=ancestor::button');
 
-    // ── Data Refresh ───────────────────────────────────────────────────────
     this.groupByDropdown  = page.locator('.s5-MuiFormControl-root.form-control-dropdown').first();
     this.flowStatusToggle = (name) => page.getByRole('checkbox', { name });
     this.spinner          = page.locator('.fas.fa-spinner');
 
-    // ── Session Filters ────────────────────────────────────────────────────
     this.sessionFiltersButton = page
       .locator('li').filter({ hasText: /^Filters$/ })
       .locator('button')
@@ -27,14 +32,12 @@ class StyleReviewPage extends ScopePage {
     this.filterSubmitBtn  = page.locator('[data-qa="submit-button"]');
     this.removeFiltersBtn = page.locator('[data-qa="clear-button"]');
 
-    // ── Local Search ───────────────────────────────────────────────────────
     this.localSearchInput = page
       .locator('[data-qa="local-search"]')
       .or(page.locator('[data-qa="SubheaderSearchInput"]'))
       .or(page.locator('input[placeholder*="Search this view" i]'))
       .first();
 
-    // ── Configure (Wrench) ─────────────────────────────────────────────────
     this.configureApplyButton = page
       .locator('[data-qa="configure-apply"]')
       .or(page.locator('[role="dialog"]').getByRole('button', { name: 'Apply' }))
@@ -47,7 +50,6 @@ class StyleReviewPage extends ScopePage {
       .or(page.locator('.configure-modal input[type="text"]'))
       .first();
 
-    // ── Favorites ──────────────────────────────────────────────────────────
     this.favoriteHeartButton = page
       .locator('[data-qa="favorite-heart"]')
       .or(page.locator('.fa-heart').locator('xpath=ancestor::button'))
@@ -65,10 +67,8 @@ class StyleReviewPage extends ScopePage {
       .first();
     this.favoriteSaveButton = page.getByRole('button', { name: /save/i });
 
-    // ── Star Metric (Summary View) ─────────────────────────────────────────
     this.starMetricValues = page.locator('.star-ratings').first();
 
-    // ── Grid View ──────────────────────────────────────────────────────────
     this.companionViewItem    = page
       .locator('[data-qa="companion-item"], .companion-view-item, [class*="companion"] [class*="item"], [class*="companion"] [class*="row"], [class*="companion"] [class*="card"]')
       .first();
@@ -96,17 +96,14 @@ class StyleReviewPage extends ScopePage {
       .locator('.companion-list-view.collapsed, [data-qa="companion-minimized"], .companion-minimized, [class*="companion"][class*="minimized"]')
       .first();
 
-    // ── Print button ───────────────────────────────────────────────────────
     this.printButton = page.locator('.fa-print, [data-qa="printButton"], button:has(.fa-print)').first();
 
-    // ── Threshold Warning ──────────────────────────────────────────────────
     this.thresholdWarning = page
       .locator('[data-qa="threshold-warning"], [class*="threshold-warning"], [class*="data-limit"]')
       .or(page.getByText(/too large to display/i))
       .first();
   }
 
-  // ── Sequential fallback helpers ───────────────────────────────────────────
 
   async _clickFirst(selectors, label) {
     for (const sel of selectors) {
@@ -131,7 +128,6 @@ class StyleReviewPage extends ScopePage {
     }
   }
 
-  // ── Navigation: expand sidebar group ──────────────────────────────────────
 
   async navigateToStyleReview() {
     const subLinkSelectors = [
@@ -165,7 +161,6 @@ class StyleReviewPage extends ScopePage {
     await this.navigateToView('Collection View');
   }
 
-  // ── Navigation: go to a Style Review sub-view ─────────────────────────────
 
   async navigateToView(viewName) {
     const urlSlugs = {
@@ -229,7 +224,6 @@ class StyleReviewPage extends ScopePage {
     }
   }
 
-  // ── Navigation: Fast Nav (top-ribbon links) ───────────────────────────────
 
   async navigateViaFastNav(viewName) {
     const urlSlugs = {
@@ -264,7 +258,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Data Verification ───────────────────────────────────────────────────────
 
   async verifyViewDisplaysData() {
     await this.waitForVisible(this.checkIcon);
@@ -279,7 +272,6 @@ class StyleReviewPage extends ScopePage {
     }
   }
 
-  // ── Sort ────────────────────────────────────────────────────────────────────
 
   async sortByMetric() {
     const dropdowns = this.page.locator('.s5-MuiFormControl-root.form-control-dropdown');
@@ -301,7 +293,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Group By / Flow Status ──────────────────────────────────────────────────
 
   async selectGroupByValue(value) {
     // Wait for any loading overlay to clear before clicking the dropdown
@@ -335,7 +326,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Data Refresh Verification ───────────────────────────────────────────────
 
   async verifyDataRefresh() {
     try {
@@ -350,7 +340,6 @@ class StyleReviewPage extends ScopePage {
     }
   }
 
-  // ── Session Filters ─────────────────────────────────────────────────────────
 
   async openSessionFilters() {
     const selectors = [
@@ -458,7 +447,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Local Search ────────────────────────────────────────────────────────────
 
   async searchInLocalSearch(term) {
     await this.localSearchInput.fill(term);
@@ -470,7 +458,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Print ───────────────────────────────────────────────────────────────────
 
   async clickPrintIcon() {
     const selectors = [
@@ -501,7 +488,6 @@ class StyleReviewPage extends ScopePage {
     console.log('clickPrintIcon: no print button found — skipping');
   }
 
-  // ── Configure ───────────────────────────────────────────────────────────────
 
   async openConfigure() {
     const selectors = [
@@ -580,7 +566,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForVisible(this.checkIcon);
   }
 
-  // ── Favorites ───────────────────────────────────────────────────────────────
 
   async saveFavorite(name) {
     await this.favoriteHeartButton.click();
@@ -613,7 +598,6 @@ class StyleReviewPage extends ScopePage {
     }
   }
 
-  // ── Threshold ───────────────────────────────────────────────────────────────
 
   async verifyThresholdWarningVisible() {
     await this.waitForVisible(this.thresholdWarning);
@@ -623,7 +607,6 @@ class StyleReviewPage extends ScopePage {
     await this.waitForHidden(this.thresholdWarning);
   }
 
-  // ── Grid View ───────────────────────────────────────────────────────────────
 
   async clickCompanionViewItem() {
     await this.companionViewItem.click();
