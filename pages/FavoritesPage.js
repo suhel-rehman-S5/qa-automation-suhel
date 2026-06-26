@@ -115,11 +115,23 @@ class FavoritesPage extends StyleColorReviewPage {
   }
 
   async selectFavoritesMenuOption(optionText) {
-    const option = this.page
-      .getByText(optionText, { exact: false })
+    const menu = this.page
+      .locator('.s5-MuiPopover-root, .s5-MuiMenu-root, [role="menu"], [role="listbox"], [data-qa="favorites-menu"]')
       .first();
-    await option.waitFor({ state: 'visible', timeout: 5000 });
-    await option.click();
+
+    // Prefer searching inside the open menu — avoids matching stale page text
+    // and gives CI enough time for the saved-favorites API response to render.
+    const inMenu = menu.getByText(optionText, { exact: false }).first();
+    const menuReady = await inMenu.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+
+    if (menuReady) {
+      await inMenu.click();
+    } else {
+      // Fallback: search whole page (e.g. menu element selector mismatch)
+      const option = this.page.getByText(optionText, { exact: false }).first();
+      await option.waitFor({ state: 'visible', timeout: 5000 });
+      await option.click();
+    }
     await this.page.waitForTimeout(500);
   }
 
