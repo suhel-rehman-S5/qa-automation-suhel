@@ -44,12 +44,11 @@ Feature: Favorites Functionality
     Then "<deleteFavName>" is not listed in the Favorites menu
     And I close the Favorites menu
 
-    @trd
     Examples: TRD
       | location | product     | startWeek | endWeek  | sortBy     | favName     | deleteFavName |
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | Unit Sales | CV-Test-Fav | CV-Delete-Fav |
 
-    @bd
+    
     Examples: BDN
       | location               | product | startWeek | endWeek  | sortBy | favName        | deleteFavName    |
       | Direct and Marketplace | Boys    | 2025-W24  | 2025-W27 | Sis R  | CV-Test-Fav-BD | CV-Delete-Fav-BD |
@@ -103,12 +102,11 @@ Feature: Favorites Functionality
     And I select Default View from the Favorites menu
     Then the view returns to the default configuration
 
-    @trd
     Examples: TRD
       | location | product     | startWeek | endWeek  | filterFavName      | flowStatus | flowFavName        |
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | Filter-Product-Fav | New        | FlowStatus-New-Fav |
 
-    @bd
+    
     Examples: BDN
       | location               | product | startWeek | endWeek  | filterFavName      | flowStatus | flowFavName           |
       | Direct and Marketplace | Boys    | 2025-W24  | 2025-W27 | Filter-Product-Fav | Launch     | FlowStatus-Launch-Fav |
@@ -146,12 +144,11 @@ Feature: Favorites Functionality
     Then "Save new Favorite" is available again in the Favorites menu
     And I close the Favorites menu
 
-    @trd
     Examples: TRD
       | location | product     | startWeek | endWeek  | fav1        | fav2        | fav3        | fav4        | fav5        |
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | Limit-Fav-1 | Limit-Fav-2 | Limit-Fav-3 | Limit-Fav-4 | Limit-Fav-5 |
 
-    @bd
+    
     Examples: BDN
       | location               | product | startWeek | endWeek  | fav1        | fav2        | fav3        | fav4        | fav5        |
       | Direct and Marketplace | Boys    | 2025-W24  | 2025-W27 | Limit-Fav-1 | Limit-Fav-2 | Limit-Fav-3 | Limit-Fav-4 | Limit-Fav-5 |
