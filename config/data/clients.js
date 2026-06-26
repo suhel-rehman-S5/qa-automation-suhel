@@ -25,7 +25,7 @@ module.exports = {
   bd: {
     module: 'Bottom Up',
     location: 'Direct and Marketplace',
-    product: 'Girls',
+    product: 'Childrenswear',
     fiscalWeekStart: '2024-W30',
     fiscalWeekEnd: '2024-W36',
     flow_toggle: 'Flow',

@@ -441,30 +441,26 @@ class FavoritesPage extends StyleColorReviewPage {
 
   async selectFlowStatus(flowStatus) {
     try {
-      // Primary: click the <label> whose visible text matches exactly
-      const label = this.page
-        .locator('label')
-        .filter({ hasText: new RegExp(`^\\s*${flowStatus}\\s*$`, 'i') })
-        .first();
-
-      if (await label.isVisible({ timeout: 5000 }).catch(() => false)) {
-        await label.click();
-        await this.waitForVisible(this.checkIcon).catch(() => {});
+      const qaKey = flowStatus.toLowerCase();
+      // Primary: data-qa="subheader-label-{name}" — works for all clients
+      // TRD: new, carryover, sell down  |  BDN: launch, flow, unfunded, preview
+      const byQa = this.page.locator(`[data-qa="subheader-label-${qaKey}"]`).first();
+      if (await byQa.isVisible({ timeout: 5000 }).catch(() => false)) {
+        await byQa.scrollIntoViewIfNeeded().catch(() => {});
+        await byQa.click();
+        await this.page.waitForTimeout(600);
         return;
       }
 
-      // Fallback: MUI-style checkbox span or data-qa
-      const chip = this.page
-        .locator([
-          `[data-qa="${flowStatus}"]`,
-          `[class*="flow"] span:has-text("${flowStatus}")`,
-          `span:has-text("${flowStatus}")`,
-        ].join(', '))
+      // Fallback: label whose visible text matches the flow status name
+      const label = this.page
+        .locator('[class*="flow-status-checkboxes"] label')
+        .filter({ hasText: new RegExp(`^\\s*${flowStatus}\\s*$`, 'i') })
         .first();
-
-      if (await chip.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await chip.click({ force: true });
-        await this.waitForVisible(this.checkIcon).catch(() => {});
+      if (await label.isVisible({ timeout: 2000 }).catch(() => false)) {
+        await label.scrollIntoViewIfNeeded().catch(() => {});
+        await label.click();
+        await this.page.waitForTimeout(600);
         return;
       }
 
@@ -475,8 +471,16 @@ class FavoritesPage extends StyleColorReviewPage {
   }
 
   async deselectFlowStatus(flowStatus) {
-    // Toggle is the same click action as select
-    await this.selectFlowStatus(flowStatus);
+    // Click "All" to reset — returns view to showing all flow statuses
+    const allLabel = this.page.locator('[data-qa="subheader-label-all"]').first();
+    if (await allLabel.isVisible({ timeout: 3000 }).catch(() => false)) {
+      await allLabel.scrollIntoViewIfNeeded().catch(() => {});
+      await allLabel.click();
+      await this.page.waitForTimeout(600);
+    } else {
+      // Fallback: toggle the specific status off by clicking it again
+      await this.selectFlowStatus(flowStatus);
+    }
   }
 
   // ── Negative Assertions (1.10.2) ──────────────────────────────────────────

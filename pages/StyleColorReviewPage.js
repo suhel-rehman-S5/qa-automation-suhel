@@ -243,6 +243,47 @@ class StyleColorReviewPage extends StyleReviewPage {
   }
 
 
+  async selectInSessionFilter(value, sectionName) {
+    const header = this.page
+      .locator([
+        `[class*="MuiAccordionSummary"]:has-text("${sectionName}")`,
+        `[class*="AccordionSummary"]:has-text("${sectionName}")`,
+        `[class*="accordion"]:has-text("${sectionName}")`,
+        `[role="button"]:has-text("${sectionName}")`,
+        `h4:has-text("${sectionName}")`,
+        `h3:has-text("${sectionName}")`,
+        `strong:has-text("${sectionName}")`,
+      ].join(', '))
+      .filter({ hasText: new RegExp(`^${sectionName}$`) })
+      .first();
+
+    if (await header.isVisible().catch(() => false)) {
+      await header.click();
+      await this.page.waitForTimeout(400);
+    } else {
+      console.log(`selectInSessionFilter: section "${sectionName}" not found — skipping`);
+      return;
+    }
+
+    const option = this.page.locator(
+      `label:has-text("${value}"), span:has-text("${value}"), div:has-text("${value}")`
+    ).filter({ hasText: value }).first();
+    if (await option.isVisible().catch(() => false)) {
+      await option.click();
+      await this.page.waitForTimeout(300);
+    } else {
+      const checkbox = this.page.locator(
+        'input[type="checkbox"], [role="checkbox"]'
+      ).first();
+      if (await checkbox.isVisible().catch(() => false)) {
+        await checkbox.click({ force: true });
+        await this.page.waitForTimeout(300);
+      } else {
+        console.log(`selectInSessionFilter: "${value}" not found in "${sectionName}" — skipping`);
+      }
+    }
+  }
+
   async openSessionFilters() {
     const selectors = [
       'li:has(.fa-sliders-h) button',
@@ -467,6 +508,46 @@ class StyleColorReviewPage extends StyleReviewPage {
       }
     }
     console.log('openConfigure: no configure button found — skipping');
+  }
+
+  async uncheckMetricInConfigure(metricName) {
+    const modalSelectors = ['[role="dialog"]', '.configure-modal', '[data-qa="configure-modal"]'];
+    let modal = null;
+    for (const sel of modalSelectors) {
+      const loc = this.page.locator(sel).first();
+      if (await loc.isVisible().catch(() => false)) { modal = loc; break; }
+    }
+    if (!modal) {
+      console.log('uncheckMetricInConfigure: configure modal not found — skipping');
+      return;
+    }
+
+    const variants = [
+      metricName,
+      metricName.replace(/\s+/g, ''),
+      metricName.replace(/[$]/g, '').replace(/\s+/g, ' ').trim(),
+    ];
+
+    let metricLocator = null;
+    for (const name of variants) {
+      const loc = modal.getByText(name, { exact: true }).first();
+      try { await loc.waitFor({ state: 'visible', timeout: 2000 }); metricLocator = loc; break; } catch {}
+    }
+
+    if (!metricLocator) {
+      console.log(`uncheckMetricInConfigure: "${metricName}" not found in configure — skipping`);
+      return;
+    }
+
+    const checkbox = metricLocator
+      .locator('xpath=(ancestor::*[.//input[@type="checkbox"]])[1]//input[@type="checkbox"]')
+      .first();
+
+    if (await checkbox.isChecked().catch(() => false)) {
+      await checkbox.click({ force: true });
+    } else {
+      console.log(`uncheckMetricInConfigure: "${metricName}" is already unchecked — skipping`);
+    }
   }
 
   async toggleMetricInConfigure(metricName) {
