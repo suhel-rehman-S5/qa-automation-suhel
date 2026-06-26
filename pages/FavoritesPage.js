@@ -115,23 +115,28 @@ class FavoritesPage extends StyleColorReviewPage {
   }
 
   async selectFavoritesMenuOption(optionText) {
-    const menu = this.page
-      .locator('.s5-MuiPopover-root, .s5-MuiMenu-root, [role="menu"], [role="listbox"], [data-qa="favorites-menu"]')
-      .first();
+    const menuSel = '.s5-MuiPopover-root, .s5-MuiMenu-root, [role="menu"], [role="listbox"], [data-qa="favorites-menu"]';
+    const option = this.page.getByText(optionText, { exact: false }).first();
 
-    // Prefer searching inside the open menu — avoids matching stale page text
-    // and gives CI enough time for the saved-favorites API response to render.
-    const inMenu = menu.getByText(optionText, { exact: false }).first();
-    const menuReady = await inMenu.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+    const logMenu = async (label) => {
+      const txt = await this.page.locator(menuSel).first().textContent({ timeout: 3000 }).catch(() => '<menu not found>');
+      console.log(`selectFavoritesMenuOption [${label}]: menu="${txt.replace(/\s+/g, ' ').trim().slice(0, 300)}"`);
+    };
 
-    if (menuReady) {
-      await inMenu.click();
-    } else {
-      // Fallback: search whole page (e.g. menu element selector mismatch)
-      const option = this.page.getByText(optionText, { exact: false }).first();
-      await option.waitFor({ state: 'visible', timeout: 5000 });
-      await option.click();
+    await logMenu('first attempt');
+    const found = await option.waitFor({ state: 'visible', timeout: 15000 }).then(() => true).catch(() => false);
+
+    if (!found) {
+      // Menu may have opened before the favorites API response arrived — close, wait, reopen.
+      console.log(`selectFavoritesMenuOption: "${optionText}" not visible after 15s — reopening menu`);
+      await this.closeFavoritesMenu();
+      await this.page.waitForTimeout(1500);
+      await this.openFavoritesMenu();
+      await logMenu('retry');
+      await option.waitFor({ state: 'visible', timeout: 15000 });
     }
+
+    await option.click();
     await this.page.waitForTimeout(500);
   }
 
