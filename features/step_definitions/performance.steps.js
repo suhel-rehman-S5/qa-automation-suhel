@@ -54,6 +54,10 @@ When('I click the Sort Direction arrow in Performance', async function () {
 });
 
 
+When(/^I select "([^"]+)" in the "([^"]+)" Session Filter$/, async function (value, sectionName) {
+  await getPerformancePage(this).selectInSessionFilter(value, sectionName);
+});
+
 When('I open Performance Session Filters', async function () {
   await getPerformancePage(this).openSessionFilters();
 });
@@ -85,6 +89,10 @@ When('I click the Performance Print icon', async function () {
   await getPerformancePage(this).clickPrintIcon();
 });
 
+
+When('I uncheck a metric in Performance Configure', async function () {
+  await getPerformancePage(this).uncheckMetricInConfigure(this.testData.metric);
+});
 
 When('I open Performance Configure', async function () {
   await getPerformancePage(this).openConfigure();
