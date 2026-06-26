@@ -218,7 +218,7 @@ Feature: Aggregate Views
   # 1.16  Top Down - Nested Attribute View
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @nested-attribute @bd
+  @aggregate-views @nested-attribute @trd
   Scenario Outline: 1.16.1 - Nested Attribute - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
@@ -281,7 +281,7 @@ Feature: Aggregate Views
     #   | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
     #   | Torrid   | 048. Wovens     | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
 
-  @aggregate-views @nested-attribute @configure @bd
+  @aggregate-views @nested-attribute @configure @trd
   Scenario Outline: 1.16.2 - Nested Attribute View - Configure
     Given I open the "Top Down" module
     And I select as Location

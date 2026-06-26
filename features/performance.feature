@@ -150,7 +150,7 @@ Feature: Performance
   # 1.15  Top Down - Pareto Summary / Pareto Details
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @performance @pareto-summary @bd
+  @performance @pareto-summary @trd
   Scenario Outline: 1.15.1 - Pareto Summary - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
@@ -188,7 +188,7 @@ Feature: Performance
     #   | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
     #   | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
-  @performance @pareto-details @bd
+  @performance @pareto-details @trd
   Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
@@ -247,7 +247,7 @@ Feature: Performance
     #   | location | product         | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
     #   | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
 
-  @performance @pareto-details @configure @bd
+  @performance @pareto-details @configure @trd
   Scenario Outline: 1.15.3 - Pareto Details View - Configure
     Given I open the "Top Down" module
     And I select as Location

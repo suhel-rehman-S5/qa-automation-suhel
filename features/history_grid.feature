@@ -278,7 +278,7 @@ Feature: History Grid
   # 1.17  Top Down - Nested View
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @history-grid @grid-view @bd
+  @history-grid @grid-view @trd
   Scenario Outline: 1.17.1 - Nested View - Basic Functionality
     Given I open the "Top Down" module
     And I select as Location
@@ -352,7 +352,7 @@ Feature: History Grid
     #   | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
     #   | trd-qa | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
 
-  @history-grid @grid-view @configure @bd
+  @history-grid @grid-view @configure @trd
   Scenario Outline: 1.17.2 - Nested View - Configure
     Given I open the "Top Down" module
     And I select as Location
