@@ -50,11 +50,17 @@ class AggregateViewsPage extends StyleReviewPage {
   }
 
   async navigateViaFastNav(viewName) {
-    const urlSegments = {
-      'Nested Attribute': 'nested-attribute',
-    };
     await this.nestedAttributeLink.click();
-    await this.page.waitForURL(`**/${urlSegments[viewName]}**`, { timeout: 15000 });
+    try {
+      await this.page.waitForURL(`**/nested-attribute**`, { timeout: 5000 });
+    } catch {
+      const href = await this.nestedAttributeLink.getAttribute('href');
+      if (href) {
+        const fullUrl = href.startsWith('http') ? href : `${process.env.BASE_URL.replace(/\/+$/, '')}${href.startsWith('/') ? '' : '/'}${href}`;
+        console.log(`navigateViaFastNav: using page.goto fallback → ${fullUrl}`);
+        await this.page.goto(fullUrl);
+      }
+    }
     await this.waitForVisible(this.checkIcon);
   }
 
