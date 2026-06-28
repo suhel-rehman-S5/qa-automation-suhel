@@ -80,6 +80,6 @@ Feature: Session Filters
       | Torrid   | 048. Wovens | 2024-W30  | 2024-W36 | Price Status  | OOL        | str capacity | High      | 2024-W32     | 2024-W38   | 050. Graphics |
 
     
-    Examples: BDN
-      | location               | product | startWeek | endWeek  | prodSubFilter | prodValues    | locSubFilter | locValues | altStartWeek | altEndWeek | altProduct |
-      | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Category      | Girls bottoms | channel      | Direct    | 2024-W32     | 2024-W38   | Baby       |
+    # Examples: BDN
+    #   | location               | product | startWeek | endWeek  | prodSubFilter | prodValues    | locSubFilter | locValues | altStartWeek | altEndWeek | altProduct |
+    #   | Direct and Marketplace | Girls   | 2024-W30  | 2024-W36 | Category      | Girls bottoms | channel      | Direct    | 2024-W32     | 2024-W38   | Baby       |

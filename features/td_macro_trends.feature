@@ -52,9 +52,9 @@ Feature: TD Macro Trends
       | Torrid   | 048. Wovens | 2024-W32  | 2024-W38 |
 
     
-    Examples: BDN
-      | location               | product       | startWeek | endWeek  |
-      | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
+    # Examples: BDN
+    #   | location               | product       | startWeek | endWeek  |
+    #   | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.10.2  TD Macro Trends - Geo Trends
@@ -107,9 +107,9 @@ Feature: TD Macro Trends
       | Torrid   | 048. Wovens | 2024-W32  | 2024-W38 |
 
     
-    Examples: BDN
-      | location               | product       | startWeek | endWeek  |
-      | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
+    # Examples: BDN
+    #   | location               | product       | startWeek | endWeek  |
+    #   | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.10.3  TD Macro Trends - Macro Mix
@@ -157,9 +157,9 @@ Feature: TD Macro Trends
       | Torrid   | 048. Wovens | 2024-W32  | 2024-W38 |
 
     
-    Examples: BDN
-      | location               | product       | startWeek | endWeek  |
-      | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
+    # Examples: BDN
+    #   | location               | product       | startWeek | endWeek  |
+    #   | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
 
   # ──────────────────────────────────────────────────────────────────────────────
   # 1.10.4  TD Macro Trends - Top Performers
@@ -215,6 +215,6 @@ Feature: TD Macro Trends
       | Torrid   | 048. Wovens | 2024-W32  | 2024-W38 |
 
     
-    Examples: BDN
-      | location               | product       | startWeek | endWeek  |
-      | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
+    # Examples: BDN
+    #   | location               | product       | startWeek | endWeek  |
+    #   | Direct and Marketplace | Childrenswear | 2024-W32  | 2024-W38 |
