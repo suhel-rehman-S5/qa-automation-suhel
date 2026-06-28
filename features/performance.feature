@@ -184,9 +184,9 @@ Feature: Performance
     #   | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
     #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
-    # Examples: TRD
-    #   | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-    #   | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
+    Examples: TRD
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         |
 
   @performance @pareto-details @trd
   Scenario Outline: 1.15.2 - Pareto Details - Basic Functionality
@@ -243,9 +243,9 @@ Feature: Performance
     #   | location               | product  | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
     #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
 
-    # Examples: TRD
-    #   | location | product         | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-    #   | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
+    Examples: TRD
+      | location | product     | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | New         | Denim   | Dresses; Skirts |
 
   @performance @pareto-details @configure @trd
   Scenario Outline: 1.15.3 - Pareto Details View - Configure
@@ -270,6 +270,6 @@ Feature: Performance
     #   | location               | product  | startWeek | endWeek  |
     #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
 
-    # Examples: TRD
-    #   | location | product         | startWeek | endWeek  |
-    #   | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
+    Examples: TRD
+      | location | product     | startWeek | endWeek  |
+      | Torrid   | 048. Wovens | 2024-W26  | 2024-W26 |
