@@ -8,7 +8,7 @@ Feature: Aggregate Views
   # 1.6.1  Nested Attribute - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @nested-attribute
+  @aggregate-views @nested-attribute @trd
   Scenario: 1.6.1 - Nested Attribute View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select as Location
@@ -17,7 +17,7 @@ Feature: Aggregate Views
     And I select fiscal week "2025-W20" to "2025-W23"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     Then the Details Grid should display data
     When I right-click the grid and export as "CSV"
@@ -65,7 +65,7 @@ Feature: Aggregate Views
   # 1.6.2  Nested Attribute View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @nested-attribute @configure
+  @aggregate-views @nested-attribute @configure @trd
   Scenario: 1.6.2 - Nested Attribute View - Configure
     Given I open the "Bottom Up" module
     And I select as Location
@@ -74,7 +74,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -109,7 +109,7 @@ Feature: Aggregate Views
   # 1.6.3  Nested Attribute View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @nested-attribute @data-refresh
+  @aggregate-views @nested-attribute @data-refresh @trd
   Scenario: 1.6.3 - Nested Attribute View - Data Refresh
     Given I open the "Bottom Up" module
     And I select as Location
@@ -118,7 +118,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W26" to "2024-W30"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     When I open Configure
     And I toggle the first available metric in Configure
@@ -129,7 +129,7 @@ Feature: Aggregate Views
   # 1.6.4  Product Details - Basic Functionality
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @product-details
+  @aggregate-views @product-details @trd
   Scenario: 1.6.4 - Product Details View - Basic Functionality
     Given I open the "Bottom Up" module
     And I select as Location
@@ -138,7 +138,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     Then the Details Grid should display data
@@ -175,7 +175,7 @@ Feature: Aggregate Views
   # 1.6.5  Product Details View - Configure
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @product-details @configure
+  @aggregate-views @product-details @configure @trd
   Scenario: 1.6.5 - Product Details View - Configure
     Given I open the "Bottom Up" module
     And I select as Location
@@ -184,7 +184,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     When I open Configure
@@ -199,7 +199,7 @@ Feature: Aggregate Views
   # 1.6.6  Product Details View - Data Refresh
   # ──────────────────────────────────────────────────────────────────────────────
 
-  @aggregate-views @product-details @data-refresh
+  @aggregate-views @product-details @data-refresh @trd
   Scenario: 1.6.6 - Product Details View - Data Refresh
     Given I open the "Bottom Up" module
     And I select as Location
@@ -208,7 +208,7 @@ Feature: Aggregate Views
     And I select fiscal week "2024-W30" to "2024-W36"
     And I submit the form
     When I navigate to Aggregate Views
-    And I navigate to "<nestedView>" in Aggregate Views
+    And I navigate to "Nested Attribute" in Aggregate Views
     Then the Aggregate Views view should display data accurately
     And I navigate to "Product Details" in Aggregate Views
     When I click the Flow Status Toggle
