@@ -344,13 +344,13 @@ Feature: History Grid
     When I right-click the History Grid and export as "Excel"
     Then the History Grid "Excel" export should be triggered
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow        |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView    | altView   | flow_toggle |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30     | 2024-W35   | Denim      | Nested View | List View | Flow        |
 
-    # Examples:
-    #   | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
-    #   | trd-qa | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
+    Examples:
+      | env    | startWeek | endWeek  | altStartWeek | altEndWeek | searchTerm | mainView     | altView         | flow_toggle |
+      | trd-qa | 2024-W26  | 2024-W30 | 2024-W30     | 2024-W35   | Woven      | History Grid | History Grid RP | New         |
 
   @history-grid @grid-view @configure @trd
   Scenario Outline: 1.17.2 - Nested View - Configure
@@ -371,10 +371,10 @@ Feature: History Grid
     And I reset Configure to default
     Then the History Grid view should display data accurately
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  | mainView    |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | Nested View |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  | mainView    |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | Nested View |
 
-    # Examples:
-    #   | env    | startWeek | endWeek  | mainView     |
-    #   | trd-qa | 2024-W26  | 2024-W30 | History Grid |
+    Examples:
+      | env    | startWeek | endWeek  | mainView     |
+      | trd-qa | 2024-W26  | 2024-W30 | History Grid |

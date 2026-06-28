@@ -180,9 +180,9 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | Flow        |
 
     # Examples: TRD
     #   | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle |
@@ -239,9 +239,9 @@ Feature: Performance
     Then the Performance view should display data accurately
     When I click the Performance Print icon
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W30 | 2024-W35 | R$ Sales    | FGM %  | Flow        | Denim   | Dresses; Skirts |
 
     # Examples: TRD
     #   | location | product         | startWeek | endWeek  | midStart | midEnd   | legend_item | metric | flow_toggle | search1 | search2         |
@@ -266,9 +266,9 @@ Feature: Performance
     And I reset Performance Configure to default
     Then the Performance view should display data accurately
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
 
     # Examples: TRD
     #   | location | product         | startWeek | endWeek  |

@@ -273,13 +273,13 @@ Feature: Aggregate Views
     When I click the Print icon
     Then the print dialog should open
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W36 | 2024-W36 | 2024-W42 | Flow        | Denim      |
 
-    # Examples: TRD
-    #   | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
-    #   | Torrid   | 048. Wovens     | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  | midStart | midEnd   | flow_toggle | searchTerm |
+      | Torrid   | 048. Wovens     | 2024-W26  | 2024-W30 | 2024-W30 | 2024-W35 | New         | Woven      |
 
   @aggregate-views @nested-attribute @configure @trd
   Scenario Outline: 1.16.2 - Nested Attribute View - Configure
@@ -300,10 +300,10 @@ Feature: Aggregate Views
     And I reset Configure to default
     Then the Aggregate Views view should display data accurately
 
-    Examples: BDN
-      | location               | product  | startWeek | endWeek  |
-      | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
+    # Examples: BDN
+    #   | location               | product  | startWeek | endWeek  |
+    #   | Direct and Marketplace | Menswear | 2024-W30  | 2024-W30 |
 
-    # Examples: TRD
-    #   | location | product         | startWeek | endWeek  |
-    #   | Torrid   | 048. Wovens     | 2024-W26  | 2024-W26 |
+    Examples: TRD
+      | location | product         | startWeek | endWeek  |
+      | Torrid   | 048. Wovens     | 2024-W26  | 2024-W26 |
